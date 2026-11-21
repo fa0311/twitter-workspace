@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-11-20.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-11-21.
 
 ## Environment
 
@@ -73,7 +73,8 @@ maintenance", starts a fresh session in its own thread every day and works throu
    the fix is a PR only when the cause is established, otherwise the report carries the question.
 3. Dependabot PRs in every repository: merged as delegated (Routine); a failing one is replaced by an own PR.
 4. TwitterInternalAPIDocument's "Update Document" PR: `python3 ../tools/tiad_check.py` in its checkout. No anomaly: merged with
-   a merge commit, `develop` stays. An anomaly: left open and reported.
+   a merge commit, `develop` stays. An anomaly: left open and reported; when operations disappear,
+   `python3 ../tools/tiad_chunks.py <dir>` tells from the public scripts whether the web client still has them.
 5. New Dependabot alerts: a PR when the fix is inside the parents' ranges, otherwise the reason goes into State.
 6. New issues and PRs from others: read and reported, nothing is written on GitHub.
 7. What an earlier merge made due in a release chain: the next PR is opened.
@@ -106,26 +107,55 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
-## State (2026-11-20)
+## State (2026-11-21)
 
-- Last daily run: 2026-11-20, by the scheduled task. The nightly passed on d31ab31 (130 calls, each at 1.0). Merged as
-  delegated: TwitterInternalAPIDocument #1150 (Update Document, no anomaly, `develop` stays). In the web client's documents
-  (`docs/json`, same build as on 11-19) it changed the account's values of `x_sports_post_context_min_spacing` (25 → 5) and
-  `x_sports_post_context_same_game_min_spacing` (25 → 10) and the metadata, nothing else. The X Pro documents
-  (`docs/deck/json`) moved to another build: one switch neither tree had (`grok_xweb_bot_promotion_enabled`, default false,
-  the account's value true), `ElectionsTimelineIdFeedQuery` with a new queryId where `electionsTimelineIdFeedQuery` was,
-  queryIds of three `businessInsights*` and two elections operations that the web client's documents do not have, nine
-  operations gone that the web client's documents still list, and otherwise what the web client's documents already had
-  ('Clip video', `unifiedCardReminder*`, the video clipping, sports and international wires defaults). Until this run
-  `tools/tiad_check.py` reported `docs/json` alone and the defaults alone; it now reports both trees and the account's
-  values. No Dependabot PR was open and no alert is new: twitter-snap #234 (picomatch `<= 4.0.7`, GHSA-fc5q-39xc-vjpf) is
-  still shown as open on an advisory GitHub withdrew on 11-18, with 4.0.7 the newest release on npm and nothing to bump;
-  twitter-snap-api, private_bot and the relay lock picomatch 4.0.7 as well and have no alert, why only twitter-snap got one
-  is unknown. The other alerts are the ones listed below (the newest satori 0.63.2, `@hono/vite-dev-server` 0.26.1 and
-  webdav 5.11.0 still do not reach the fixes), no issue or outside PR has moved since 11-02, every workflow run since the
-  run of 11-19 succeeded, and no release chain step is due. The run did not use the account.
-- Spec main is 0773fc8: twitter-openapi #147 (three commits on d31ab31) was merged on 11-20 after the LGTM, and `build`
-  passed on main. The nightly of 11-21 is the first on it. The daily run had found that TwitterInternalAPIDocument
+- Last daily run: 2026-11-21, by the scheduled task (its merges are from 23:40 JST). The nightly passed on 0773fc8 (130
+  calls, each at 1.0), the first on the placeholder of #147. Merged as delegated, each with a merge commit:
+  twitter-openapi #149 (ruff 0.17.5, `uv.lock`) and #148 (`astral-sh/setup-uv` 10.4.0 in four workflows), both with
+  `build` green, and `build-test` passed on main 28049fb; TwitterInternalAPIDocument #1152 (ruff 0.17.5; the local check
+  of REFERENCE: the merged lock syncs, `GraphQL.md` regenerates identically, the same 82 ruff findings as master; master
+  921e1d2); twitter-openapi-typescript #184 (biome 2.6.8, eleven `@biomejs` entries of the wrapper's `package-lock.json`
+  and nothing else; `npm ci`, `npm run build`, and the same biome findings as master, 2 errors and 5 warnings; the e2e
+  suite was not run, biome takes no part in the build or the tests; master de8bfaf, the publish run found both 0.1.9 on
+  npm and published nothing). #89 and #183 are still mergeable. No alert is new and the parents still do not reach the
+  fixes (satori 0.63.2, `@hono/vite-dev-server` 0.26.1, webdav 5.11.0, picomatch 4.0.7), no issue or outside PR has moved
+  since 11-02, every workflow run since the run of 11-20 succeeded, and no release chain step is due. The run did not use
+  the account.
+- TwitterInternalAPIDocument #1151 (Update Document) is open on an anomaly and waits for the maintainer. With the web
+  client's build 9d554e5 (before: b0a6ff7) `docs/json/API.json` lost 10.6 % (481417 → 430261 bytes) and
+  `docs/json/GraphQL.json` 47 of its 862 operations: 35 community ones (`CommunityByRestId`, `CommunitiesFetchOneQuery`,
+  `JoinCommunity`, the timelines, the moderation and rule mutations), `GenerateDrmToken`, `useClientEducationFlagMutation`
+  and ten more; three are new. X Pro's documents did not change. Observed with `tools/tiad_chunks.py` on the scripts the
+  two document builds list (public CDN, no account): every one of the 47 names is in a listed script of the old build
+  (the control); 45 are in none of the 555 listed scripts of the new build (`JoinCommunity` and `CreateCommunity` remain as
+  strings in `main` and one shared chunk); for 33 of the 47, the module that required the operation's module in the old
+  build (642549, 730518 or 236001) is still required by listed scripts of the new build, `bundle.Communities` among them,
+  and defined in none; the new build's code loads 661 chunk ids of which no listed script registers 110 (old build: 604
+  and 60). Concluded: those 33 are still in the web client, in a chunk the generator did not list, so the documents lost
+  them and X did not; as a drift detector the documents are blind for them until then. In `bundle.Elections`
+  `ElectionsTimelineIdFeedQuery` stands where `electionsTimelineIdFeedQuery` was (a rename by X). Unknown: the other 13
+  (twelve operations that carry no module id in the documents, `CommunitiesFetchOneQuery` among them, and
+  `CommunityEditQuestion`), whether moved or gone;
+  why the list misses chunks (it is keyed by chunk name, names are cut at 109 characters and 42 of the new list are that
+  long; the id → name → hash map is in the inline script of the logged-in page, which this run did not fetch because that
+  spends the account); what the unlisted chunks contain. Asked of the maintainer: merge #1151 as it is or hold it until
+  the generator lists every chunk, and whether the sandbox should fix the generator (its code is changed only when
+  asked; the first step would be one logged-in fetch of x.com/home for the chunk map).
+- What #1151 shows of X (build 9d554e5, not merged): `palmLivenessHostCreateSessionMutation` and
+  `palmLivenessHostConfirmSessionMutation` (`create_palm_liveness_web_session(mode, use_guest_id)` returning a session id
+  and JSON; a Jetfuel system action `PALM_LIVENESS` next to the existing `face_liveness`, and beside its flow CSS
+  classes prefixed `very-`); clipping of live broadcasts (six `live_clipping_*` switches: 5 to 60 seconds, attribution on,
+  replay off, `live_clipping_lookback_sec` 0 where one predicate of the live bundle wants it above 0; new chunks
+  `broadcastClipDialog` and `bundle.Live`);
+  a Black Friday offer for "Grok Bot" in the home sidebar ('Get Grok Bot with X Premium', 'It finds the best price on
+  your holiday shopping and buys it for you.', 'Get {months} months for {total}';
+  `subscriptions_upsells_home_sidebar_grok_bot_offer_black_friday` false, `grok_xweb_bot_promotion_enabled` now in the
+  web client's documents too); '{tradeLabel}, {tradeSponsoredLabel}'; `xchat_group_description_enabled` is gone; the
+  defaults of `x_sports_post_context_min_spacing` / `..._same_game_min_spacing` follow the account's values of 11-20
+  (25 → 5 and 10).
+- Spec main is 28049fb: 0773fc8 plus the two Dependabot merges of 11-21 (lock and workflows; the nightly of 11-21 ran on
+  0773fc8). twitter-openapi #147 (three commits on d31ab31) was merged on 11-20 after the LGTM, and `build`
+  passed on main. The daily run had found that TwitterInternalAPIDocument
   listed another queryId than the placeholder for 56 of the spec's 117 GraphQL operations, 38 of them since the day after the recording of 11-05, and the maintainer ordered a
   re-recording ("しようか、暇だから時間かけて丁寧にやっていいよ"). Recorded on 11-20 with the relay's dump in the desktop's Chrome, 53 pages in 14 minutes,
   logged from the network side as well (`tools/wire_tee.mjs`): every catalog line has an identical request on the wire.
@@ -212,7 +242,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   On 11-20 the relay's `pnpm install` and its dump in the desktop's Chrome (in the daily run's worktree; the workspace's
   relay checkout has no `node_modules`).
   Not tried here yet: a Playwright script that acts on X, the relay itself
-  (`tools/relay_local`), a whole e2e suite of a wrapper, a commit touching a workflow file (the token has no `workflow` scope).
+  (`tools/relay_local`), a whole e2e suite of a wrapper, a commit touching a workflow file (the token has no `workflow` scope;
+  merging a Dependabot PR that changes workflows went through on 11-21).
 - There is no `tools/out/` or `screenshot/` and no spec worktree; the maintainer left the earlier recordings behind on
   purpose (2026-11-16). `recordings/` holds the space answers of 11-17 and 11-18, `placeholder_2026-11-20/` (the dump's
   `requests.ndjson` and `responses/`, the tee's `wire.ndjson` and 680 `wire_responses/`, 16 `controls/`),
@@ -220,7 +251,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   on #147). `validate_args.json` lists 881 answers, all at 1.0 with the client of b92c0ac; the two that do not validate
   are listed next to their files (`unresolved_args.json`, `open_args.json`).
 - Nightly green 2026-11-12 .. 11-16 on spec main e48c4bd (6c4914f plus lockfile / CI-only commits; the published clients pin
-  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31.
+  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8.
   The "Review your email" half cover that broke 11-08 .. 11-11 is typed (#141); it may return until someone confirms the email on
   the account (x.com/settings/email).
 - Published: PyPI generated 0.1.8 / wrapper 0.1.9; npm generated 0.1.9 / wrapper 0.1.9 (generated 0.1.7 on npm is a dud without `dist/`);
@@ -228,7 +259,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   8b63e01 on twitter-snap 0.4.3 (Docker green; the maintainer pulls the image); private_bot master aac51dc on clients 0.1.9;
   relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master d2566ad is ahead of 0.4.3 by dependency bumps only (puppeteer
   25.17.0, hono, vite, both clients 0.1.9); no release needed until something user-facing lands.
-- Open PRs in the maintained repos: twitter_openapi_python #89, twitter-openapi-typescript #183. Account use since 11-13:
+- Open PRs in the maintained repos: twitter_openapi_python #89, twitter-openapi-typescript #183, TwitterInternalAPIDocument
+  #1151 (the bot's, held on the anomaly above). Account use since 11-13:
   the nightlies, plus on 11-16 twelve single GETs (`UserByScreenName`, `TweetResultByRestId`) and one twitter-snap-api test run
   (three renders with the cookie session), on 11-17 two single GETs (`AudioSpaceById`, `BirdwatchFetchGlobalTimeline`), one
   strict run and four single e2e tests (the space and the Birdwatch timeline in each wrapper), then with the maintainer
@@ -240,11 +272,12 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `PutClientEducationFlag`, the push permission state of the new browser), 19 single GETs (`UserByScreenName` three times, the controls of #147) and one strict run (every answer 200
   except the session's seven 403 of `UsersByRestIds` and nine 429 at its end; `UserByScreenName` answered 200 without
   errors afterwards), and after the LGTM of #147 four single e2e tests in each wrapper and one more `UserByScreenName`
-  GET (200, no errors).
+  GET (200, no errors); the daily run of 11-21 used nothing.
 - Alerts that stay open because no release of the parent reaches the fix: fflate 0.7.3 pinned by satori (twitter-snap,
   twitter-snap-api); minimatch 9.0.9 and `@hono/node-server` 1.19 under the newest `@hono/vite-dev-server`, dev only (twitter-snap);
   minimatch 9.0.9 under the newest webdav (private_bot); soupsieve, see the next point. Open without any fixed release:
-  picomatch 4.0.7 (twitter-snap #234, advisory withdrawn).
+  picomatch 4.0.7 (twitter-snap #234, GHSA-fc5q-39xc-vjpf, shown as open on an advisory GitHub withdrew on 11-18;
+  twitter-snap-api, private_bot and the relay lock 4.0.7 as well and have no alert, why only twitter-snap got one is unknown).
 - Open for the maintainer: `npm deprecate twitter-openapi-typescript-generated@0.1.7`; `requires-python >= 3.11.5` in twitter-openapi and
   twitter_openapi_python (the soupsieve alert may stay open while the locks keep 2.10 for older Pythons); the leftover branch
   `fix/ffmpeg-timeout-seconds` in twitter-snap-api (closed #19, the sandbox cannot delete unmerged branches); twitter-snap-api's

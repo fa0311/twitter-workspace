@@ -233,7 +233,13 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   through, so read the PR back before retrying. New X features show up in `docs/json/i18n/<lang>.json` (the web client's strings
   by hash; a new string is English in every language until it is translated), in `GraphQL.json` and in the feature switches of
   `InitialState.json`. `docs/deck/` is the same set read from pro.x.com (X Pro), a build of its own: it lacked what
-  `docs/json` had on 2026-11-17 .. 11-19 and carried a switch and query ids that `docs/json` did not have on 11-20. Avoid changes to its code unless asked; Dependabot is delegated there too. No PR checks, and code runs
+  `docs/json` had on 2026-11-17 .. 11-19 and carried a switch and query ids that `docs/json` did not have on 11-20.
+  The generator reads only the scripts of `ScriptLoadJson.json`, a list keyed by chunk name (X cuts names at 109 characters),
+  and that list is not every chunk the client loads: of the chunk ids the code of a build loads, no listed script registered
+  60 of 604 (b0a6ff7) and 110 of 661 (9d554e5, 2026-11-21). An operation whose chunk is not listed leaves the documents while
+  the client keeps it (33 operations on 11-21, 32 of them community ones); `tools/tiad_chunks.py` tells such a loss from a removal by X. Why
+  chunks are missing from the list is unknown. Logged out, x.com serves another client (`x-web`), without that chunk map.
+  Avoid changes to its code unless asked; Dependabot is delegated there too. No PR checks, and code runs
   from `master`: the local check is `uv sync --frozen` on the merged lock, `lib.md.gen_md_graphql` over `docs/json/GraphQL.json`
   compared with the committed `docs/markdown/GraphQL.md` (pandas only feeds `to_markdown`), and `ruff check` against master's findings.
 - x-client-transaction-id-pair-dict: `pnpm start` yields 30 pairs in a few minutes without a proxy (`PAIR_MAX=2` for a quick check);
