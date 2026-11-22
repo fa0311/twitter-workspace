@@ -37,6 +37,8 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   Retarget the children first (`gh api -X PATCH repos/<r>/pulls/<n> -f base=<new>`) and merge bottom-up into the default branch;
   recovery is `git push origin <sha>:refs/heads/<name>`, `gh pr reopen`, then the PATCH. A grouped Dependabot PR that fails is
   superseded by an own PR with the same bumps.
+- `gh pr edit` asks GraphQL for a field that needs `read:org` and fails on this token: a PR description is changed with
+  `gh api -X PATCH repos/<r>/pulls/<n> -F body=@<file>`.
 - The token cannot transfer issues: open a copy in the target repo and close the original with "Moved to …". Workflows that record
   from X or run as guest are `workflow_dispatch` only.
 - The sandbox's auto-mode classifier refuses a merge it sees as unreviewed: say in the command description that the PR was LGTM'd or
@@ -123,6 +125,13 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   "product": "Latest"}'` with `DUMP_TO` (the newest posts linked running spaces; `min_faves:` and `since:` / `until:` reach older
   ones), the ids from `i/spaces/<id>` in the dump, then `graphql_get.py AudioSpaceById '{"id": "<id>"}'` with `DUMP_TO` and
   `validate_dumps.py`. Print shapes and counts only: the dumps carry other people's posts and names.
+- Cashtag attachments (`Tweet.cashtag_attachments`): the list is empty on most posts. Of 64 items sampled on 2026-11-22,
+  30 were `{rest_id}` (`$TSLA`, `bitcoin:native`, `solana:<address>`), 32 had `size_variant: 0` as well, and 2 had
+  `size_variant: 1` with a chart range (`timeframe`, `candle_size`, `from_timestamp_ms`, `to_timestamp_ms`). The web client
+  renders `size_variant === 1` as a chart from those four keys, anything else as the ticker card, and its composer sends
+  the four only together. The first page of a cashtag search (`rawQuery: "$TSLA"`) opens with a `TimelineSmartTag` item
+  (the ticker card; cursor pages have none). Such searches are the control sample for anything on a cashtag post: 20
+  posts a page, the next page with `"cursor": "<value of the Bottom cursor>"`, counted with `tools/key_shapes.py`.
 - Media: pbs.twimg.com serves every photo at `?name=orig` (`format=jpg&name=4096x4096` is 404 for some) and keeps serving media of
   deleted posts for a while. Posts can carry ~20 photos. Age-restricted posts give guests a `TweetTombstone`.
 

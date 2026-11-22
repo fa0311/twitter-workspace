@@ -8,8 +8,9 @@ loads (`.e(id)`) that no listed file registers, and per operation that left docs
 that contain its name, and whether the modules that required its module in the old build are still required in the new
 one although no listed file defines them (then the operation lives in a chunk the generator did not list).
 """
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 def git(*args):
@@ -21,9 +22,19 @@ OLD = sys.argv[2] if len(sys.argv) > 2 else git("merge-base", "origin/master", N
 load = lambda ref, path: json.loads(git("show", f"{ref}:{path}"))
 
 def fetch(url, path):
-    if not os.path.exists(path):
-        with urlopen(url, timeout=60) as r, open(path, "wb") as f:
-            f.write(r.read())
+    if os.path.exists(path):
+        return
+    for attempt in range(4):  # the CDN answered 403 for 3 of 1105 files on 2026-11-22 and 200 on the next request
+        try:
+            with urlopen(url, timeout=60) as r:
+                body = r.read()
+            break
+        except HTTPError:
+            if attempt == 3:
+                raise
+            time.sleep(3)
+    with open(path, "wb") as f:
+        f.write(body)
 
 REGISTER = re.compile(r"webpackChunk\w*\|\|=\[\]\)\.push\(\[\[([^\]]*)\]")
 MODULE = re.compile(r"(?<=[{,])(\d{2,7})\((?:\w(?:,\w){0,2})?\)\{")

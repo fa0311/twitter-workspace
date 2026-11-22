@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-11-21.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-11-22.
 
 ## Environment
 
@@ -27,9 +27,11 @@ This file holds the environment, the routine and the current state. Past states:
   empty home the printed lines, run top to bottom, bring all of the above back in a few minutes.
 - Credentials: the maintainer's GPG key is mounted read-only behind `~/.gnupg`; `/usr/local/bin/git-gpg` (set as `gpg.program` in
   `/etc/gitconfig`) passes the passphrase from the environment, so git signs and sops decrypts twitter-secrets without anyone
-  unlocking anything (REFERENCE, "Sandbox"). The CI age key is not on disk. `gh` runs on `GITHUB_TOKEN` with the scopes
-  `public_repo` and read-only ones (no `workflow`); every repository of the family is public. If a GraphQL-backed command fails on
-  token scopes, use `gh api` REST.
+  unlocking anything (REFERENCE, "Sandbox"). The CI age key is not on disk. `gh` runs on `GITHUB_TOKEN`; a GitHub error of
+  2026-11-22 listed its scopes as `repo`, `workflow`, `read:user`, `read:project`, `write:discussion`, `write:packages` and
+  `delete:packages` (this file said `public_repo` without `workflow` before; when that changed is unknown). It has no
+  `read:org`, so a GraphQL-backed command that asks for it fails (`gh pr edit`): use `gh api` REST (REFERENCE, "GitHub and
+  CI"). Every repository of the family is public.
 - The container has a desktop (KasmVNC, `DISPLAY=:1`) with Google Chrome, and the session offers browser tools (chrome-devtools,
   cua-driver, the T3 preview). None of them has been used against X; the recording scripts drive Playwright's own Chromium.
 
@@ -96,7 +98,11 @@ or jar. What worked on 2026-11-17: `sh /home/kasm-user/twitter-workspace/tools/b
 from the workspace's `twitter-openapi/`, then the "strict client" line of bootstrap in the worktree's `twitter-openapi/` (three
 minutes with the warm uv cache); project branches are made in the worktree's submodules. The State commit goes out with
 `git push origin HEAD:main`, followed by `git -C /home/kasm-user/twitter-workspace pull --ff-only` and `submodule update` there,
-so that the workspace and the next worktree start from it.
+so that the workspace and the next worktree start from it. The runs since then got the same worktree back (branch
+`t3/daily-maintenance-2026-11-17`) with the links, the jar and the venv in place. `recordings/` exists only in the
+workspace, so new dumps go there and the offline set runs on rewritten paths, from the worktree's `twitter-openapi/`:
+`jq -r '.[]' ~/twitter-workspace/recordings/validate_args.json | sed "s#^\.\./recordings/#$HOME/twitter-workspace/recordings/#" > args.txt`,
+then `xargs -d '\n' -a args.txt uv run python ../tools/validate_dumps.py`.
 
 The task lives in T3's state inside the home volume. When `list_scheduled_tasks` no longer shows it, create it again with
 `schedule_task`: `fixed_time` 14:00, `bindToCurrentThread: false`, `freshSession: true`, and this prompt:
@@ -107,20 +113,43 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
-## State (2026-11-21)
+## State (2026-11-22)
 
-- Last daily run: 2026-11-21, by the scheduled task (its merges are from 23:40 JST). The nightly passed on 0773fc8 (130
-  calls, each at 1.0), the first on the placeholder of #147. Merged as delegated, each with a merge commit:
-  twitter-openapi #149 (ruff 0.17.5, `uv.lock`) and #148 (`astral-sh/setup-uv` 10.4.0 in four workflows), both with
-  `build` green, and `build-test` passed on main 28049fb; TwitterInternalAPIDocument #1152 (ruff 0.17.5; the local check
-  of REFERENCE: the merged lock syncs, `GraphQL.md` regenerates identically, the same 82 ruff findings as master; master
-  921e1d2); twitter-openapi-typescript #184 (biome 2.6.8, eleven `@biomejs` entries of the wrapper's `package-lock.json`
-  and nothing else; `npm ci`, `npm run build`, and the same biome findings as master, 2 errors and 5 warnings; the e2e
-  suite was not run, biome takes no part in the build or the tests; master de8bfaf, the publish run found both 0.1.9 on
-  npm and published nothing). #89 and #183 are still mergeable. No alert is new and the parents still do not reach the
-  fixes (satori 0.63.2, `@hono/vite-dev-server` 0.26.1, webdav 5.11.0, picomatch 4.0.7), no issue or outside PR has moved
-  since 11-02, every workflow run since the run of 11-20 succeeded, and no release chain step is due. The run did not use
-  the account.
+- Last daily run: 2026-11-22, by the scheduled task. The nightly failed on 28049fb in two of its 128 calls, the first
+  pages of `UserRepliesTimeline` and `UserTweetsAndReplies` of the placeholder's user: `Not defined:
+  CashtagAttachment.to_timestamp_ms`. The fix is twitter-openapi #150 and a by-product of its sampling is #151, stacked
+  on it; both wait for the LGTM (next two points), and the nightly stays red until #150 is merged. Merged as delegated,
+  each with a merge commit: twitter-snap #124 (`@oclif/plugin-help` 7.0.10, `@oclif/plugin-plugins` 7.0.17, puppeteer
+  25.18.1) and #125 (biome 2.6.8, hono 4.13.19, vitest 5.1.1), both with `tests` green in all six jobs, #125 still
+  mergeable after #124; on master 4de421e and 38c7e91 `tests`, `publish` (0.4.3 is on npm, nothing published) and the
+  Docker build passed. No alert is new, twitter-snap's picomatch alert #234 is gone (the API answers 410, "withdrawn"),
+  and the parents still do not reach the other fixes (satori 0.63.2, `@hono/vite-dev-server` 0.26.1, webdav 5.11.0).
+  No issue or outside PR has moved since 11-02, every other workflow run since the run of 11-21 succeeded, and no
+  release chain step is due. TwitterInternalAPIDocument #1151 is as it was: `develop` got two commits that move only
+  `MetaData.json` (same build 9d554e5), `tiad_check.py` reports the same anomaly and `tiad_chunks.py` the same numbers.
+- twitter-openapi #150 (b959e71 on 28049fb): `CashtagAttachment` gets the optional `candle_size` and `timeframe` (plain
+  strings) and `from_timestamp_ms` and `to_timestamp_ms` (digit strings). Observed with the placeholder's requests: a
+  post in the first page of the placeholder user's replies, there since his reply of 11-21 09:26 UTC (after the nightly
+  of 11-21), carries `{rest_id: "$NVDA", size_variant: 1, timeframe: "1Y", candle_size: "1D", from_timestamp_ms,
+  to_timestamp_ms}`, and `TweetResultByRestId` returns the same; the post that had `{rest_id}` in the strict run of
+  11-20 still has it; 15 cashtag searches bring the sample to 64 attachments on 51 of 328 posts: 30 `{rest_id}`, 32
+  with `size_variant: 0`, 2 with the four keys, the only ones with `size_variant: 1` (posts of 11-21 and 11-22). The
+  public scripts of the web client's builds b0a6ff7 and 9d554e5 render an attachment with `size_variant === 1` as a
+  chart from these four keys, and the composer sends them only together. Concluded: the request is not off and the
+  sample is intact; the spec lacked the keys of an attachment with a chart range. Checked: one strict run on the branch
+  (130 calls at 1.0, every answer 200, the chart attachment in one of them) and the offline set. Not checked: since
+  when X returns the keys (no `size_variant: 1` older than 11-21 in the sample), `size_variant: 1` without them, other
+  values, the page in the real browser (the samples left no question for it), the request side.
+- twitter-openapi #151 (7c2abe4, stacked on #150): `TimelineSmartTag` in `TypeName`, `ContentItemType` and
+  `ItemContentUnion`. Observed: the first page of each of the 12 cashtag searches opens with one such item (`active`,
+  `restId`, `supportsOhlc`, `tradablePlatforms: []`, on `SPCX` also `themeOverride: "Dark"`), the 3 cursor pages have
+  none; the strict client of #150 fails on those 12 answers; the web client's timeline parser has a case for the type
+  that reads exactly these keys. Checked with the branch's client: the 12 answers and the offline set at 1.0. Not
+  checked: a strict run (the day's run went to #150, and the harness sends no cashtag search), an item of
+  `tradablePlatforms`, the type outside search, what the real browser sends for a cashtag search (the requests were the
+  placeholder's with another `rawQuery`). Asked of the maintainer: whether this by-product goes into the spec, and the
+  order of #150 / #151 and the client regenerations #89 / #183, which are on 0773fc8: proposed is the spec first and
+  both regenerations moved onto the new spec commit afterwards, so that each package is released once.
 - TwitterInternalAPIDocument #1151 (Update Document) is open on an anomaly and waits for the maintainer. With the web
   client's build 9d554e5 (before: b0a6ff7) `docs/json/API.json` lost 10.6 % (481417 → 430261 bytes) and
   `docs/json/GraphQL.json` 47 of its 862 operations: 35 community ones (`CommunityByRestId`, `CommunitiesFetchOneQuery`,
@@ -177,7 +206,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `features: {}` (the tool never removes, and removing changes the generated signature); `mode` of
   `conversation_control_details` as a string (as proposed) or an enum of the two recorded values; the affiliate label
   with a mention on the community page (one answer, not typed, `recordings/placeholder_2026-11-20/open_args.json`).
-- Both clients are regenerated from 0773fc8 and wait for the LGTM: twitter_openapi_python #89 (generated 0.1.9, wrapper
+- Both clients are regenerated from 0773fc8 and wait for the LGTM (with #150 / #151 open, see the question above):
+  twitter_openapi_python #89 (generated 0.1.9, wrapper
   0.1.10) and twitter-openapi-typescript #183 (generated 0.1.10, wrapper 0.1.10 on `^0.1.10`). The generated diff is the
   eight models of #147, the new `ConversationControlDetails` and the defaults in the API docs; the wrappers change
   version, dependency and spec hash. Checked for each: four single e2e tests against X (`ViewerBadgeCounts`,
@@ -243,24 +273,27 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   relay checkout has no `node_modules`).
   Not tried here yet: a Playwright script that acts on X, the relay itself
   (`tools/relay_local`), a whole e2e suite of a wrapper, a commit touching a workflow file (the token has no `workflow` scope;
-  merging a Dependabot PR that changes workflows went through on 11-21).
+  merging a Dependabot PR that changes workflows went through on 11-21; on 11-22 the token's scopes included `workflow`).
 - There is no `tools/out/` or `screenshot/` and no spec worktree; the maintainer left the earlier recordings behind on
   purpose (2026-11-16). `recordings/` holds the space answers of 11-17 and 11-18, `placeholder_2026-11-20/` (the dump's
   `requests.ndjson` and `responses/`, the tee's `wire.ndjson` and 680 `wire_responses/`, 16 `controls/`),
-  `cache_raw_2026-11-17/` (the strict run of 11-17, on the previous queryIds) and `cache_raw_2026-11-20/` (the strict run
-  on #147). `validate_args.json` lists 881 answers, all at 1.0 with the client of b92c0ac; the two that do not validate
-  are listed next to their files (`unresolved_args.json`, `open_args.json`).
+  `cache_raw_2026-11-17/` (the strict run of 11-17, on the previous queryIds), `cache_raw_2026-11-20/` (the strict run
+  on #147), `cashtag_2026-11-22/` (the 18 GETs of the diagnosis for #150) and `cache_raw_2026-11-22/` (the strict run on
+  #150). `validate_args.json` lists 1010 answers, all at 1.0 with the clients of #150 and #151; three of them carry the
+  chart attachment, which the client of main does not define. Listed next to their files instead
+  (`unresolved_args.json`, `open_args.json`): the answers that do not validate, among them the 12 first pages of the
+  cashtag searches, which are at 1.0 with the client of #151 and move into the set when it is merged.
 - Nightly green 2026-11-12 .. 11-16 on spec main e48c4bd (6c4914f plus lockfile / CI-only commits; the published clients pin
-  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8.
+  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150).
   The "Review your email" half cover that broke 11-08 .. 11-11 is typed (#141); it may return until someone confirms the email on
   the account (x.com/settings/email).
 - Published: PyPI generated 0.1.8 / wrapper 0.1.9; npm generated 0.1.9 / wrapper 0.1.9 (generated 0.1.7 on npm is a dud without `dist/`);
   twitter-snap 0.4.3 (npm + ghcr: resvg-js rasterizer, satori 0.63 with the border-box wrapper, Biome 2.6); twitter-snap-api main
   8b63e01 on twitter-snap 0.4.3 (Docker green; the maintainer pulls the image); private_bot master aac51dc on clients 0.1.9;
-  relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master d2566ad is ahead of 0.4.3 by dependency bumps only (puppeteer
-  25.17.0, hono, vite, both clients 0.1.9); no release needed until something user-facing lands.
-- Open PRs in the maintained repos: twitter_openapi_python #89, twitter-openapi-typescript #183, TwitterInternalAPIDocument
-  #1151 (the bot's, held on the anomaly above). Account use since 11-13:
+  relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master 38c7e91 is ahead of 0.4.3 by dependency bumps only (puppeteer
+  25.18.1, the oclif plugins, hono, vite, biome, vitest, both clients 0.1.9); no release needed until something user-facing lands.
+- Open PRs in the maintained repos: twitter-openapi #150 and #151, twitter_openapi_python #89, twitter-openapi-typescript
+  #183, TwitterInternalAPIDocument #1151 (the bot's, held on the anomaly above). Account use since 11-13:
   the nightlies, plus on 11-16 twelve single GETs (`UserByScreenName`, `TweetResultByRestId`) and one twitter-snap-api test run
   (three renders with the cookie session), on 11-17 two single GETs (`AudioSpaceById`, `BirdwatchFetchGlobalTimeline`), one
   strict run and four single e2e tests (the space and the Birdwatch timeline in each wrapper), then with the maintainer
@@ -272,12 +305,13 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `PutClientEducationFlag`, the push permission state of the new browser), 19 single GETs (`UserByScreenName` three times, the controls of #147) and one strict run (every answer 200
   except the session's seven 403 of `UsersByRestIds` and nine 429 at its end; `UserByScreenName` answered 200 without
   errors afterwards), and after the LGTM of #147 four single e2e tests in each wrapper and one more `UserByScreenName`
-  GET (200, no errors); the daily run of 11-21 used nothing.
+  GET (200, no errors); the daily run of 11-21 used nothing; the daily run of 11-22 used 18 single GETs within ten
+  minutes (`UserRepliesTimeline`, two `TweetResultByRestId`, 15 `SearchTimeline`) and one strict run five minutes
+  later (every answer 200, no lock).
 - Alerts that stay open because no release of the parent reaches the fix: fflate 0.7.3 pinned by satori (twitter-snap,
   twitter-snap-api); minimatch 9.0.9 and `@hono/node-server` 1.19 under the newest `@hono/vite-dev-server`, dev only (twitter-snap);
-  minimatch 9.0.9 under the newest webdav (private_bot); soupsieve, see the next point. Open without any fixed release:
-  picomatch 4.0.7 (twitter-snap #234, GHSA-fc5q-39xc-vjpf, shown as open on an advisory GitHub withdrew on 11-18;
-  twitter-snap-api, private_bot and the relay lock 4.0.7 as well and have no alert, why only twitter-snap got one is unknown).
+  minimatch 9.0.9 under the newest webdav (private_bot); soupsieve, see the next point. twitter-snap's picomatch alert
+  (#234, on an advisory GitHub withdrew on 11-18) no longer exists since 11-22.
 - Open for the maintainer: `npm deprecate twitter-openapi-typescript-generated@0.1.7`; `requires-python >= 3.11.5` in twitter-openapi and
   twitter_openapi_python (the soupsieve alert may stay open while the locks keep 2.10 for older Pythons); the leftover branch
   `fix/ffmpeg-timeout-seconds` in twitter-snap-api (closed #19, the sandbox cannot delete unmerged branches); twitter-snap-api's
