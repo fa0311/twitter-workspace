@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-11-22.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-11-25.
 
 ## Environment
 
@@ -113,9 +113,36 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
-## State (2026-11-22)
+## State (2026-11-25)
 
-- Last daily run: 2026-11-22, by the scheduled task. The nightly failed on 28049fb in two of its 128 calls, the first
+- Last daily run: 2026-11-25, by hand in a session with the maintainer ("いつもの保守"). The scheduled task failed on
+  11-21 (once), 11-23, 11-24 and 11-25 within a second of its start: T3 shows "You've hit your Fable limit · resets Nov 28,
+  11pm (Asia/Tokyo)"; the task's thread runs `claude-mythos-5-2`. Whether to move the task to another model is asked of
+  the maintainer; until 11-28 it will keep failing.
+- Nightlies: 11-22 23:05 UTC failed on 28049fb in one of its 130 calls, the second page (cursor) of `HomeTimeline`: a
+  post's `limited_actions[].prompt` had `__typename: "BasicLimitedActionPrompt"` and no `cta_type` (the two validation
+  errors of `CtaLimitedActionPrompt`; `headline` / `subtext` raised none). The cashtag failure of the day before did not
+  recur in it. 11-23 and 11-24 23:05 UTC passed on 28049fb (130 calls each); why the cashtag post no longer fails is
+  not checked (#150 is still needed for it). Diagnosis of the `BasicLimitedActionPrompt` answer on 11-25: seven single
+  GETs (`HomeTimeline` page 1 to 5 by cursor, `HomeLatestTimeline` page 1, all 200, in
+  `recordings/limited_2026-11-25/`) carry nine `CtaLimitedActionPrompt` (the positive control) and no
+  `BasicLimitedActionPrompt`; they validate except the known `allowSpineClicks` (the venv's strict client is older than
+  main's spec, which has it). The public scripts of build a4b9c7a: `main` maps both types in one function that reads
+  `cta_type` only when present plus `headline` and `subtext`, and a Relay query in `ondemand.BusinessInsights` selects
+  `BasicLimitedActionPrompt { headline subtext }` (`TimelineRichText`) next to `CtaLimitedActionPrompt { cta_type
+  headline subtext }`; the old build's scripts have the same. Concluded: the answer is a member of the union that X
+  already had, and the request is not off. Not established: a recorded answer with the shape (none of the sample has
+  one, the nightly log holds no body), which posts get it, since when. So no spec PR; the nightly is green again.
+- 11-25: merged as delegated twitter_openapi_python #90 (pydantic 2.14.4, ruff 0.17.6; lock only; master 75794d4).
+  Checked locally on the branch: `uv sync --frozen`, `uv build`, `ruff check` at 362 findings as with master's lock, three
+  e2e tests against X (`UserByScreenName`, `TweetDetail`) passed. No new alert, no issue or outside PR since 11-22, no
+  failed workflow run other than that nightly, no release chain step due; satori, `@hono/vite-dev-server` and webdav
+  have no new release. TwitterInternalAPIDocument #1151 stays held: `develop` has the web client's build a4b9c7a (11-24),
+  the operations are 818 as on 9d554e5, `tiad_check.py` reports the same anomaly and `tiad_chunks.py` the same 110
+  unregistered chunk ids. Since 9d554e5: `responsive_web_supervision_entrypoint_enabled` default true (no string or
+  operation of that name), `responsive_web_profile_media_live_enabled` true for the account, nine queryIds of the
+  BusinessInsights / live / video operations; X Pro caught up with the web client's changes of 11-21 and got `viewerQuery`.
+- 2026-11-22, by the scheduled task. The nightly failed on 28049fb in two of its 128 calls, the first
   pages of `UserRepliesTimeline` and `UserTweetsAndReplies` of the placeholder's user: `Not defined:
   CashtagAttachment.to_timestamp_ms`. The fix is twitter-openapi #150 and a by-product of its sampling is #151, stacked
   on it; both wait for the LGTM (next two points), and the nightly stays red until #150 is merged. Merged as delegated,
@@ -294,7 +321,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   25.18.1, the oclif plugins, hono, vite, biome, vitest, both clients 0.1.9); no release needed until something user-facing lands.
 - Open PRs in the maintained repos: twitter-openapi #150 and #151, twitter_openapi_python #89, twitter-openapi-typescript
   #183, TwitterInternalAPIDocument #1151 (the bot's, held on the anomaly above). Account use since 11-13:
-  the nightlies, plus on 11-16 twelve single GETs (`UserByScreenName`, `TweetResultByRestId`) and one twitter-snap-api test run
+  the nightlies, plus on 11-25 seven single GETs and three e2e tests (above), on 11-16 twelve single GETs (`UserByScreenName`, `TweetResultByRestId`) and one twitter-snap-api test run
   (three renders with the cookie session), on 11-17 two single GETs (`AudioSpaceById`, `BirdwatchFetchGlobalTimeline`), one
   strict run and four single e2e tests (the space and the Birdwatch timeline in each wrapper), then with the maintainer
   present nine `SearchTimeline` and 39 `AudioSpaceById` GETs and four page views of space pages (every answer 200, no lock),
