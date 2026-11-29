@@ -144,17 +144,20 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   44 MB listed); 46 of the 47 lost operations are defined in one of them with the queryId of master's documents (34
   as `e.exports`, 12 as Relay params), the 47th is the rename `ElectionsTimelineIdFeedQuery`; 108 of the 111 ids that
   listed scripts load and none registers are among the 324, the other three are in neither map; no name is shared by
-  two ids (the 109-character cut is not the cause). The fix is #1155 (5e24fb3 on b3e96c8, waits for review): every id
+  two ids (the 109-character cut is not the cause). The fix is #1155 (5e24fb3 on b3e96c8): every id
   of the hash map is listed, the ones without a name under their id (`8e4` in the page is file `80000`), and an
   `e.exports=` without a module id in front is skipped (chunk 47755 bundles the PayPal SDK, on which `marge_exports`
   raised `IndexError`). Checked by running `generator.py` on the two stored pages with the scripts from the CDN: the
   unchanged code reproduces develop's documents for both clients except `MetaData.json`; with the fix the web
   documents have 914 operations (develop 819, master 862), none of develop's lost or altered, the 46 back with entries
   identical to master's, 49 that were in neither (`deleteTweetMutation`, `pinTweetMutation`, `CreateWebSessionBind`,
-  …), `API.json` 493258 bytes; X Pro 871 → 929, none lost or altered. Not checked: the run in Actions; since when the
-  49 have been in chunks without a name. REFERENCE says the repository's code is not changed unless asked, and the
-  maintainer asked for the cause only: #1155 is a proposal and is closed if they do not want it. #1151 stays held
-  until the generator has run with the fix (then `tiad_check.py` decides as always).
+  …), `API.json` 493258 bytes; X Pro 871 → 929, none lost or altered. Not checked: since when the 49 have been in
+  chunks without a name. The maintainer LGTM'd #1155 the same evening: merged (master eb10297), the branch deleted. One
+  `workflow_dispatch` run of the Generator on master (46250063714, 14 minutes, as long as the scheduled runs) wrote
+  `develop` a86dbfd with the same numbers as the local runs (web 914 operations, `API.json` 493258 bytes, 324 numeric
+  keys in `ScriptLoadJson.json`; X Pro 929). `tiad_check.py` then reported no anomaly (862 → 914 and 869 → 929 against
+  master, `electionsTimelineIdFeedQuery` the only removal), and #1151 is merged as delegated (master 6e801f2, `develop`
+  stays). The next "Update Document" PR is opened by the scheduled run.
 - Daily run of 2026-11-29, by the scheduled task (`claude-mythos-5-2` again). No run left a commit, a merge or a PR
   between 11-25 and 11-29. The nightlies of 11-27, 11-28 and 11-29 (23:05 UTC the day before; 11-26 passed) failed on
   28049fb on one call each, the first page of `HomeLatestTimeline`: `TimelineMessagePromptContent.headerText` missing.
@@ -197,7 +200,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `validate_dumps.py` fails on it with `Not defined: AdMetadataContainer.boostCta`, so a nightly fails when such an ad
   is in a page it requests. One object in all stored answers, none in the answers of 11-29. Asked of the maintainer:
   whether to type it from that one item.
-- TwitterInternalAPIDocument #1151 stays held (the cause and the fix: third point): `develop` has the web client's build deb8735 (before: a4b9c7a),
+- TwitterInternalAPIDocument #1151 was held at the daily run (the cause, the fix and the merge: third point): `develop` had the web client's build deb8735 (before: a4b9c7a),
   `tiad_check.py` reports the same anomaly (`API.json` 481417 → 430564 bytes) and 47 lost operations, `tiad_chunks.py`
   33 of them on a module that only an unlisted chunk defines and 111 of 662 loaded chunk ids registered by no listed
   script. Since a4b9c7a: the operation `useLoadXMoneyApiLinkPreviewTransferLinkDetailsQuery` (a Relay query
@@ -414,12 +417,11 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   8b63e01 on twitter-snap 0.4.3 (Docker green; the maintainer pulls the image); private_bot master aac51dc on clients 0.1.9;
   relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master b799b63 is ahead of 0.4.3 by dependency bumps only (puppeteer
   25.18.1, the oclif plugins, hono, vite, biome, vitest, both clients 0.1.9); no release needed until something user-facing lands.
-- Open PRs in the maintained repos: twitter_openapi_python #89, twitter-openapi-typescript #183,
-  TwitterInternalAPIDocument #1155 and #1151 (the bot's, held on the anomaly above). Account use since 11-13:
+- Open PRs in the maintained repos: twitter_openapi_python #89 and twitter-openapi-typescript #183. Account use since 11-13:
   the nightlies, plus on 11-29 six single GETs within twenty minutes (`HomeLatestTimeline` three times, `HomeTimeline`,
   `BirdwatchFetchGlobalTimeline`, `UserSuperFollowTweets`), one strict run and three single e2e tests of the TS wrapper,
-  then with the maintainer present one page GET each of x.com/home and pro.x.com and the single `HomeLatestTimeline`
-  e2e test in each wrapper (every answer 200, no lock), on 11-25 seven single GETs and three e2e tests (above), on 11-16 twelve single GETs (`UserByScreenName`, `TweetResultByRestId`) and one twitter-snap-api test run
+  then with the maintainer present one page GET each of x.com/home and pro.x.com, the single `HomeLatestTimeline`
+  e2e test in each wrapper and one run of the document generator started by hand (every answer 200, no lock), on 11-25 seven single GETs and three e2e tests (above), on 11-16 twelve single GETs (`UserByScreenName`, `TweetResultByRestId`) and one twitter-snap-api test run
   (three renders with the cookie session), on 11-17 two single GETs (`AudioSpaceById`, `BirdwatchFetchGlobalTimeline`), one
   strict run and four single e2e tests (the space and the Birdwatch timeline in each wrapper), then with the maintainer
   present nine `SearchTimeline` and 39 `AudioSpaceById` GETs and four page views of space pages (every answer 200, no lock),

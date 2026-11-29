@@ -253,7 +253,7 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   `docs/json` had on 2026-11-17 .. 11-19 and carried a switch and query ids that `docs/json` did not have on 11-20.
   The generator reads only the scripts of `ScriptLoadJson.json`, a list keyed by chunk name (X cuts names at 109 characters;
   no two ids share a name). The page's inline runtime has two maps, id → name and id → hash, and names a chunk file
-  `(names[id] || id) + "." + hashes[id] + "a.js"`; an id can be written `8e4`. Until #1155 the generator listed the ids of
+  `(names[id] || id) + "." + hashes[id] + "a.js"`; an id can be written `8e4`. Until #1155 (merged 2026-11-29) the generator listed the ids of
   the name map only: of 982 chunks of build deb8735, 324 have no name (X Pro 51b6321: 320 of 988), and an operation X
   moves into one leaves the documents while the client keeps it (46 between b0a6ff7 and 9d554e5, 35 of them community
   ones); `tools/tiad_chunks.py` tells such a loss from a removal by X. One of those chunks bundles the PayPal SDK, whose
