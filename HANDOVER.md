@@ -274,7 +274,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   placeholder's with another `rawQuery`). Asked of the maintainer: whether this by-product goes into the spec, and the
   order of #150 / #151 and the client regenerations #89 / #183: proposed was the spec first and both regenerations
   moved onto the new spec commit afterwards, so that each package is released once (done on 11-29).
-- TwitterInternalAPIDocument #1151 (Update Document) is open on an anomaly and waits for the maintainer. With the web
+- TwitterInternalAPIDocument #1151 (Update Document) was open on an anomaly from 11-21 until its merge on 11-29 (third point). With the web
   client's build 9d554e5 (before: b0a6ff7) `docs/json/API.json` lost 10.6 % (481417 → 430261 bytes) and
   `docs/json/GraphQL.json` 47 of its 862 operations: 35 community ones (`CommunityByRestId`, `CommunitiesFetchOneQuery`,
   `JoinCommunity`, the timelines, the moderation and rule mutations), `GenerateDrmToken`, `useClientEducationFlagMutation`
