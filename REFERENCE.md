@@ -132,6 +132,14 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   the four only together. The first page of a cashtag search (`rawQuery: "$TSLA"`) opens with a `TimelineSmartTag` item
   (the ticker card; cursor pages have none). Such searches are the control sample for anything on a cashtag post: 20
   posts a page, the next page with `"cursor": "<value of the Bottom cursor>"`, counted with `tools/key_shapes.py`.
+- Message prompts (`TimelineMessagePrompt`): the web client parses `content` in one branch per `contentType`
+  (`TimelineInlinePrompt`, `TimelineCompactPrompt`, `TimelineHeaderImagePrompt`, `TimelineLargePrompt`,
+  `TimelineOcfInlinePrompt`); the header image prompt has `optionalHeaderText` where the others have `headerText`. The
+  controls that every strict run returns are the header and footer of `BirdwatchFetchGlobalTimeline` and the prompt of
+  `UserSuperFollowTweets`. A targeted offer at the top of `HomeLatestTimeline` (entry id `flip-prompt-message-…`) is
+  not in every answer: on 2026-11-29 one GET had it and the three answers of the next twenty minutes did not, while
+  the nightlies of three days in a row each had it; what decides is unknown. The single GET that reproduces a failure
+  therefore comes before anything else and its dump is the evidence: the strict run may not see the item again.
 - Media: pbs.twimg.com serves every photo at `?name=orig` (`format=jpg&name=4096x4096` is 404 for some) and keeps serving media of
   deleted posts for a while. Posts can carry ~20 photos. Age-restricted posts give guests a `TweetTombstone`.
 

@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-11-25.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-11-29.
 
 ## Environment
 
@@ -99,7 +99,10 @@ from the workspace's `twitter-openapi/`, then the "strict client" line of bootst
 minutes with the warm uv cache); project branches are made in the worktree's submodules. The State commit goes out with
 `git push origin HEAD:main`, followed by `git -C /home/kasm-user/twitter-workspace pull --ff-only` and `submodule update` there,
 so that the workspace and the next worktree start from it. The runs since then got the same worktree back (branch
-`t3/daily-maintenance-2026-11-17`) with the links, the jar and the venv in place. `recordings/` exists only in the
+`t3/daily-maintenance-2026-11-17`) with the links, the jar and the venv in place. Its branch stays where the last
+scheduled run left it, behind `main` after a run by hand: `git fetch origin && git merge --ff-only origin/main` before
+this file is read, and the spec checkout is on the branch of the last PR, with that run's answers in `cache/` (the
+harness reads them again before its live calls: move them out once they are in `recordings/`). `recordings/` exists only in the
 workspace, so new dumps go there and the offline set runs on rewritten paths, from the worktree's `twitter-openapi/`:
 `jq -r '.[]' ~/twitter-workspace/recordings/validate_args.json | sed "s#^\.\./recordings/#$HOME/twitter-workspace/recordings/#" > args.txt`,
 then `xargs -d '\n' -a args.txt uv run python ../tools/validate_dumps.py`.
@@ -113,9 +116,65 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
-## State (2026-11-25)
+## State (2026-11-29)
 
-- Last daily run: 2026-11-25, by hand in a session with the maintainer ("いつもの保守"). The scheduled task failed on
+- Last daily run: 2026-11-29, by the scheduled task (`claude-mythos-5-2` again). No run left a commit, a merge or a PR
+  between 11-25 and 11-29. The nightlies of 11-27, 11-28 and 11-29 (23:05 UTC the day before; 11-26 passed) failed on
+  28049fb on one call each, the first page of `HomeLatestTimeline`: `TimelineMessagePromptContent.headerText` missing.
+  The fix is twitter-openapi #153 and waits for the LGTM (next point); the nightly stays red until then on the days X
+  serves the item. Merged as delegated, each with a merge commit: twitter-openapi #152 (pyyaml 6.0.4, ruff 0.17.6; lock
+  only; `build` green; main 66c20fd, `build-test` passed), twitter-snap #126 (`@oclif/plugin-plugins` 7.0.18) and #127
+  (biome 2.6.9, hono 4.13.22, vitest 5.1.2, two `@types`; `tests` green in all six jobs, #127 again after Dependabot
+  rebased it on #126; master b799b63: `tests`, `publish` (nothing published, 0.4.3) and the Docker build passed),
+  twitter-openapi-typescript #185 (biome 2.6.9, `@types/node`, vitest 5.1.1; lock only; checked locally against
+  master: `npm ci`, `npm run build`, `npm run lint` with the same 2 errors / 5 warnings / 1 info, three single e2e
+  tests against X; master 4b8c1af, the publish run passed and npm still has 0.1.9 / 0.1.9), TwitterInternalAPIDocument
+  #1154 (ruff 0.17.6) and #1153 (`astral-sh/setup-uv` 10.4.0 in both workflows, the version twitter-openapi's
+  workflows run on since 11-21; checked on the merge of both: `uv sync --frozen`, `gen_md_graphql` identical to the
+  committed `GraphQL.md`, `ruff check` at 82 findings as on master; master b3e96c8). After the merges #150, #151, #153,
+  #89 and #183 are still mergeable. No alert is new; satori 0.63.2, `@hono/vite-dev-server` 0.26.1 and webdav 5.11.0
+  are still the newest. No issue or outside PR since 11-25, no failed workflow run other than the three nightlies, no
+  release chain step due.
+- twitter-openapi #153 (a1f253a on 66c20fd, independent of #150 / #151 and merging with both without a conflict,
+  `dist/` included): `TimelineMessagePromptContent.headerText` no longer required, optional `optionalHeaderText`,
+  `headerRichText`, `headerImage` (`imageVariants` of `{height, url, width}`); `clientEventInfo` and `onClickCallbacks`
+  on the button action; `impressionCallbacks` on `TimelineMessagePrompt`; the callbacks and the event info reuse
+  `Callback` and `CtaClientEventInfo` of the half cover. Observed with the placeholder's request: a single GET at 14:01
+  JST has, after the top cursor, a `TimelineMessagePrompt` with `contentType: "TimelineHeaderImagePrompt"` (X's Black
+  Friday offer for Grok Bot, entry `flip-prompt-message-list-targeted-inline-prompt-black-friday-2026-free-nov27-…`)
+  with those keys and no `headerText`; the prompts of `BirdwatchFetchGlobalTimeline` and `UserSuperFollowTweets` of the
+  same day (`TimelineInlinePrompt`, `TimelineCompactPrompt`) still have `headerText`, `HomeTimeline` page 1 has no
+  prompt; the strict run at 14:10 and single GETs at 14:13 and 14:20 got a first page without the offer. The public
+  scripts of builds b0a6ff7 and deb8735 parse the content in one branch per `contentType` (also `TimelineLargePrompt`,
+  `TimelineOcfInlinePrompt`), the header image branch reading `optionalHeaderText` as the header text, and
+  `loader.MessageHandler` shows `headerImage.imageVariants[0]` and calls `onClickCallbacks` / `impressionCallbacks`.
+  Concluded: the request is not off, X did not change the prompts the spec knew, the spec lacked this content type.
+  Checked with the branch's client: the recorded answer and the day's five others at 1.0, one strict run (130 calls at
+  1.0, every answer 200; its `HomeLatestTimeline` page had no offer, so the new shape rests on the one recorded item),
+  the offline set. Not checked: a second item of the type, what decides whether an answer carries the offer, since
+  when X has the type, the keys the client reads and the item lacked (`secondaryButtonAction`, `action`,
+  `headerImage.backgroundColor`), the page in the real browser. Asked of the maintainer: one object with optional keys
+  (as proposed, the way the half cover was widened in #141) or a union on `contentType`, which changes the type of
+  `content` in the generated clients.
+- Seen on the way, no PR: the `HomeTimeline` page 1 stored on 11-25 (`recordings/limited_2026-11-25/`, now listed in
+  its `open_args.json`) has one promoted post with `adMetadataContainer.boostCta` (`{actionText: "LearnMore",
+  actionUrl, promotedByUserResults: {result: User}}`, next to `isQuickPromote: true`), which the spec does not define:
+  `validate_dumps.py` fails on it with `Not defined: AdMetadataContainer.boostCta`, so a nightly fails when such an ad
+  is in a page it requests. One object in all stored answers, none in the answers of 11-29. Asked of the maintainer:
+  whether to type it from that one item.
+- TwitterInternalAPIDocument #1151 stays held: `develop` has the web client's build deb8735 (before: a4b9c7a),
+  `tiad_check.py` reports the same anomaly (`API.json` 481417 → 430564 bytes) and 47 lost operations, `tiad_chunks.py`
+  33 of them on a module that only an unlisted chunk defines and 111 of 662 loaded chunk ids registered by no listed
+  script. Since a4b9c7a: the operation `useLoadXMoneyApiLinkPreviewTransferLinkDetailsQuery` (a Relay query
+  `get_transfer_link_details(link_id)` in `bundle.Routes`); the switches `payments_auth_token_with_jwt_enabled`
+  (false), `complat_cursor_merge_web_enabled` (default false, true for the account; `loader.CommerceRoot` reads it for a
+  `cursorOneTapMerge` with `email`, `sourceCursorUserId` and `legacyPrivacyAcknowledgementRequired`, next to a
+  `CheckoutWelcomeCursorMerge` component and a `cursor_merge_slide` event; none of it in the script of b0a6ff7) and
+  three `complat_replacement_upgrade_*_arm` (empty; read as the arm `replacementUpgrade`, one switch per platform);
+  `xchat_grok_bots` default false → true; `subscriptions_upsells_home_sidebar_grok_bot_offer_black_friday` true for
+  the account; no new translation string; six queryIds (`viewerQuery`, `contentPageQuery`,
+  `useRedirectToGraduatedAccessQuery`, three BusinessInsights queries).
+- 2026-11-25, by hand in a session with the maintainer ("いつもの保守"). The scheduled task failed on
   11-21 (once), 11-23, 11-24 and 11-25 within a second of its start: T3 shows "You've hit your Fable limit · resets Nov 28,
   11pm (Asia/Tokyo)"; the task's thread runs `claude-mythos-5-2`. Whether to move the task to another model is asked of
   the maintainer; until 11-28 it will keep failing.
@@ -209,8 +268,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   web client's documents too); '{tradeLabel}, {tradeSponsoredLabel}'; `xchat_group_description_enabled` is gone; the
   defaults of `x_sports_post_context_min_spacing` / `..._same_game_min_spacing` follow the account's values of 11-20
   (25 → 5 and 10).
-- Spec main is 28049fb: 0773fc8 plus the two Dependabot merges of 11-21 (lock and workflows; the nightly of 11-21 ran on
-  0773fc8). twitter-openapi #147 (three commits on d31ab31) was merged on 11-20 after the LGTM, and `build`
+- Spec main is 66c20fd: 0773fc8 plus the Dependabot merges of 11-21 (lock and workflows; 28049fb, the nightly of 11-21 ran on
+  0773fc8) and of 11-29 (lock). twitter-openapi #147 (three commits on d31ab31) was merged on 11-20 after the LGTM, and `build`
   passed on main. The daily run had found that TwitterInternalAPIDocument
   listed another queryId than the placeholder for 56 of the spec's 117 GraphQL operations, 38 of them since the day after the recording of 11-05, and the maintainer ordered a
   re-recording ("しようか、暇だから時間かけて丁寧にやっていいよ"). Recorded on 11-20 with the relay's dump in the desktop's Chrome, 53 pages in 14 minutes,
@@ -306,22 +365,27 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `requests.ndjson` and `responses/`, the tee's `wire.ndjson` and 680 `wire_responses/`, 16 `controls/`),
   `cache_raw_2026-11-17/` (the strict run of 11-17, on the previous queryIds), `cache_raw_2026-11-20/` (the strict run
   on #147), `cashtag_2026-11-22/` (the 18 GETs of the diagnosis for #150) and `cache_raw_2026-11-22/` (the strict run on
-  #150). `validate_args.json` lists 1010 answers, all at 1.0 with the clients of #150 and #151; three of them carry the
-  chart attachment, which the client of main does not define. Listed next to their files instead
+  #150), `limited_2026-11-25/` (six answers of that day's GETs), `message_prompt_2026-11-29/` (the six GETs of the diagnosis
+  for #153) and `cache_raw_2026-11-29/` (the strict run on #153). `validate_args.json` lists 1144 answers: the 1010 of
+  11-22 are all at 1.0 with the clients of #150 and #151, the 134 added on 11-29 with the client of #153; three carry the
+  chart attachment, which only the clients of #150 and #151 define, and one the header image prompt, which only the
+  client of #153 defines. Listed next to their files instead
   (`unresolved_args.json`, `open_args.json`): the answers that do not validate, among them the 12 first pages of the
   cashtag searches, which are at 1.0 with the client of #151 and move into the set when it is merged.
 - Nightly green 2026-11-12 .. 11-16 on spec main e48c4bd (6c4914f plus lockfile / CI-only commits; the published clients pin
-  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150).
+  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150) and 11-23 on one (`BasicLimitedActionPrompt`, no PR), green 11-24 .. 11-26, failed 11-27 .. 11-29 on one call (#153).
   The "Review your email" half cover that broke 11-08 .. 11-11 is typed (#141); it may return until someone confirms the email on
   the account (x.com/settings/email).
 - Published: PyPI generated 0.1.8 / wrapper 0.1.9; npm generated 0.1.9 / wrapper 0.1.9 (generated 0.1.7 on npm is a dud without `dist/`);
   twitter-snap 0.4.3 (npm + ghcr: resvg-js rasterizer, satori 0.63 with the border-box wrapper, Biome 2.6); twitter-snap-api main
   8b63e01 on twitter-snap 0.4.3 (Docker green; the maintainer pulls the image); private_bot master aac51dc on clients 0.1.9;
-  relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master 38c7e91 is ahead of 0.4.3 by dependency bumps only (puppeteer
+  relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master b799b63 is ahead of 0.4.3 by dependency bumps only (puppeteer
   25.18.1, the oclif plugins, hono, vite, biome, vitest, both clients 0.1.9); no release needed until something user-facing lands.
-- Open PRs in the maintained repos: twitter-openapi #150 and #151, twitter_openapi_python #89, twitter-openapi-typescript
+- Open PRs in the maintained repos: twitter-openapi #150, #151 and #153, twitter_openapi_python #89, twitter-openapi-typescript
   #183, TwitterInternalAPIDocument #1151 (the bot's, held on the anomaly above). Account use since 11-13:
-  the nightlies, plus on 11-25 seven single GETs and three e2e tests (above), on 11-16 twelve single GETs (`UserByScreenName`, `TweetResultByRestId`) and one twitter-snap-api test run
+  the nightlies, plus on 11-29 six single GETs within twenty minutes (`HomeLatestTimeline` three times, `HomeTimeline`,
+  `BirdwatchFetchGlobalTimeline`, `UserSuperFollowTweets`), one strict run and three single e2e tests of the TS wrapper
+  (every answer 200, no lock), on 11-25 seven single GETs and three e2e tests (above), on 11-16 twelve single GETs (`UserByScreenName`, `TweetResultByRestId`) and one twitter-snap-api test run
   (three renders with the cookie session), on 11-17 two single GETs (`AudioSpaceById`, `BirdwatchFetchGlobalTimeline`), one
   strict run and four single e2e tests (the space and the Birdwatch timeline in each wrapper), then with the maintainer
   present nine `SearchTimeline` and 39 `AudioSpaceById` GETs and four page views of space pages (every answer 200, no lock),
