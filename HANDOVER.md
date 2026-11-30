@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-11-29.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-11-30.
 
 ## Environment
 
@@ -116,15 +116,22 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
-## State (2026-11-29)
+## State (2026-11-30)
 
+- Daily run of 2026-11-30, by the scheduled task. The nightly of 11-30 (11-29 23:05 UTC, the first on dd3c967) passed
+  with 130 calls. No Dependabot PR was open. TwitterInternalAPIDocument #1156 (Update Document, the first after #1155) is
+  merged as delegated (master 95209d1, `develop` stays): the scheduled Generator of 11-29 21:02 UTC ran on 6e801f2 and
+  moved only the dates of the two `MetaData.json` (the builds are deb8735 and, for X Pro, 51b6321, as on 11-29);
+  `tiad_check.py` reported no anomaly and no change of an operation (914 / 929), a queryId, a switch or a string. No
+  alert is new; satori 0.63.2, `@hono/vite-dev-server` 0.26.1 and webdav 5.11.0 are still the newest. No issue or
+  outside PR since 11-29, no failed workflow run, no release chain step due. twitter_openapi_python #89 (659d851) and
+  twitter-openapi-typescript #183 (3a9427a) are still mergeable and wait for the LGTM. The account was not used.
 - 2026-11-29, after the daily run, in the same thread with the maintainer: "openapiは3件 LGTM". twitter-openapi #150,
   #151 and #153 are merged in that order with merge commits (e7f950d, ab7e01d, dd3c967; #153 as proposed, one object
   with optional keys). Before: a local merge of the three rebuilt `dist/` without a difference. After: `build-test`
   passed on the three merge commits, main's tree equals that trial merge, the strict client of main validates the
   offline set (1144 answers at 1.0) and the 12 cashtag searches that waited for #151, which are in the set now (1156).
-  The head branches are deleted. Whether the next nightly is green is not known yet (first one on dd3c967: 11-29 23:05
-  UTC).
+  The head branches are deleted. The first nightly on dd3c967 (11-29 23:05 UTC) passed.
 - Both client regenerations are moved from 0773fc8 to dd3c967 by two more commits each (`generated: regenerate … from
   twitter-openapi dd3c967`, `wrapper: pin twitter-openapi dd3c967`; versions unchanged) and wait for the LGTM:
   twitter_openapi_python #89 (659d851) and twitter-openapi-typescript #183 (3a9427a). The added generated diff is
@@ -157,11 +164,11 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `develop` a86dbfd with the same numbers as the local runs (web 914 operations, `API.json` 493258 bytes, 324 numeric
   keys in `ScriptLoadJson.json`; X Pro 929). `tiad_check.py` then reported no anomaly (862 → 914 and 869 → 929 against
   master, `electionsTimelineIdFeedQuery` the only removal), and #1151 is merged as delegated (master 6e801f2, `develop`
-  stays). The next "Update Document" PR is opened by the scheduled run.
+  stays). The next "Update Document" PR, #1156, was merged at the daily run of 11-30.
 - Daily run of 2026-11-29, by the scheduled task (`claude-mythos-5-2` again). No run left a commit, a merge or a PR
   between 11-25 and 11-29. The nightlies of 11-27, 11-28 and 11-29 (23:05 UTC the day before; 11-26 passed) failed on
   28049fb on one call each, the first page of `HomeLatestTimeline`: `TimelineMessagePromptContent.headerText` missing.
-  The fix is twitter-openapi #153 (next point; merged the same day, first point). Merged as delegated, each with a merge commit: twitter-openapi #152 (pyyaml 6.0.4, ruff 0.17.6; lock
+  The fix is twitter-openapi #153 (next point; merged the same day, see the point on the LGTM of 11-29). Merged as delegated, each with a merge commit: twitter-openapi #152 (pyyaml 6.0.4, ruff 0.17.6; lock
   only; `build` green; main 66c20fd, `build-test` passed), twitter-snap #126 (`@oclif/plugin-plugins` 7.0.18) and #127
   (biome 2.6.9, hono 4.13.22, vitest 5.1.2, two `@types`; `tests` green in all six jobs, #127 again after Dependabot
   rebased it on #126; master b799b63: `tests`, `publish` (nothing published, 0.4.3) and the Docker build passed),
@@ -200,7 +207,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `validate_dumps.py` fails on it with `Not defined: AdMetadataContainer.boostCta`, so a nightly fails when such an ad
   is in a page it requests. One object in all stored answers, none in the answers of 11-29. Asked of the maintainer:
   whether to type it from that one item.
-- TwitterInternalAPIDocument #1151 was held at the daily run (the cause, the fix and the merge: third point): `develop` had the web client's build deb8735 (before: a4b9c7a),
+- TwitterInternalAPIDocument #1151 was held at the daily run (the cause, the fix and the merge: the point on #1155): `develop` had the web client's build deb8735 (before: a4b9c7a),
   `tiad_check.py` reports the same anomaly (`API.json` 481417 → 430564 bytes) and 47 lost operations, `tiad_chunks.py`
   33 of them on a module that only an unlisted chunk defines and 111 of 662 loaded chunk ids registered by no listed
   script. Since a4b9c7a: the operation `useLoadXMoneyApiLinkPreviewTransferLinkDetailsQuery` (a Relay query
@@ -242,7 +249,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 - 2026-11-22, by the scheduled task. The nightly failed on 28049fb in two of its 128 calls, the first
   pages of `UserRepliesTimeline` and `UserTweetsAndReplies` of the placeholder's user: `Not defined:
   CashtagAttachment.to_timestamp_ms`. The fix is twitter-openapi #150 and a by-product of its sampling is #151, stacked
-  on it (both merged on 11-29 after the LGTM, first point). Merged as delegated,
+  on it (both merged on 11-29 after the LGTM, the point on that LGTM). Merged as delegated,
   each with a merge commit: twitter-snap #124 (`@oclif/plugin-help` 7.0.10, `@oclif/plugin-plugins` 7.0.17, puppeteer
   25.18.1) and #125 (biome 2.6.8, hono 4.13.19, vitest 5.1.1), both with `tests` green in all six jobs, #125 still
   mergeable after #124; on master 4de421e and 38c7e91 `tests`, `publish` (0.4.3 is on npm, nothing published) and the
@@ -274,7 +281,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   placeholder's with another `rawQuery`). Asked of the maintainer: whether this by-product goes into the spec, and the
   order of #150 / #151 and the client regenerations #89 / #183: proposed was the spec first and both regenerations
   moved onto the new spec commit afterwards, so that each package is released once (done on 11-29).
-- TwitterInternalAPIDocument #1151 (Update Document) was open on an anomaly from 11-21 until its merge on 11-29 (third point). With the web
+- TwitterInternalAPIDocument #1151 (Update Document) was open on an anomaly from 11-21 until its merge on 11-29 (the point on #1155). With the web
   client's build 9d554e5 (before: b0a6ff7) `docs/json/API.json` lost 10.6 % (481417 → 430261 bytes) and
   `docs/json/GraphQL.json` 47 of its 862 operations: 35 community ones (`CommunityByRestId`, `CommunitiesFetchOneQuery`,
   `JoinCommunity`, the timelines, the moderation and rule mutations), `GenerateDrmToken`, `useClientEducationFlagMutation`
@@ -289,7 +296,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `ElectionsTimelineIdFeedQuery` stands where `electionsTimelineIdFeedQuery` was (a rename by X). Unknown: the other 13
   (twelve operations that carry no module id in the documents, `CommunitiesFetchOneQuery` among them, and
   `CommunityEditQuestion`), whether moved or gone;
-  why the list misses chunks and what the unlisted chunks contain (both established on 11-29, third point: chunks
+  why the list misses chunks and what the unlisted chunks contain (both established on 11-29, the point on #1155: chunks
   without a name; the 13 are in them too). Asked of the maintainer: merge #1151 as it is or hold it until
   the generator lists every chunk, and whether the sandbox should fix the generator (its code is changed only when
   asked; the first step would be one logged-in fetch of x.com/home for the chunk map).
@@ -329,7 +336,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `features: {}` (the tool never removes, and removing changes the generated signature); `mode` of
   `conversation_control_details` as a string (as proposed) or an enum of the two recorded values; the affiliate label
   with a mention on the community page (one answer, not typed, `recordings/placeholder_2026-11-20/open_args.json`).
-- Both clients were regenerated from 0773fc8 on 11-20 (since 11-29 from dd3c967, second point) and wait for the LGTM:
+- Both clients were regenerated from 0773fc8 on 11-20 (since 11-29 from dd3c967, the point on the regenerations) and wait for the LGTM:
   twitter_openapi_python #89 (generated 0.1.9, wrapper
   0.1.10) and twitter-openapi-typescript #183 (generated 0.1.10, wrapper 0.1.10 on `^0.1.10`). The generated diff is the
   eight models of #147, the new `ConversationControlDetails` and the defaults in the API docs; the wrappers change
@@ -409,7 +416,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   of the cashtag searches. Listed next to their files instead (`unresolved_args.json`, `open_args.json`): the answers
   that do not validate.
 - Nightly green 2026-11-12 .. 11-16 on spec main e48c4bd (6c4914f plus lockfile / CI-only commits; the published clients pin
-  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150) and 11-23 on one (`BasicLimitedActionPrompt`, no PR), green 11-24 .. 11-26, failed 11-27 .. 11-29 on one call (#153, merged 11-29).
+  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150) and 11-23 on one (`BasicLimitedActionPrompt`, no PR), green 11-24 .. 11-26, failed 11-27 .. 11-29 on one call (#153, merged 11-29), green 11-30 on dd3c967.
   The "Review your email" half cover that broke 11-08 .. 11-11 is typed (#141); it may return until someone confirms the email on
   the account (x.com/settings/email).
 - Published: PyPI generated 0.1.8 / wrapper 0.1.9; npm generated 0.1.9 / wrapper 0.1.9 (generated 0.1.7 on npm is a dud without `dist/`);
@@ -418,7 +425,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master b799b63 is ahead of 0.4.3 by dependency bumps only (puppeteer
   25.18.1, the oclif plugins, hono, vite, biome, vitest, both clients 0.1.9); no release needed until something user-facing lands.
 - Open PRs in the maintained repos: twitter_openapi_python #89 and twitter-openapi-typescript #183. Account use since 11-13:
-  the nightlies, plus on 11-29 six single GETs within twenty minutes (`HomeLatestTimeline` three times, `HomeTimeline`,
+  the nightlies (nothing else on 11-30), plus on 11-29 six single GETs within twenty minutes (`HomeLatestTimeline` three times, `HomeTimeline`,
   `BirdwatchFetchGlobalTimeline`, `UserSuperFollowTweets`), one strict run and three single e2e tests of the TS wrapper,
   then with the maintainer present one page GET each of x.com/home and pro.x.com, the single `HomeLatestTimeline`
   e2e test in each wrapper and one run of the document generator started by hand (every answer 200, no lock), on 11-25 seven single GETs and three e2e tests (above), on 11-16 twelve single GETs (`UserByScreenName`, `TweetResultByRestId`) and one twitter-snap-api test run
