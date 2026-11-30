@@ -132,7 +132,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
     install, build, lint, typecheck; the five posts of `tools/og_compare` as guest in two themes with master and with
     the branch (eight PNGs byte-identical, the two MP4s equal in size, dimensions, frames and duration); one
     cookie-session render with `--limit 1` (the `TweetDetail` path), byte-identical to the guest render of that post;
-    `src` reads none of the fields the new models add. Not checked: the other operations of a cookie session.
+    `src` reads none of the fields the new models add; `tests` passed in all six jobs. Not checked: the other
+    operations of a cookie session.
   - private_bot #13 (411250b): the same bump. Checked: frozen install, build, lint, the three unit tests. The bot
     calls only `TweetDetail` and was not run.
   Open for the maintainer: whether twitter-snap gets a release once #128 is in (the requests it sends move to the
