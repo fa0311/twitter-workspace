@@ -118,6 +118,26 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 
 ## State (2026-11-30)
 
+- 2026-11-30, after the daily run, in the same thread with the maintainer: "#89 / #183 の LGTM". twitter_openapi_python
+  #89 (master 218e58e) and twitter-openapi-typescript #183 (master c8c762e) are merged with merge commits, the head
+  branches deleted. Both `publish` runs passed. PyPI has generated 0.1.9 / wrapper 0.1.10 (installed from PyPI into a
+  scratch venv, no call to X: `client.py` pins dd3c967, `CashtagAttachment` has the chart keys and the prompt content
+  `header_image`); npm has generated 0.1.10 (5,484 files) / wrapper 0.1.10 (in the packument seven minutes after the
+  run). The next PRs of the chain are open and wait for the LGTM:
+  - twitter-openapi-typescript #186 (a9d6a27): the wrapper's lockfile on generated 0.1.10, six lines. Checked: `npm ci`
+    from the registry, build, lint at 2 errors / 5 warnings / 1 info as on master (with the local `cookies.json` link
+    in the directory biome reports a third, `cookies.json format`), the single e2e test `getHomeLatestTimeline` against
+    X. Not checked: the rest of the suite. Merging publishes nothing.
+  - twitter-snap #128 (5c1f6ae): `package.json` and lockfile on both clients 0.1.10, no version bump. Checked: frozen
+    install, build, lint, typecheck; the five posts of `tools/og_compare` as guest in two themes with master and with
+    the branch (eight PNGs byte-identical, the two MP4s equal in size, dimensions, frames and duration); one
+    cookie-session render with `--limit 1` (the `TweetDetail` path), byte-identical to the guest render of that post;
+    `src` reads none of the fields the new models add. Not checked: the other operations of a cookie session.
+  - private_bot #13 (411250b): the same bump. Checked: frozen install, build, lint, the three unit tests. The bot
+    calls only `TweetDetail` and was not run.
+  Open for the maintainer: whether twitter-snap gets a release once #128 is in (the requests it sends move to the
+  query versions recorded on 11-20, the sampled renders do not change); twitter-snap-api has nothing to bump until
+  then.
 - Daily run of 2026-11-30, by the scheduled task. The nightly of 11-30 (11-29 23:05 UTC, the first on dd3c967) passed
   with 130 calls. No Dependabot PR was open. TwitterInternalAPIDocument #1156 (Update Document, the first after #1155) is
   merged as delegated (master 95209d1, `develop` stays): the scheduled Generator of 11-29 21:02 UTC ran on 6e801f2 and
@@ -125,7 +145,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `tiad_check.py` reported no anomaly and no change of an operation (914 / 929), a queryId, a switch or a string. No
   alert is new; satori 0.63.2, `@hono/vite-dev-server` 0.26.1 and webdav 5.11.0 are still the newest. No issue or
   outside PR since 11-29, no failed workflow run, no release chain step due. twitter_openapi_python #89 (659d851) and
-  twitter-openapi-typescript #183 (3a9427a) are still mergeable and wait for the LGTM. The account was not used.
+  twitter-openapi-typescript #183 (3a9427a) are still mergeable and wait for the LGTM (merged the same day, the
+  point above). The account was not used.
 - 2026-11-29, after the daily run, in the same thread with the maintainer: "openapiは3件 LGTM". twitter-openapi #150,
   #151 and #153 are merged in that order with merge commits (e7f950d, ab7e01d, dd3c967; #153 as proposed, one object
   with optional keys). Before: a local merge of the three rebuilt `dist/` without a difference. After: `build-test`
@@ -133,7 +154,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   offline set (1144 answers at 1.0) and the 12 cashtag searches that waited for #151, which are in the set now (1156).
   The head branches are deleted. The first nightly on dd3c967 (11-29 23:05 UTC) passed.
 - Both client regenerations are moved from 0773fc8 to dd3c967 by two more commits each (`generated: regenerate … from
-  twitter-openapi dd3c967`, `wrapper: pin twitter-openapi dd3c967`; versions unchanged) and wait for the LGTM:
+  twitter-openapi dd3c967`, `wrapper: pin twitter-openapi dd3c967`; versions unchanged) and were merged on 11-30 after the LGTM:
   twitter_openapi_python #89 (659d851) and twitter-openapi-typescript #183 (3a9427a). The added generated diff is
   `CashtagAttachment`, the message prompt models with the two new image models, `TimelineSmartTag` in the union and the
   two enums; no API file. Checked on dd3c967, per wrapper: the single e2e test of `HomeLatestTimeline` against X; all
@@ -336,16 +357,16 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `features: {}` (the tool never removes, and removing changes the generated signature); `mode` of
   `conversation_control_details` as a string (as proposed) or an enum of the two recorded values; the affiliate label
   with a mention on the community page (one answer, not typed, `recordings/placeholder_2026-11-20/open_args.json`).
-- Both clients were regenerated from 0773fc8 on 11-20 (since 11-29 from dd3c967, the point on the regenerations) and wait for the LGTM:
+- Both clients were regenerated from 0773fc8 on 11-20 (since 11-29 from dd3c967, the point on the regenerations; merged on 11-30 after the LGTM):
   twitter_openapi_python #89 (generated 0.1.9, wrapper
   0.1.10) and twitter-openapi-typescript #183 (generated 0.1.10, wrapper 0.1.10 on `^0.1.10`). The generated diff is the
   eight models of #147, the new `ConversationControlDetails` and the defaults in the API docs; the wrappers change
   version, dependency and spec hash. Checked for each: four single e2e tests against X (`ViewerBadgeCounts`,
   `AboutAccountQuery`, `TweetDetail`, `CommunitiesFetchOneQuery`), the recorded answers of 11-20 parsed offline into the
   new fields, the builds, linters as on master (Python: identical output; TS: the counts #181 reported). Not checked: the
-  rest of both suites. Merging publishes to PyPI and npm; then the TS lockfile follow-up once npm has generated 0.1.10.
-  Whether twitter-snap then gets a release is open: the earlier decision waits for a user-facing change, and this
-  placeholder moves `TweetDetail` and the features of `TweetResultByRestId`, which twitter-snap calls.
+  rest of both suites. Whether twitter-snap gets a release with these clients is open: the earlier decision waits for
+  a user-facing change, and this placeholder moves `TweetDetail` and the features of `TweetResultByRestId`, which
+  twitter-snap calls.
 - Not done: the relay's catalog (`packages/server/requests.ndjson`) can be refreshed from the same recording. The
   session's latest requests carry ids of other people's posts and communities, so the variables need a pass before
   anything is published, or a run of the dump with its own page list; the PR belongs to a day without a suite.
@@ -419,13 +440,14 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150) and 11-23 on one (`BasicLimitedActionPrompt`, no PR), green 11-24 .. 11-26, failed 11-27 .. 11-29 on one call (#153, merged 11-29), green 11-30 on dd3c967.
   The "Review your email" half cover that broke 11-08 .. 11-11 is typed (#141); it may return until someone confirms the email on
   the account (x.com/settings/email).
-- Published: PyPI generated 0.1.8 / wrapper 0.1.9; npm generated 0.1.9 / wrapper 0.1.9 (generated 0.1.7 on npm is a dud without `dist/`);
+- Published: PyPI generated 0.1.9 / wrapper 0.1.10; npm generated 0.1.10 / wrapper 0.1.10 (generated 0.1.7 on npm is a dud without `dist/`);
   twitter-snap 0.4.3 (npm + ghcr: resvg-js rasterizer, satori 0.63 with the border-box wrapper, Biome 2.6); twitter-snap-api main
   8b63e01 on twitter-snap 0.4.3 (Docker green; the maintainer pulls the image); private_bot master aac51dc on clients 0.1.9;
   relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master b799b63 is ahead of 0.4.3 by dependency bumps only (puppeteer
   25.18.1, the oclif plugins, hono, vite, biome, vitest, both clients 0.1.9); no release needed until something user-facing lands.
-- Open PRs in the maintained repos: twitter_openapi_python #89 and twitter-openapi-typescript #183. Account use since 11-13:
-  the nightlies (nothing else on 11-30), plus on 11-29 six single GETs within twenty minutes (`HomeLatestTimeline` three times, `HomeTimeline`,
+- Open PRs in the maintained repos: twitter-openapi-typescript #186, twitter-snap #128 and private_bot #13. Account use since 11-13:
+  the nightlies, plus on 11-30 after the LGTM one single e2e test of the TS wrapper (`getHomeLatestTimeline`) and one
+  cookie-session render of twitter-snap (the daily run itself used nothing), on 11-29 six single GETs within twenty minutes (`HomeLatestTimeline` three times, `HomeTimeline`,
   `BirdwatchFetchGlobalTimeline`, `UserSuperFollowTweets`), one strict run and three single e2e tests of the TS wrapper,
   then with the maintainer present one page GET each of x.com/home and pro.x.com, the single `HomeLatestTimeline`
   e2e test in each wrapper and one run of the document generator started by hand (every answer 200, no lock), on 11-25 seven single GETs and three e2e tests (above), on 11-16 twelve single GETs (`UserByScreenName`, `TweetResultByRestId`) and one twitter-snap-api test run

@@ -190,7 +190,9 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   run test/api/<file> -t '^<name>$'` (`cookies.json`) after `npm ci` and `npm install --no-save
   ../twitter-openapi-typescript-generated`, which links the local generated package. The tests log timeline posts: keep their
   output out of anything shown.
-- The TS wrapper's `cookie.json` is not gitignored (its `cookies.json` is); the Python wrapper's is. The wrappers expose cursors and rate-limit headers and
+- The TS wrapper's `cookie.json` is not gitignored (its `cookies.json` is); the Python wrapper's is. Biome checks the
+  linked `cookies.json` too and reports it as one more error (`cookies.json format`): take the link out before comparing
+  lint counts with master. The wrappers expose cursors and rate-limit headers and
   deliberately have no pagination helper.
 
 ## twitter_api_safe_relay
