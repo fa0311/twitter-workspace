@@ -57,7 +57,10 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   direct dependency, add a temporary `overrides` entry, install, remove it, install again. Alerts: `gh api repos/fa0311/<repo>/dependabot/alerts`.
 - pnpm 12 in CI: every dependency with a build script needs an `allowBuilds` entry in `pnpm-workspace.yaml`; Dockerfiles must copy
   `pnpm-workspace.yaml`; a lockfile from an older 12.x breaks `--frozen-lockfile` (`pnpm install --lockfile-only` with the pinned pnpm).
-  Check with `CI=true pnpm install --frozen-lockfile` before pushing.
+  Check with `CI=true pnpm install --frozen-lockfile` before pushing. pnpm holds back a release younger than its minimum
+  release age without failing: `pnpm add` of one installs it and writes `<name>@<version>` into `minimumReleaseAgeExclude`
+  of `pnpm-workspace.yaml` (seen on 2026-12-01 with a release 12 hours old; how long the gate lasts was not looked up). A
+  bump that changes that file is too early.
 - `node:26` images do not ship corepack: `npm install -g corepack && corepack enable` in every Dockerfile; the pnpm version comes from
   `packageManager`.
 - Windows runners check out CRLF: repos with biome need `.gitattributes` (`* text=auto eol=lf`, `*.cmd text eol=crlf`). Biome 2.6
@@ -269,5 +272,7 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   from `master`: the local check is `uv sync --frozen` on the merged lock, `lib.md.gen_md_graphql` over `docs/json/GraphQL.json`
   compared with the committed `docs/markdown/GraphQL.md` (pandas only feeds `to_markdown`), and `ruff check` against master's findings.
 - x-client-transaction-id-pair-dict: `pnpm start` yields 30 pairs in a few minutes without a proxy (`PAIR_MAX=2` for a quick check);
-  pairs stay valid for weeks; not on npm. Lqm1/x-client-transaction-id 0.3.2 was verified identical to the frontend (2026-10-19).
+  pairs stay valid for weeks; not on npm. Its workflow (every four hours) opens x.com logged out through one proxy of
+  `PROXY_LIST`, picked at random for the whole run: when that one does not answer, all 30 navigations time out and nothing
+  is committed (`gh run rerun <id> --failed`; no account is involved). Lqm1/x-client-transaction-id 0.3.2 was verified identical to the frontend (2026-10-19).
 - private_bot: LINE bot calling twitter-snap-api over HTTP; depends on the TS clients directly.

@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-11-30.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-01.
 
 ## Environment
 
@@ -77,7 +77,8 @@ maintenance", starts a fresh session in its own thread every day and works throu
 4. TwitterInternalAPIDocument's "Update Document" PR: `python3 ../tools/tiad_check.py` in its checkout. No anomaly: merged with
    a merge commit, `develop` stays. An anomaly: left open and reported; when operations disappear,
    `python3 ../tools/tiad_chunks.py <dir>` tells from the public scripts whether the web client still has them.
-5. New Dependabot alerts: a PR when the fix is inside the parents' ranges, otherwise the reason goes into State.
+5. New Dependabot alerts: a PR when the fix is inside the parents' ranges, otherwise the reason goes into State. For the
+   alerts State lists as open: whether a new release of the parent reaches the fix (`npm view <parent> version`).
 6. New issues and PRs from others: read and reported, nothing is written on GitHub.
 7. What an earlier merge made due in a release chain: the next PR is opened.
 8. State in this file, with the date of this run on its first line ("new" above means since that date), commit, push.
@@ -116,8 +117,42 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
-## State (2026-11-30)
+## State (2026-12-01)
 
+- Daily run of 2026-12-01, by the scheduled task. The nightly of 12-01 (11-30 23:06 UTC, on dd3c967) passed with 130
+  calls. No Dependabot PR was open. TwitterInternalAPIDocument #1157 (Update Document) is merged as delegated (master
+  e4da4b6, `develop` stays): `tiad_check.py` reported no anomaly. Its 39 files are X Pro's documents moving from build
+  51b6321 to deb8735, the build the web documents have had since #1151: `useLoadXMoneyApiLinkPreviewTransferLinkDetailsQuery`
+  (929 → 930 operations), 22 queryIds, the five switches and two defaults listed in the point on #1151 below,
+  translations in 27 languages and no new string. At the PR's head X Pro's documents equal the web client's in the
+  queryId of every shared operation (the 16 others are its column and deck operations), in every switch default and
+  in the `en` and `ja` strings. In the web documents only the account moved: `timeline_scroll_pointer_events_optimization`
+  true → false, and the experiments `timeline_pointer_events_19084` (treatment) and `grok_xweb_paid_quota_upsell_19862`
+  (control) are gone from its impressions. No alert is new; `@hono/vite-dev-server` 0.26.1 and webdav 5.11.0 are still
+  the newest, satori is not (next point but one). No issue or outside PR since 11-30, no release chain step due.
+  twitter-openapi-typescript #186, twitter-snap #128 (`tests` green in six jobs) and private_bot #13 are still
+  mergeable and wait for the LGTM. The account was not used.
+- x-client-transaction-id-pair-dict: the scheduled run of 12-01 00:34 UTC (46546371282) failed, the only failed
+  workflow run since 11-30. Observed: all 30 navigations ended in `net::ERR_TIMED_OUT at https://x.com/home` within
+  130 seconds, `pair.json` was empty and nothing was committed; `main.ts` takes one proxy of the list at random for
+  the whole run and opens x.com logged out (it reads no cookie); at 14:05 JST each of the six proxies answered
+  `https://x.com/` with 200 twice from the sandbox (curl, 0.5 to 1.2 s); the rerun of the failed job at 14:09 JST
+  passed with 30 pairs (main e4086c5). Not established: which proxy the failed run had (the log masks it) and why it
+  timed out. GitHub had started no run for the 04:00 UTC slot by 05:10 UTC.
+- satori 0.64 came out on 11-30 (0.64.0 at 11:27 UTC, "Match Chrome on more sections of real websites"; 0.64.1 at
+  12:00 UTC, "upgrade fflate to 0.7.5"; 0.64.2 at 16:41 UTC; npm lists a provenance attestation for 0.64.2). 0.64.1
+  is the first release of the parent that reaches the fix of the fflate alerts (0.64.0 still pins 0.7.3; twitter-snap
+  #220; twitter-snap-api #103 gets it through a twitter-snap release). Tried at 14:08 JST in twitter-snap on master b799b63: `pnpm add satori@^0.64.2`
+  resolves fflate 0.7.5 and drops `css-box-shadow`, and pnpm 12.11.2 wrote `satori@0.64.2` into
+  `minimumReleaseAgeExclude` of `pnpm-workspace.yaml` by itself, the release being 12 hours old. Reverted, and the
+  new satori was not run: an unattended run does not exempt a release from that gate. Due at the next run, once
+  `pnpm add` leaves `pnpm-workspace.yaml` alone: the bump as an own PR on master (`package.json`, lockfile) with the
+  visual pass of REFERENCE ("twitter-snap"), unless Dependabot's weekly group (Saturday) brings it first, which then
+  gets the same pass before its merge. Rendered on 0.63.2 as the baseline, as guest, without a failure in 100 s (the
+  files were scratch): the five posts of `tools/og_compare/urls.txt` and four of the README and REFERENCE (SpaceX
+  1786759044948189202 and 2112637394654822514, teslajapan 2113567187046993971, 1770222178279252062), two themes
+  each. For the maintainer: with the bump in, twitter-snap-api's alert closes only after a twitter-snap release, one
+  more reason for the release that is open in the next point.
 - 2026-11-30, after the daily run, in the same thread with the maintainer: "#89 / #183 の LGTM". twitter_openapi_python
   #89 (master 218e58e) and twitter-openapi-typescript #183 (master c8c762e) are merged with merge commits, the head
   branches deleted. Both `publish` runs passed. PyPI has generated 0.1.9 / wrapper 0.1.10 (installed from PyPI into a
@@ -438,7 +473,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   of the cashtag searches. Listed next to their files instead (`unresolved_args.json`, `open_args.json`): the answers
   that do not validate.
 - Nightly green 2026-11-12 .. 11-16 on spec main e48c4bd (6c4914f plus lockfile / CI-only commits; the published clients pin
-  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150) and 11-23 on one (`BasicLimitedActionPrompt`, no PR), green 11-24 .. 11-26, failed 11-27 .. 11-29 on one call (#153, merged 11-29), green 11-30 on dd3c967.
+  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150) and 11-23 on one (`BasicLimitedActionPrompt`, no PR), green 11-24 .. 11-26, failed 11-27 .. 11-29 on one call (#153, merged 11-29), green 11-30 and 12-01 on dd3c967.
   The "Review your email" half cover that broke 11-08 .. 11-11 is typed (#141); it may return until someone confirms the email on
   the account (x.com/settings/email).
 - Published: PyPI generated 0.1.9 / wrapper 0.1.10; npm generated 0.1.10 / wrapper 0.1.10 (generated 0.1.7 on npm is a dud without `dist/`);
@@ -447,7 +482,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master b799b63 is ahead of 0.4.3 by dependency bumps only (puppeteer
   25.18.1, the oclif plugins, hono, vite, biome, vitest, both clients 0.1.9); no release needed until something user-facing lands.
 - Open PRs in the maintained repos: twitter-openapi-typescript #186, twitter-snap #128 and private_bot #13. Account use since 11-13:
-  the nightlies, plus on 11-30 after the LGTM one single e2e test of the TS wrapper (`getHomeLatestTimeline`) and one
+  the nightlies (the daily run of 12-01 used nothing), plus on 11-30 after the LGTM one single e2e test of the TS wrapper (`getHomeLatestTimeline`) and one
   cookie-session render of twitter-snap (the daily run itself used nothing), on 11-29 six single GETs within twenty minutes (`HomeLatestTimeline` three times, `HomeTimeline`,
   `BirdwatchFetchGlobalTimeline`, `UserSuperFollowTweets`), one strict run and three single e2e tests of the TS wrapper,
   then with the maintainer present one page GET each of x.com/home and pro.x.com, the single `HomeLatestTimeline`
@@ -465,8 +500,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   GET (200, no errors); the daily run of 11-21 used nothing; the daily run of 11-22 used 18 single GETs within ten
   minutes (`UserRepliesTimeline`, two `TweetResultByRestId`, 15 `SearchTimeline`) and one strict run five minutes
   later (every answer 200, no lock).
-- Alerts that stay open because no release of the parent reaches the fix: fflate 0.7.3 pinned by satori (twitter-snap,
-  twitter-snap-api); minimatch 9.0.9 and `@hono/node-server` 1.19 under the newest `@hono/vite-dev-server`, dev only (twitter-snap);
+- Alerts that stay open because no release of the parent reaches the fix: fflate 0.7.3 pinned by satori up to 0.63.2
+  (twitter-snap, twitter-snap-api; 0.64.1 has 0.7.5 and the bump is due, the point on satori above); minimatch 9.0.9 and `@hono/node-server` 1.19 under the newest `@hono/vite-dev-server`, dev only (twitter-snap);
   minimatch 9.0.9 under the newest webdav (private_bot); soupsieve, see the next point. twitter-snap's picomatch alert
   (#234, on an advisory GitHub withdrew on 11-18) no longer exists since 11-22.
 - Open for the maintainer: `npm deprecate twitter-openapi-typescript-generated@0.1.7`; `requires-python >= 3.11.5` in twitter-openapi and
