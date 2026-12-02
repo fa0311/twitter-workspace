@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-01.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-02.
 
 ## Environment
 
@@ -117,8 +117,103 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
-## State (2026-12-01)
+## State (2026-12-02)
 
+- Daily run of 2026-12-02, by the scheduled task. The nightly of 12-02 (12-01 23:07 UTC, on dd3c967) passed with 130
+  calls. Merged as delegated, each with a merge commit: twitter-snap #129 (Dependabot's security group: glob 14.0.4 →
+  14.0.7 under `rimraf`, lock only; `tests` green in all six jobs; 14.0.7 came from the package's GitHub Actions through
+  trusted publishing, with a provenance attestation; master 5639db7, where `tests`, `publish` (nothing published,
+  0.4.3) and the Docker build passed), twitter-snap #131 (the same group half an hour later: cross-spawn 7.0.6 →
+  7.1.2 under `oclif`, dev, lock only; `tests` green in all six jobs; master a6eec0c, where `publish` (nothing
+  published) and the Docker build passed and `tests` was still running when this was written) and
+  TwitterInternalAPIDocument #1158 (Update Document; master 5a58063, `develop` stays): `tiad_check.py` reported no
+  anomaly on its 126 files. No issue or outside PR since 12-01, no release chain
+  step due, no failed workflow run other than Dependabot's five update runs (the point on the new alerts).
+  twitter-openapi-typescript #186, twitter-snap #128 and private_bot #13 are still mergeable and wait for the LGTM;
+  #128 and the new #130 merge with master a6eec0c and with each other without a conflict (trial merges).
+  x-client-transaction-id-pair-dict: GitHub started
+  one scheduled run since the rerun of 12-01 (12-01 22:19 UTC, passed). The account was not used.
+- What #1158 shows of X: both clients' documents move from build deb8735 to a01d11a. No operation is added or
+  removed (914 / 930); five queryIds change (`createTweetNoteTweetMutation`, `viewerQuery`, three BusinessInsights
+  queries), none of them a placeholder operation, and the placeholder differs from the documents in the same 16
+  queryIds as before. Switches: `manage_store_source_app` (false; none of the 900 listed scripts names it),
+  `xchat_grok_bots_claim_gating_enabled` (true), for the account
+  `responsive_web_grok_usage_limit_x_subscription_switch_enabled` (false) and `payments_auth_token_with_jwt_enabled`
+  false → true. Four strings: 'Message limit reached', 'Image limit
+  reached', 'Reset usage by switching to the X Subscription.', 'Switch to X Subscription'. Read in the public scripts
+  of a01d11a (the old build's were not fetched, so what of this code is new is not known): the Grok upsell banner
+  (`shared~bundle.Grok~bundle.GrokDrawer~loader.Markdown`) shows a second variant, `x_subscription_switch_banner`,
+  with these four strings when the usage limit switch is true and a migration offer resolved for the user; its
+  button leads to `/i/premium_sign_up?referring_page=grok_limit`, in the Android app's web view to
+  `/settings/subscription?entrypoint=migration:grok_limit&migration=1` (there for any Premium subscriber with
+  `complat_x_migration_enabled`). With the claim gating switch, the Grok bots of XChat need the user claim
+  `xchat_grok_bots` next to the switch of that name; the profile's Message button then opens
+  `/i/chat/bots/default?existing=1` for the user id 2085838061347217408. With the JWT switch and a payments origin,
+  X Money's session comes from `createSession` / `refreshSession` of a remote module (`session`; its contract check
+  throws 'Money core session contract mismatch') that is loaded with that origin as the argument, instead of the
+  GraphQL mutation `create_x_payments_auth_token`.
+- New alerts since 12-01, all three advisories in twitter-snap and in the relay: glob GHSA-qxr8-q827-836c (fixed in
+  14.0.6), minimatch GHSA-cf2h-pxjq-68xw (11.0.0 to 11.0.6, fixed in 11.0.7) and GHSA-hqmv-qgp3-jx75 (11.0.3 to
+  11.0.7, fixed in 11.0.8). twitter-snap: #129 has the glob fix (GitHub closed its alert #235 as fixed at 05:26
+  UTC); for minimatch, Dependabot's run looked at the three locked versions together (11.0.5,
+  5.1.9, 9.0.9), logged `The latest possible version of minimatch that can be installed is 5.1.9` and gave up, so the
+  fix is twitter-snap #130 (first commit 6d6f5cf on 5639db7): the lock moves minimatch 11.0.5 → 11.0.10 under
+  `@oclif/core` (`^11.0.1`, runtime) and `glob` (`^11.0.5`), five lines, `pnpm-workspace.yaml` untouched. Checked on
+  it: frozen install, build, typecheck, lint as on master (23 warnings, 1 info), `--help`, nine posts as guest in two
+  themes (14 PNGs byte-identical to master's, the 4 MP4s equal in size, dimensions, frames and duration), `tests`
+  green in all six jobs. Not checked: which code calls minimatch. Twenty-five minutes after the merge of #129 GitHub
+  opened three more alerts in twitter-snap (05:26 UTC; the advisories are of 12-01): cross-spawn GHSA-ghv9-86vm-4v8m
+  (critical, 7.0.0 to before 7.1.0; 7.0.6 under `oclif`, dev), which Dependabot answered with #131 within a
+  minute; minimatch GHSA-c859-jr93-m5j4 (7.4.0 to 11.0.7, fixed in 11.0.8), which #130 fixes for 11.0.5 and which
+  stays open for 9.0.9; ws GHSA-37g9-w4hg-h9qr (high, 8.x before 8.23.0; 8.22.2 under `puppeteer-core`, `^8.22.1`),
+  which was in the list of neither Dependabot run and is the second commit of #130 (05c290f: ws 8.23.1, four lines;
+  frozen install, build, typecheck; `src` uses puppeteer for the browser login only, and with the commit puppeteer
+  launched its Chrome 157 headless on `about:blank`, evaluated and closed; the renders were not repeated, the
+  login itself was not run, and its `tests` run was at three green jobs of six when this was written). The same versions are locked elsewhere and had no alert yet at 05:30 UTC: ws 8.22.0 in
+  twitter-snap-api, twitter-snap-discord, private_bot (the last two also 8.18.2) and
+  x-client-transaction-id-pair-dict, cross-spawn 7.0.6 in the relay, minimatch 9.0.9 in twitter-snap-discord,
+  twitter-snap-bookmarklet and private_bot; nothing was done there. The relay (alerts #119 to
+  #121): glob 14.0.3 and minimatch 11.0.4 sit under `rimraf` only, a dev dependency of six packages; both Dependabot
+  runs ended with `No update possible for glob 14.0.3` / `minimatch 11.0.4`, and why they find none is unknown:
+  tried locally on main 438bcc0, `pnpm update glob minimatch -r --depth 99 --no-save` (pnpm 11.5.0) moves glob to
+  14.0.7, minimatch to 11.0.10, brace-expansion 5.0.12 → 5.1.2 and `@isaacs/nonrecursive-glob-match` 1.0.3 → 1.1.0
+  in the lock and nothing else (reverted, nothing pushed, nothing built or tested with it). No relay PR: its `test`
+  runs the Playwright suites with the X session in three jobs on every PR and again on the merge, and this run
+  starts no suite. Asked of the maintainer: whether the relay gets that PR for three dev-only alerts, alone or
+  together with other relay work (the catalog refresh below).
+- satori 0.64.2 was tried and is not a PR: with it twitter-snap's output changes, and one change is a defect.
+  0.64.3 came out on 12-01 12:22 UTC and pnpm still held it back at this run; `pnpm add satori@^0.64.2` on master
+  5639db7 resolved 0.64.2 and left `pnpm-workspace.yaml` alone. The lock then still has fflate 0.7.3 under
+  `@shuding/opentype.js` (`^0.7.3`); `pnpm update fflate --depth 99 --no-save` moves that to 0.7.5 and 0.7.3 leaves
+  the lock. Rendered as guest with master and with the bump, nine posts in two themes (`tools/og_compare` plus the
+  four of 12-01); the control is the minimatch branch, whose 14 PNGs are byte-identical to master's. Observed:
+  - All 14 PNGs differ: the ten of unchanged size in 0.8 % to 11 % of the pixels, and the poll's and the SpaceX
+    quote's are 24 px lower. A text line is narrower, so more fits. Measured on the first line of SpaceX
+    1786759332794880339 (17 px Segoe UI Semilight):
+    ink 534 px wide on 0.63.2, 512 px on 0.64.2; headless Chrome gives that string in the same font file 515.3 px
+    of advance (514.4 of ink), and the sum of the single glyphs with twitter-snap's 0.25em spaces is 513.9. The
+    poll's first line: 543 px on 0.64.2 with "poll." on it, Chrome 548.2 of ink, glyph sum 545.5.
+  - The mp4s have a pink row under the video (both themes). The intermediate PNG has the frame's bottom border
+    blended with the marker color over two rows (`ecacec`, `f9c9f8` where 0.63.2 has `e6e6e6`, `ffffff`), although
+    the marker's path has the same whole coordinates in both SVGs. The SVG is 530.75 high on 0.64.2 and 531 on
+    0.63.2; resvg-js makes 531 rows of both and stretches the drawing (shown with a three-rect SVG: height 530.75
+    gives `ecacec` on the border row, 531 does not).
+  - Where the fraction comes from: 0.64.2's types say the layout is computed at 1/64 px and box edges are drawn on
+    whole pixels (`pointScaleFactor`, default 1); the SVG's own height is not rounded. Two sources were found. The
+    date row (`bottonWidget`): `line-height: 20px` on the `<p>`, `font-size: 15px` on its spans; both satori versions
+    hand a px line height down as a ratio of the parent's font size (16 px here: 15 × 1.25), 0.63.2 rounds the row
+    to 19, 0.64.2 keeps 18.75; Chrome gives 20 for the same markup. And a card image with `width: 100%` and no
+    height (three such `<img>` in `ogp`): the quote's SVG is 675.265625 high.
+  - With the line height moved onto the spans (row 20 px, one more than master) every sampled SVG has a whole
+    height except the two of the quote, and the four mp4 frames have no marker pixel.
+  Not done, not verified: the card images, the Make it a Quote theme and pixiv, the test suite on 0.64.2, what
+  0.64.3 changes for the SVG's height, whether upstream means the height to stay unrounded. Seen on the way: in the
+  enlarged corner of master's mp4 the pixels along the arc are pinkish too (no row). Two sheets (`satori-0.64-poll.png`,
+  `satori-0.64-video-edge.png`) and the renders behind them (`-before` is master) are in the workspace's
+  `screenshot/2026-12-02/`; nothing is pushed. The fflate alerts (twitter-snap #220,
+  twitter-snap-api #103) stay open. Asked of the maintainer: take 0.64 with the new text widths and the changes it
+  needs in twitter-snap (the date row, an explicit height for the card images; rounding the SVG's height in
+  `renderPng` instead is a workaround in my reading), or wait for upstream.
 - Daily run of 2026-12-01, by the scheduled task. The nightly of 12-01 (11-30 23:06 UTC, on dd3c967) passed with 130
   calls. No Dependabot PR was open. TwitterInternalAPIDocument #1157 (Update Document) is merged as delegated (master
   e4da4b6, `develop` stays): `tiad_check.py` reported no anomaly. Its 39 files are X Pro's documents moving from build
@@ -145,10 +240,11 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   #220; twitter-snap-api #103 gets it through a twitter-snap release). Tried at 14:08 JST in twitter-snap on master b799b63: `pnpm add satori@^0.64.2`
   resolves fflate 0.7.5 and drops `css-box-shadow`, and pnpm 12.11.2 wrote `satori@0.64.2` into
   `minimumReleaseAgeExclude` of `pnpm-workspace.yaml` by itself, the release being 12 hours old. Reverted, and the
-  new satori was not run: an unattended run does not exempt a release from that gate. Due at the next run, once
+  new satori was not run: an unattended run does not exempt a release from that gate. Planned for the next run, once
   `pnpm add` leaves `pnpm-workspace.yaml` alone: the bump as an own PR on master (`package.json`, lockfile) with the
-  visual pass of REFERENCE ("twitter-snap"), unless Dependabot's weekly group (Saturday) brings it first, which then
-  gets the same pass before its merge. Rendered on 0.63.2 as the baseline, as guest, without a failure in 100 s (the
+  visual pass of REFERENCE ("twitter-snap"); done on 12-02 as far as the visual pass, which found the changes of the
+  point on satori above. When Dependabot's weekly group (Saturday) brings 0.64, that PR is not merged on green
+  `tests`: it gets the same findings. Rendered on 0.63.2 as the baseline, as guest, without a failure in 100 s (the
   files were scratch): the five posts of `tools/og_compare/urls.txt` and four of the README and REFERENCE (SpaceX
   1786759044948189202 and 2112637394654822514, teslajapan 2113567187046993971, 1770222178279252062), two themes
   each. For the maintainer: with the bump in, twitter-snap-api's alert closes only after a twitter-snap release, one
@@ -473,16 +569,16 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   of the cashtag searches. Listed next to their files instead (`unresolved_args.json`, `open_args.json`): the answers
   that do not validate.
 - Nightly green 2026-11-12 .. 11-16 on spec main e48c4bd (6c4914f plus lockfile / CI-only commits; the published clients pin
-  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150) and 11-23 on one (`BasicLimitedActionPrompt`, no PR), green 11-24 .. 11-26, failed 11-27 .. 11-29 on one call (#153, merged 11-29), green 11-30 and 12-01 on dd3c967.
+  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150) and 11-23 on one (`BasicLimitedActionPrompt`, no PR), green 11-24 .. 11-26, failed 11-27 .. 11-29 on one call (#153, merged 11-29), green 11-30 .. 12-02 on dd3c967.
   The "Review your email" half cover that broke 11-08 .. 11-11 is typed (#141); it may return until someone confirms the email on
   the account (x.com/settings/email).
 - Published: PyPI generated 0.1.9 / wrapper 0.1.10; npm generated 0.1.10 / wrapper 0.1.10 (generated 0.1.7 on npm is a dud without `dist/`);
   twitter-snap 0.4.3 (npm + ghcr: resvg-js rasterizer, satori 0.63 with the border-box wrapper, Biome 2.6); twitter-snap-api main
   8b63e01 on twitter-snap 0.4.3 (Docker green; the maintainer pulls the image); private_bot master aac51dc on clients 0.1.9;
-  relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master b799b63 is ahead of 0.4.3 by dependency bumps only (puppeteer
-  25.18.1, the oclif plugins, hono, vite, biome, vitest, both clients 0.1.9); no release needed until something user-facing lands.
-- Open PRs in the maintained repos: twitter-openapi-typescript #186, twitter-snap #128 and private_bot #13. Account use since 11-13:
-  the nightlies (the daily run of 12-01 used nothing), plus on 11-30 after the LGTM one single e2e test of the TS wrapper (`getHomeLatestTimeline`) and one
+  relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master a6eec0c is ahead of 0.4.3 by dependency bumps only (puppeteer
+  25.18.1, the oclif plugins, hono, vite, biome, vitest, glob, cross-spawn, both clients 0.1.9); no release needed until something user-facing lands.
+- Open PRs in the maintained repos: twitter-openapi-typescript #186, twitter-snap #128 and #130, private_bot #13. Account use since 11-13:
+  the nightlies (the daily runs of 12-01 and 12-02 used nothing), plus on 11-30 after the LGTM one single e2e test of the TS wrapper (`getHomeLatestTimeline`) and one
   cookie-session render of twitter-snap (the daily run itself used nothing), on 11-29 six single GETs within twenty minutes (`HomeLatestTimeline` three times, `HomeTimeline`,
   `BirdwatchFetchGlobalTimeline`, `UserSuperFollowTweets`), one strict run and three single e2e tests of the TS wrapper,
   then with the maintainer present one page GET each of x.com/home and pro.x.com, the single `HomeLatestTimeline`
@@ -500,8 +596,10 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   GET (200, no errors); the daily run of 11-21 used nothing; the daily run of 11-22 used 18 single GETs within ten
   minutes (`UserRepliesTimeline`, two `TweetResultByRestId`, 15 `SearchTimeline`) and one strict run five minutes
   later (every answer 200, no lock).
-- Alerts that stay open because no release of the parent reaches the fix: fflate 0.7.3 pinned by satori up to 0.63.2
-  (twitter-snap, twitter-snap-api; 0.64.1 has 0.7.5 and the bump is due, the point on satori above); minimatch 9.0.9 and `@hono/node-server` 1.19 under the newest `@hono/vite-dev-server`, dev only (twitter-snap);
+- Alerts that stay open: fflate 0.7.3 pinned by satori up to 0.63.2 (twitter-snap, twitter-snap-api; 0.64.1 has 0.7.5, and
+  what holds the bump is the point on satori above); glob and minimatch 11 in the relay (the point on the new alerts);
+  and because no release of the parent reaches the fix (`@hono/vite-dev-server` 0.26.1 and webdav 5.11.0 are still the
+  newest on 12-02): minimatch 9.0.9 and `@hono/node-server` 1.19 under the newest `@hono/vite-dev-server`, dev only (twitter-snap);
   minimatch 9.0.9 under the newest webdav (private_bot); soupsieve, see the next point. twitter-snap's picomatch alert
   (#234, on an advisory GitHub withdrew on 11-18) no longer exists since 11-22.
 - Open for the maintainer: `npm deprecate twitter-openapi-typescript-generated@0.1.7`; `requires-python >= 3.11.5` in twitter-openapi and

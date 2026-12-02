@@ -53,14 +53,22 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   test.yml --ref <branch>` or push a commit.
 - Dependabot: `groups` are configured everywhere; version updates are off in the relay, twitter-snap-api and private_bot (every relay
   CI run logs in to X). Security updates of nested packages fail with `security_update_not_possible` when the parent's range does not
-  reach the fix. Manual fix inside ranges: `pnpm update <pkg> --no-save` (`-r --depth 99` in a workspace); for a package that is also a
+  reach the fix, and for every locked version of a package at once: with minimatch locked at 5.1.9, 9.0.9 and 11.0.5 the run gave up
+  over 5.1.9 and left 11.0.5 alone although its parents allow the fix (twitter-snap, 2026-12-01). The run's log
+  (`gh api repos/<r>/actions/runs/<id>/logs`, a zip) names the version it stopped at. Alerts for advisories that were a day old
+  opened only 25 minutes after a push to the default branch (twitter-snap, 2026-12-02; other repositories locking the same
+  versions had none yet), and Dependabot's run followed within seconds: look at the alerts again at the end of a run.
+  Manual fix inside ranges: `pnpm update <pkg> --no-save` (`-r --depth 99` in a workspace); for a package that is also a
   direct dependency, add a temporary `overrides` entry, install, remove it, install again. Alerts: `gh api repos/fa0311/<repo>/dependabot/alerts`.
 - pnpm 12 in CI: every dependency with a build script needs an `allowBuilds` entry in `pnpm-workspace.yaml`; Dockerfiles must copy
   `pnpm-workspace.yaml`; a lockfile from an older 12.x breaks `--frozen-lockfile` (`pnpm install --lockfile-only` with the pinned pnpm).
   Check with `CI=true pnpm install --frozen-lockfile` before pushing. pnpm holds back a release younger than its minimum
   release age without failing: `pnpm add` of one installs it and writes `<name>@<version>` into `minimumReleaseAgeExclude`
-  of `pnpm-workspace.yaml` (seen on 2026-12-01 with a release 12 hours old; how long the gate lasts was not looked up). A
-  bump that changes that file is too early.
+  of `pnpm-workspace.yaml` (seen on 2026-12-01 with a release 12 hours old). A bump that changes that file is too early.
+  The age is pnpm's default (twitter-snap and the relay set no `minimumReleaseAge`); seen held back at 12 and 17 hours, let through at
+  33 and 36 hours, and a range then resolves to the newest release that is old enough (`^0.64.2` gave 0.64.2 while
+  0.64.3 was 17 hours old). Dependabot's updater runs `pnpm update` with `--config.minimum-release-age=0` (its log of
+  2026-12-02), so its PRs are not held to that age.
 - `node:26` images do not ship corepack: `npm install -g corepack && corepack enable` in every Dockerfile; the pnpm version comes from
   `packageManager`.
 - Windows runners check out CRLF: repos with biome need `.gitattributes` (`* text=auto eol=lf`, `*.cmd text eol=crlf`). Biome 2.6
@@ -221,7 +229,17 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   scale 2). satori ≥ 0.34 lays out like a browser: content-box by default and absolutely positioned elements painted above in-flow
   siblings; `renderPng` therefore wraps the element with `<style>* { box-sizing: border-box }</style>` and the poll texts are
   `position: relative`. A satori bump still needs a visual pass: `tools/og_compare/` (`render.sh <outdir> node bin/run.js`,
-  `compare.cjs <a> <b>`, `montage.cjs`; they need `sharp` installed next to them). satori ≥ 0.33.5 pins `fflate` 0.7.3 (medium advisory, not fixable in range).
+  `compare.cjs <a> <b>`, `montage.cjs`; they need `sharp` installed next to them). satori 0.33.5 to 0.63.2 pins `fflate` 0.7.3
+  (medium advisory, not fixable in range); 0.64.1 pins 0.7.5, and `@shuding/opentype.js` (`^0.7.3`) follows only with
+  `pnpm update fflate --depth 99 --no-save`.
+- satori 0.64 (looked at on 2026-12-02 with 0.64.2, not adopted): the layout is computed at 1/64 px and box edges are drawn on
+  whole pixels (option `pointScaleFactor`, default 1), but the SVG's own height stays unrounded, and resvg-js rounds the size and
+  stretches the drawing to it. Horizontal edges are then blended over two rows, the more the further down, the video blank's
+  included, which leaves a pink row under the video. A height with a fraction comes from an `<img>` with a width and no height,
+  and from a px `line-height` on a parent whose children set another `font-size`: satori (0.63.2 too, which rounds the result)
+  hands it down as a ratio of the parent's font size, Chrome as the length. Text lines are 3 to 4 % narrower than on 0.63.2
+  (two lines measured) and as wide as Chrome sets the same font, so line breaks move. What shows it: the `height` of the
+  `<svg>` satori returns is not a whole number (write the SVG out from the built `dist/utils/render.js`).
 - Text is a flex-wrap of UAX #14 units (`linebreak`, `src/utils/text.ts`); satori has no inline flow. satori clips an `<img>` only by its
   own `borderRadius` (put border + radius on the image). Fonts: `loadFonts(dir)` (Segoe UI / Meiryo set), twemoji images and Noto
   subsets from Google Fonts as satori asset fallback (`src/utils/render.ts`).
