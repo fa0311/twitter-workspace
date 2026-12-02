@@ -50,3 +50,12 @@
 	path = x-client-transaction-id-pair-dict
 	url = https://github.com/fa0311/x-client-transaction-id-pair-dict
 	ignore = untracked
+[submodule "latest-user-agent"]
+	path = latest-user-agent
+	url = https://github.com/fa0311/latest-user-agent
+[submodule "pixiv-latest-version"]
+	path = pixiv-latest-version
+	url = https://github.com/fa0311/pixiv-latest-version
+[submodule "twitter-openapi-docs"]
+	path = twitter-openapi-docs
+	url = https://github.com/fa0311/twitter-openapi-docs
