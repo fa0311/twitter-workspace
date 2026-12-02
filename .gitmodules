@@ -65,3 +65,6 @@
 [submodule "x-client-transaction-id-extract-browser"]
 	path = x-client-transaction-id-extract-browser
 	url = https://github.com/fa0311/x-client-transaction-id-extract-browser
+[submodule "x-client-transaction-id-generater"]
+	path = x-client-transaction-id-generater
+	url = https://github.com/fa0311/x-client-transaction-id-generater
