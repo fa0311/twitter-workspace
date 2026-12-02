@@ -124,8 +124,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   14.0.7 under `rimraf`, lock only; `tests` green in all six jobs; 14.0.7 came from the package's GitHub Actions through
   trusted publishing, with a provenance attestation; master 5639db7, where `tests`, `publish` (nothing published,
   0.4.3) and the Docker build passed), twitter-snap #131 (the same group half an hour later: cross-spawn 7.0.6 →
-  7.1.2 under `oclif`, dev, lock only; `tests` green in all six jobs; master a6eec0c, where `publish` (nothing
-  published) and the Docker build passed and `tests` was still running when this was written) and
+  7.1.2 under `oclif`, dev, lock only; `tests` green in all six jobs; master a6eec0c, where `tests`, `publish`
+  (nothing published) and the Docker build passed) and
   TwitterInternalAPIDocument #1158 (Update Document; master 5a58063, `develop` stays): `tiad_check.py` reported no
   anomaly on its 126 files. No issue or outside PR since 12-01, no release chain
   step due, no failed workflow run other than Dependabot's five update runs (the point on the new alerts).
@@ -168,8 +168,9 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   stays open for 9.0.9; ws GHSA-37g9-w4hg-h9qr (high, 8.x before 8.23.0; 8.22.2 under `puppeteer-core`, `^8.22.1`),
   which was in the list of neither Dependabot run and is the second commit of #130 (05c290f: ws 8.23.1, four lines;
   frozen install, build, typecheck; `src` uses puppeteer for the browser login only, and with the commit puppeteer
-  launched its Chrome 157 headless on `about:blank`, evaluated and closed; the renders were not repeated, the
-  login itself was not run, and its `tests` run was at three green jobs of six when this was written). The same versions are locked elsewhere and had no alert yet at 05:30 UTC: ws 8.22.0 in
+  launched its Chrome 157 headless on `about:blank`, evaluated and closed, and `tests` passed in all six jobs; the
+  renders were not repeated and the login itself was not run). The same versions are locked elsewhere and had no
+  alert yet at 05:30 UTC: ws 8.22.0 in
   twitter-snap-api, twitter-snap-discord, private_bot (the last two also 8.18.2) and
   x-client-transaction-id-pair-dict, cross-spawn 7.0.6 in the relay, minimatch 9.0.9 in twitter-snap-discord,
   twitter-snap-bookmarklet and private_bot; nothing was done there. The relay (alerts #119 to

@@ -229,7 +229,7 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   scale 2). satori ≥ 0.34 lays out like a browser: content-box by default and absolutely positioned elements painted above in-flow
   siblings; `renderPng` therefore wraps the element with `<style>* { box-sizing: border-box }</style>` and the poll texts are
   `position: relative`. A satori bump still needs a visual pass: `tools/og_compare/` (`render.sh <outdir> node bin/run.js`,
-  `compare.cjs <a> <b>`, `montage.cjs`; they need `sharp` installed next to them). satori 0.33.5 to 0.63.2 pins `fflate` 0.7.3
+  `compare.cjs <a> <b>`, `montage.cjs`; they need `sharp` installed next to them). satori 0.33.5 to 0.64.0 pins `fflate` 0.7.3
   (medium advisory, not fixable in range); 0.64.1 pins 0.7.5, and `@shuding/opentype.js` (`^0.7.3`) follows only with
   `pnpm update fflate --depth 99 --no-save`.
 - satori 0.64 (looked at on 2026-12-02 with 0.64.2, not adopted): the layout is computed at 1/64 px and box edges are drawn on
