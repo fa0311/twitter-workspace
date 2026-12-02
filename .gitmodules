@@ -62,3 +62,6 @@
 [submodule "twitter-tid-deobf-fork"]
 	path = twitter-tid-deobf-fork
 	url = https://github.com/fa0311/twitter-tid-deobf-fork
+[submodule "x-client-transaction-id-extract-browser"]
+	path = x-client-transaction-id-extract-browser
+	url = https://github.com/fa0311/x-client-transaction-id-extract-browser
