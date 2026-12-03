@@ -43,11 +43,11 @@ This file holds the environment, the routine and the current state. Past states:
 - `twitter_openapi_python/`, `twitter-openapi-typescript/`: clients; the generated package is a subdirectory with the spec as a submodule.
 - `twitter-snap*/`: the renderer (reference consumer of the TS client) and its apps; `twitter_api_safe_relay*/`: relay and its skill;
   `TwitterInternalAPIDocument/` (drift detector only); `twitter-secrets/`, `x-client-transaction-id-pair-dict/`, `private_bot/`.
-- Added by the maintainer on 2026-12-02 without a word on what the sandbox does there, surveyed on 12-03 and otherwise
-  untouched (State): `latest-user-agent/` and `pixiv-latest-version/` (files their own workflows write),
-  `twitter-openapi-docs/`, `twitter-tid-deobf-fork/`, and `x-client-transaction-id-generater/` →
+- Added by the maintainer on 2026-12-02 and maintained like the rest since 12-03 (the maintainer: all of them; daily
+  survey, Dependabot merges, alerts): `latest-user-agent/` and `pixiv-latest-version/` (files their own workflows
+  write), `twitter-openapi-docs/`, `twitter-tid-deobf-fork/`, and `x-client-transaction-id-generater/` →
   `x-client-transaction-id-extract-browser/` → pair-dict, npm dependencies in that order (the TS wrapper depends on the
-  generater too).
+  generater too). None of them has a PR check: Dependabot PRs are checked locally (State, 12-03 evening, says how).
 - `tools/` local scripts (`tools/README.md`); `recordings/` raw X responses with `validate_args.json`, the offline set every spec
   change must pass at exactly 1.0 before a PR (absent here, see State); `screenshot/{date}/` renders for the maintainer.
 
@@ -125,14 +125,51 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 
 ## State (2026-12-03)
 
-- Session by hand, 18:10 JST. The home volume had lost the JRE, the jar, the venv, Playwright and every submodule
-  checkout (bootstrap cloned all 19 and printed the install lines, which ran through), and `list_scheduled_tasks`
-  was empty: "Daily maintenance" was created again as in "Daily run" (next run 12-04 14:00 JST). Observed at
-  09:10 UTC: still no scheduled run in any of the 19 repositories since pair-dict's of 12-02 20:39 UTC (pair-dict's
-  slots of 08:00 UTC missed as well), while every workflow is `active`, githubstatus says "All Systems Operational"
-  with no open incident, and vercel/next.js has scheduled runs at 08:50, 08:57 and 09:08 UTC. Cause unknown. No new
-  PR, issue, alert or workflow run since the daily run. The account was not used; the question of the daily run
-  (start the nightly and the Generator by hand?) stands.
+- Session by hand, 18:10 to 19:40 JST. The home volume had lost the JRE, the jar, the venv, Playwright and every
+  submodule checkout (bootstrap cloned all 19, its install lines ran through), and `list_scheduled_tasks` was empty:
+  "Daily maintenance" was created again as in "Daily run" (next run 12-04 14:00 JST). The maintainer's answers: the
+  six new repositories are all maintained; the deobfuscation and the two switched-off workflows are looked at and
+  fixed where that is possible, otherwise left. The account was not used.
+- Schedules: at 09:30 UTC still no scheduled run in any of the 19 repositories since pair-dict's of 12-02 20:39 UTC
+  (pair-dict's slots of 00:00, 04:00 and 08:00 missed), while every workflow is `active`, githubstatus says "All
+  Systems Operational" and vercel/next.js has scheduled runs at 08:50, 08:57 and 09:08 UTC. Push and Dependabot
+  runs start normally in the account (deobf-fork's `Daily` on the merges below). The maintainer asked whether this
+  is GitHub's delay; what was found: missed slots do not arrive later, and the community thread
+  https://github.com/orgs/community/discussions/185355 (scheduled runs stop while `workflow_dispatch` works,
+  reports from 2026-01 to 11-23) quotes a reply that a push to the default branch resyncs the schedules; others
+  there say it did not help them. Cause unknown. For the next run: whether `twitter-tid-deobf-fork` (`Daily`, 22:00
+  UTC) and `twitter-openapi-docs`, which got human pushes to `main` at 09:21 and 09:26 UTC, have scheduled runs
+  again while the others do not.
+- `twitter-tid-deobf-fork`: why `run:fork` / `run:additional` fail since 2025-09-05: X's `ondemand.s` of that day
+  starts with a Sentry debug-id `!function(){...}()`, which `getStringDeobfFuncs` took for the string shifter, and
+  today's build also has the shifter inside a sequence and temporaries in proxy arguments. Fix: #15 (below). Control:
+  with #15 the `source/a.js` of 161f6c6 (2025-09-04) gives `fork.js` and `additional2.js` identical to that commit's,
+  apart from the random object names. `run:base` (obfio's `deobf.js`) fails since before 2025-09-02 and is not
+  touched. Merged as delegated: Dependabot #6, #8, #9, #10, #16, #17, #18 (lock; #18 also `@babel/core` `^7.29.17`),
+  each batch checked with the control: outputs identical to 161f6c6's. No alert left.
+- `x-client-transaction-id-extract-browser`: local e2e = puppeteer with `/usr/bin/google-chrome`, a page whose user
+  agent has `HeadlessChrome/` replaced by `Chrome/` (as pair-dict does; without it `crypto.subtle` is missing),
+  `createSession` on x.com as guest, `initKeyConverter` returns a key with `obfiowerehiring`. Merged #3, #4, #6, #7
+  (main and each branch gave the key). Own #5 closed unmerged: #6 + #7 were the same change minus ip-address, whose
+  alerts #3 had already fixed. #2 (tar-fs 3.0.9, 2025-06) is a conflict and obsolete (the lock has 3.1.1); left open.
+  `pnpm install --frozen-lockfile` exits 1 here on pnpm 12's ignored puppeteer build script, on main as well. Six
+  alerts are left: basic-ftp 5.3.1 (fixed in 6.2.x), zod 3.25.76 (4.6.6), extract-zip 2.0.1 (no fix). Puppeteer
+  24.43.1, the newest in `^24.7.2`, still pulls all three; they need puppeteer 26 (asked).
+- `twitter-openapi-docs`: the site (Pages from `main` `/docs`, the committed build of 2023) loads the spec at run
+  time from twitter-openapi's `main`, so it is current without a rebuild; the two `dev` entries of its URL list
+  answer 404 (no `dev` branch). `Builder` (switched off for inactivity) only rebuilds and pushes to `master`, a
+  branch that does not exist: left off. Merged #3 (semver, lock) and #5 (vite 4.2.0 → 6.4.5, Dependabot's
+  replacement of #1): built with pnpm 8 (`npx -y pnpm@8`, the lock is v6), main's and the PR's build served locally
+  render the same Swagger UI (93 operation blocks, screenshots byte-identical). `docs/` was not rebuilt. 100 alerts
+  are left, mostly axios, dompurify and minimatch under swagger-ui-react 4 (Dependabot: `latest-resolvable-version`
+  axios 1.4.0); not looked at further.
+- `pixiv-latest-version`: `Daily` (switched off on 2026-04-20 after failures) cannot be fixed as it is: pixiv.net
+  is now a Next.js app (`pixiv-web-next`) on every page tried, there is no `common-path` script with
+  `version:"..."` any more, and the real web client (Chrome, no login, three pages) sends its nine `/ajax/` requests
+  without `version`. Pages carry a 40-hex `buildId`; whether that is a successor is unknown. Left off.
+- `latest-user-agent`: own #6 (hono and @hono/node-server inside their ranges, seven alerts). `pnpm run collect` on
+  Linux (desktop display) gave 18 keys with the same header names per browser on main and on the branch. Dependabot
+  #2 (idna, `requirements.txt` gone) is obsolete; left open.
 - Daily run of 2026-12-03, by the scheduled task. GitHub started no nightly for 12-03, and the run went by the one of
   12-02 (12-01 23:07 UTC, passed). Observed at 14:10 JST: no scheduled run has started in any of the 19 repositories
   since pair-dict's of 12-02 20:39 UTC. Missing are the Generator of TwitterInternalAPIDocument and the update of
