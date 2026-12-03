@@ -14,7 +14,8 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
 - A `cd` in one Bash call moves the working directory of the following ones: use absolute paths and `git -C`. `pkill -f` matches
   the calling shell; kill by pid.
 - The shell is zsh: an unquoted `$var` is not word-split, an unmatched glob such as `--include=*.ts` aborts the command, `=word` is
-  expanded; quote globs, use arrays or `${=var}`.
+  expanded; quote globs, use arrays or `${=var}`. `path` is `PATH` as an array: `while read sha path` empties it
+  (`command not found: git`).
 - The GPG key is passphrase-protected and the agent never has it cached: plain `gpg` hangs waiting for the passphrase, with
   `--batch` too. `/usr/local/bin/git-gpg` is `gpg --batch --pinentry-mode loopback` with the passphrase from
   `GPG_PASSPHRASE`; git calls it by itself, and it takes any other gpg arguments (`git-gpg -bsau <key>`, `git-gpg -d <file>`).
@@ -37,6 +38,11 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   Retarget the children first (`gh api -X PATCH repos/<r>/pulls/<n> -f base=<new>`) and merge bottom-up into the default branch;
   recovery is `git push origin <sha>:refs/heads/<name>`, `gh pr reopen`, then the PATCH. A grouped Dependabot PR that fails is
   superseded by an own PR with the same bumps.
+- Scheduled runs can stay out in every repository of the account while GitHub's status page is green and a
+  `workflow_dispatch` run starts and passes (2026-12-03, from 12-02 20:39 UTC on, after an Actions incident that GitHub
+  closed at 20:51 UTC; the cause is unknown). What shows it: `gh api 'repos/<r>/actions/runs?event=schedule&per_page=3'`
+  per repository, next to the same call on a large public repository (home-assistant/core has scheduled runs every
+  hour). A workflow GitHub switched off is `disabled_inactivity` in `gh workflow list --all`.
 - `gh pr edit` asks GraphQL for a field that needs `read:org` and fails on this token: a PR description is changed with
   `gh api -X PATCH repos/<r>/pulls/<n> -F body=@<file>`.
 - The token cannot transfer issues: open a copy in the target repo and close the original with "Moved to …". Workflows that record
@@ -239,7 +245,9 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   and from a px `line-height` on a parent whose children set another `font-size`: satori (0.63.2 too, which rounds the result)
   hands it down as a ratio of the parent's font size, Chrome as the length. Text lines are 3 to 4 % narrower than on 0.63.2
   (two lines measured) and as wide as Chrome sets the same font, so line breaks move. What shows it: the `height` of the
-  `<svg>` satori returns is not a whole number (write the SVG out from the built `dist/utils/render.js`).
+  `<svg>` satori returns is not a whole number (write the SVG out from the built `dist/utils/render.js`). The row is pale
+  (`e2badf`, `f1d0f0` in an mp4 frame): the marker scan below misses it, `r-g > 30 and b-g > 30` finds it. 0.64.3 gives
+  the same heights and the same output as 0.64.2 (seven posts, 2026-12-03).
 - Text is a flex-wrap of UAX #14 units (`linebreak`, `src/utils/text.ts`); satori has no inline flow. satori clips an `<img>` only by its
   own `borderRadius` (put border + radius on the image). Fonts: `loadFonts(dir)` (Segoe UI / Meiryo set), twemoji images and Noto
   subsets from Google Fonts as satori asset fallback (`src/utils/render.ts`).
@@ -294,3 +302,9 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   `PROXY_LIST`, picked at random for the whole run: when that one does not answer, all 30 navigations time out and nothing
   is committed (`gh run rerun <id> --failed`; no account is involved). Lqm1/x-client-transaction-id 0.3.2 was verified identical to the frontend (2026-10-19).
 - private_bot: LINE bot calling twitter-snap-api over HTTP; depends on the TS clients directly.
+- In the workspace since 2026-12-02 (what the sandbox does there is not decided, see `HANDOVER.md`): latest-user-agent,
+  whose `header.json` the spec's harness, TwitterInternalAPIDocument, twitter-snap's pixiv service and the workspace's
+  tools fetch from raw.githubusercontent.com at run time; pixiv-latest-version; twitter-openapi-docs;
+  twitter-tid-deobf-fork; x-client-transaction-id-generater (npm; a dependency of the TS wrapper) and
+  x-client-transaction-id-extract-browser (npm; puppeteer plus the generater; pair-dict depends on it). None has a PR
+  check or a `dependabot.yml`; the four with a workflow run it on a schedule and on every push to `main`.

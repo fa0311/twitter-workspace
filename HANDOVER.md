@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-02.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-03.
 
 ## Environment
 
@@ -43,6 +43,11 @@ This file holds the environment, the routine and the current state. Past states:
 - `twitter_openapi_python/`, `twitter-openapi-typescript/`: clients; the generated package is a subdirectory with the spec as a submodule.
 - `twitter-snap*/`: the renderer (reference consumer of the TS client) and its apps; `twitter_api_safe_relay*/`: relay and its skill;
   `TwitterInternalAPIDocument/` (drift detector only); `twitter-secrets/`, `x-client-transaction-id-pair-dict/`, `private_bot/`.
+- Added by the maintainer on 2026-12-02 without a word on what the sandbox does there, surveyed on 12-03 and otherwise
+  untouched (State): `latest-user-agent/` and `pixiv-latest-version/` (files their own workflows write),
+  `twitter-openapi-docs/`, `twitter-tid-deobf-fork/`, and `x-client-transaction-id-generater/` →
+  `x-client-transaction-id-extract-browser/` → pair-dict, npm dependencies in that order (the TS wrapper depends on the
+  generater too).
 - `tools/` local scripts (`tools/README.md`); `recordings/` raw X responses with `validate_args.json`, the offline set every spec
   change must pass at exactly 1.0 before a PR (absent here, see State); `screenshot/{date}/` renders for the maintainer.
 
@@ -100,7 +105,8 @@ from the workspace's `twitter-openapi/`, then the "strict client" line of bootst
 minutes with the warm uv cache); project branches are made in the worktree's submodules. The State commit goes out with
 `git push origin HEAD:main`, followed by `git -C /home/kasm-user/twitter-workspace pull --ff-only` and `submodule update` there,
 so that the workspace and the next worktree start from it. The runs since then got the same worktree back (branch
-`t3/daily-maintenance-2026-11-17`) with the links, the jar and the venv in place. Its branch stays where the last
+`t3/daily-maintenance-2026-11-17`) with the links, the jar and the venv in place; a submodule that `main` gained in
+between arrives uninitialised (`git submodule update --init <path>`). Its branch stays where the last
 scheduled run left it, behind `main` after a run by hand: `git fetch origin && git merge --ff-only origin/main` before
 this file is read, and the spec checkout is on the branch of the last PR, with that run's answers in `cache/` (the
 harness reads them again before its live calls: move them out once they are in `recordings/`). `recordings/` exists only in the
@@ -117,7 +123,71 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
-## State (2026-12-02)
+## State (2026-12-03)
+
+- Daily run of 2026-12-03, by the scheduled task. GitHub started no nightly for 12-03, and the run went by the one of
+  12-02 (12-01 23:07 UTC, passed). Observed at 14:10 JST: no scheduled run has started in any of the 19 repositories
+  since pair-dict's of 12-02 20:39 UTC. Missing are the Generator of TwitterInternalAPIDocument and the update of
+  latest-user-agent (21:00 UTC), the Daily of twitter-tid-deobf-fork (22:00), the nightly (23:00) and pair-dict's slots
+  of 00:00 and 04:00. GitHub's status page lists "Incident with Webhooks and Actions" for 12-02 16:26 to 20:51 UTC
+  ("Some Actions workflow runs may be delayed or fail to start") and said "All Systems Operational" at 14:00 JST. The
+  control: home-assistant/core and vercel/next.js have scheduled runs in every hour from 12-02 21:00 to 12-03 05:00
+  UTC. And pair-dict's workflow, started by hand at 05:07 UTC (no account in it), ran and passed (30 pairs, main
+  fe49729). So GitHub's schedule works elsewhere and Actions runs for the account; why the account's schedules stay
+  out is unknown. pair-dict's had been thin before the incident: two runs on 12-01 and one on 12-02, where 11-28 to
+  11-30 had six a day. The nightly and the Generator spend the account and were not started. No "Update Document" PR
+  exists (`develop` 0cca2c4 is what #1158 merged), so the documents show nothing new of X. Asked of the maintainer:
+  whether the nightly (`gh workflow run live-test.yaml -R fa0311/twitter-openapi`) and the Generator are started by
+  hand, and whether a daily run may start them itself on a day without a scheduled run. For the next run: which
+  repositories have scheduled runs again, and whether pair-dict, whose main moved through the run started by hand,
+  differs from the others in that.
+- The same run, the thirteen repositories: no Dependabot PR is open, no alert is new (looked at again at the end; the
+  newest is twitter-snap's of 12-02 05:26 UTC), no issue or outside PR since 12-02, no failed workflow run, no release
+  chain step due. Every default branch is where the run of 12-02 left it (pair-dict's moves by itself).
+  `@hono/vite-dev-server` 0.26.1, webdav 5.11.0 and satori 0.64.3 are still the newest; puppeteer-core 26.0.0 came out
+  on 12-02 08:25 UTC (twitter-snap locks 25.18.1; a major that Saturday's weekly group may bring).
+  twitter-openapi-typescript #186, twitter-snap #128 and #130 and private_bot #13 are still mergeable (`clean`) and
+  wait for the LGTM. The account was not used.
+- satori 0.64.3 gives what 0.64.2 gives. On twitter-snap master a6eec0c `pnpm add satori@^0.64.2` now resolves 0.64.3
+  and leaves `pnpm-workspace.yaml` alone. Rendered as guest with 0.64.3 and with 0.64.2 from two scratch copies, seven
+  posts in two themes (the five of `tools/og_compare`, SpaceX 2112637394654822514 and 1786759044948189202): the
+  `<svg>` heights of all 18 satori calls are equal, 14 of them with a fraction (530.75 … 678.015625); the ten PNGs
+  are byte-identical; the decoded video streams of the four mp4s are identical (`ffmpeg -map 0:v -f md5`; the files
+  differ, equal in size). The first frame of both video posts on 0.64.3 has pinkish pixels in two adjacent rows under
+  the video (`e2badf`, `f1d0f0`); the 0.63.2 frame of 12-02 has none. Nothing is pushed, and the question of the point
+  on satori below stands as asked.
+- The maintainer added six submodules to this repository on 12-02 (four commits, 16:06 to 16:48 JST, pushed from
+  elsewhere; no document changed with them). `CLAUDE.md` names the repositories of the family without them, and what
+  the sandbox is to do there was not said. This run read them and merged, pushed and started nothing there. Observed:
+  - `latest-user-agent` (main d2ee067): browser headers as JSON, written daily by its `update` workflow (cron 21:00
+    UTC, last run 12-01). `header.json` is fetched from raw.githubusercontent.com by twitter-openapi's harness (the
+    nightly), TwitterInternalAPIDocument's `lib/twitter.py`, twitter-snap's pixiv service and `tools/graphql_get.py`.
+    7 alerts (6 medium, 1 low). Dependabot #2 (idna, 2024-04) changes a `requirements.txt` the repository no longer
+    has, a conflict.
+  - `pixiv-latest-version` (main 549b8e3): pixiv's build id in `version.txt`. Its `Daily` workflow is
+    `disabled_inactivity`; last run 2026-04-20, last commit 2026-02-18. No alert, nothing open, and nothing in the
+    workspace reads it (grep).
+  - `twitter-openapi-docs` (main 1c68024, last commit 2023-09-19): a vite site with twitter-openapi as a submodule.
+    Its `Builder` workflow is `disabled_inactivity`. 136 alerts (2 critical, 54 high). Dependabot #3 (semver,
+    2023-08, lock only, clean) and #1 (vite, 2023-06, a conflict).
+  - `twitter-tid-deobf-fork` (main bcc1519, 80 stars): a daily deobfuscation of X's transaction id script (cron
+    22:00 UTC, last run 12-01). The workflow runs end as successes while every commit since 2025-09-05 says
+    `run:base failed run:fork failed run:additional failed`; the last one with a `succeeded` is of 2025-09-04. Why
+    they fail was not looked at. 15 alerts (10 high). Dependabot #6, #8, #9, #10 (2025-04 to 2026-04, lock only,
+    clean). Issues #4 and #5 from others (2025-04).
+  - `x-client-transaction-id-extract-browser` (main 8455a23, last commit 2025-11-09, npm 0.0.3): puppeteer and the
+    generater; no workflow. 22 alerts (1 critical, 12 high; on basic-ftp, ip-address, js-yaml, extract-zip, ws and
+    zod). Dependabot #3 (ip-address, 2026-10) and #4 (basic-ftp, 2026-11) are lock only and clean, #2
+    (tar-fs, 2025-06) is a conflict. Own issue #1 "docs". pair-dict depends on it (`^0.0.3`).
+  - `x-client-transaction-id-generater` (main 3cdb520, last commit 2025-04-29, npm 0.0.7): no workflow, no alert,
+    nothing open. extract-browser (`^0.0.6`) and the TS wrapper (`^0.0.7`) depend on it.
+  None has a `dependabot.yml`: the ten PRs are security updates. Not merged, although Dependabot merges are delegated
+  in every repository: three of the six are written by their own workflows, one has not moved since 2023 (memory:
+  generated and automated repositories and dead ends are left alone unless asked), the PRs are up to three years
+  old, none of the six has a check on a PR, and in the four with a workflow a push to `main` starts it. Asked of
+  the maintainer: which of the six the sandbox maintains
+  (Dependabot merges, alerts, the daily survey), and whether the failing deobfuscation and the two workflows GitHub
+  switched off are to be looked at or left.
 
 - Daily run of 2026-12-02, by the scheduled task. The nightly of 12-02 (12-01 23:07 UTC, on dd3c967) passed with 130
   calls. Merged as delegated, each with a merge commit: twitter-snap #129 (Dependabot's security group: glob 14.0.4 →
@@ -207,8 +277,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
     height (three such `<img>` in `ogp`): the quote's SVG is 675.265625 high.
   - With the line height moved onto the spans (row 20 px, one more than master) every sampled SVG has a whole
     height except the two of the quote, and the four mp4 frames have no marker pixel.
-  Not done, not verified: the card images, the Make it a Quote theme and pixiv, the test suite on 0.64.2, what
-  0.64.3 changes for the SVG's height, whether upstream means the height to stay unrounded. Seen on the way: in the
+  Not done, not verified: the card images, the Make it a Quote theme and pixiv, the test suite on 0.64.2, whether
+  upstream means the height to stay unrounded (0.64.3 changes nothing in the sampled output, the point of 12-03). Seen on the way: in the
   enlarged corner of master's mp4 the pixels along the arc are pinkish too (no row). Two sheets (`satori-0.64-poll.png`,
   `satori-0.64-video-edge.png`) and the renders behind them (`-before` is master) are in the workspace's
   `screenshot/2026-12-02/`; nothing is pushed. The fflate alerts (twitter-snap #220,
@@ -570,7 +640,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   of the cashtag searches. Listed next to their files instead (`unresolved_args.json`, `open_args.json`): the answers
   that do not validate.
 - Nightly green 2026-11-12 .. 11-16 on spec main e48c4bd (6c4914f plus lockfile / CI-only commits; the published clients pin
-  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150) and 11-23 on one (`BasicLimitedActionPrompt`, no PR), green 11-24 .. 11-26, failed 11-27 .. 11-29 on one call (#153, merged 11-29), green 11-30 .. 12-02 on dd3c967.
+  6c4914f), failed 11-17 on two calls (#145), green 11-18 .. 11-20 on d31ab31 and 11-21 on 0773fc8, failed 11-22 on 28049fb on two calls (#150) and 11-23 on one (`BasicLimitedActionPrompt`, no PR), green 11-24 .. 11-26, failed 11-27 .. 11-29 on one call (#153, merged 11-29), green 11-30 .. 12-02 on dd3c967, no run on 12-03 (GitHub's schedule, the first point).
   The "Review your email" half cover that broke 11-08 .. 11-11 is typed (#141); it may return until someone confirms the email on
   the account (x.com/settings/email).
 - Published: PyPI generated 0.1.9 / wrapper 0.1.10; npm generated 0.1.10 / wrapper 0.1.10 (generated 0.1.7 on npm is a dud without `dist/`);
@@ -578,8 +648,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   8b63e01 on twitter-snap 0.4.3 (Docker green; the maintainer pulls the image); private_bot master aac51dc on clients 0.1.9;
   relay 0.4.3 / dashboard 0.2.3 / mcp 0.4.2. twitter-snap master a6eec0c is ahead of 0.4.3 by dependency bumps only (puppeteer
   25.18.1, the oclif plugins, hono, vite, biome, vitest, glob, cross-spawn, both clients 0.1.9); no release needed until something user-facing lands.
-- Open PRs in the maintained repos: twitter-openapi-typescript #186, twitter-snap #128 and #130, private_bot #13. Account use since 11-13:
-  the nightlies (the daily runs of 12-01 and 12-02 used nothing), plus on 11-30 after the LGTM one single e2e test of the TS wrapper (`getHomeLatestTimeline`) and one
+- Open PRs in the maintained repos: twitter-openapi-typescript #186, twitter-snap #128 and #130, private_bot #13 (and Dependabot's ten old ones in the six repositories added on 12-02, the point on them). Account use since 11-13:
+  the nightlies (the daily runs of 12-01, 12-02 and 12-03 used nothing), plus on 11-30 after the LGTM one single e2e test of the TS wrapper (`getHomeLatestTimeline`) and one
   cookie-session render of twitter-snap (the daily run itself used nothing), on 11-29 six single GETs within twenty minutes (`HomeLatestTimeline` three times, `HomeTimeline`,
   `BirdwatchFetchGlobalTimeline`, `UserSuperFollowTweets`), one strict run and three single e2e tests of the TS wrapper,
   then with the maintainer present one page GET each of x.com/home and pro.x.com, the single `HomeLatestTimeline`
@@ -600,7 +670,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 - Alerts that stay open: fflate 0.7.3 pinned by satori up to 0.63.2 (twitter-snap, twitter-snap-api; 0.64.1 has 0.7.5, and
   what holds the bump is the point on satori above); glob and minimatch 11 in the relay (the point on the new alerts);
   and because no release of the parent reaches the fix (`@hono/vite-dev-server` 0.26.1 and webdav 5.11.0 are still the
-  newest on 12-02): minimatch 9.0.9 and `@hono/node-server` 1.19 under the newest `@hono/vite-dev-server`, dev only (twitter-snap);
+  newest on 12-03): minimatch 9.0.9 and `@hono/node-server` 1.19 under the newest `@hono/vite-dev-server`, dev only (twitter-snap);
   minimatch 9.0.9 under the newest webdav (private_bot); soupsieve, see the next point. twitter-snap's picomatch alert
   (#234, on an advisory GitHub withdrew on 11-18) no longer exists since 11-22.
 - Open for the maintainer: `npm deprecate twitter-openapi-typescript-generated@0.1.7`; `requires-python >= 3.11.5` in twitter-openapi and
