@@ -43,9 +43,9 @@ This file holds the environment, the routine and the current state. Past states:
 - `twitter_openapi_python/`, `twitter-openapi-typescript/`: clients; the generated package is a subdirectory with the spec as a submodule.
 - `twitter-snap*/`: the renderer (reference consumer of the TS client) and its apps; `twitter_api_safe_relay*/`: relay and its skill;
   `TwitterInternalAPIDocument/` (drift detector only); `twitter-secrets/`, `x-client-transaction-id-pair-dict/`, `private_bot/`.
-- Added by the maintainer on 2026-12-02 and maintained like the rest since 12-03 (the maintainer: all of them; daily
-  survey, Dependabot merges, alerts): `latest-user-agent/` and `pixiv-latest-version/` (files their own workflows
-  write), `twitter-openapi-docs/`, `twitter-tid-deobf-fork/`, and `x-client-transaction-id-generater/` →
+- Added by the maintainer on 2026-12-02 and maintained like the rest since 12-03 (daily survey, Dependabot merges,
+  alerts): `latest-user-agent/` (files its own workflow writes), `twitter-openapi-docs/` (left as it is, REFERENCE),
+  `twitter-tid-deobf-fork/`, and `x-client-transaction-id-generater/` →
   `x-client-transaction-id-extract-browser/` → pair-dict, npm dependencies in that order (the TS wrapper depends on the
   generater too). None of them has a PR check: Dependabot PRs are checked locally (State, 12-03 evening, says how).
 - `tools/` local scripts (`tools/README.md`); `recordings/` raw X responses with `validate_args.json`, the offline set every spec
@@ -125,6 +125,12 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 
 ## State (2026-12-03)
 
+- Later the same evening, with the maintainer: twitter-tid-deobf-fork #15 and latest-user-agent #6 merged on their
+  LGTM (b4a2652, 2bdafa1; each push starts the repository's own workflow, no account). pixiv-latest-version is no
+  longer maintained and was removed from this workspace. The obsolete Dependabot PRs extract-browser #2 and
+  latest-user-agent #2 were closed (Dependabot PRs are delegated: merge or close). twitter-openapi-docs stays as it
+  is. deobf-fork's push run of b4a2652 committed 19a0abd, `run:base failed run:fork succeeded run:additional
+  succeeded`, the first `succeeded` since 2025-09-04.
 - Session by hand, 18:10 to 19:40 JST. The home volume had lost the JRE, the jar, the venv, Playwright and every
   submodule checkout (bootstrap cloned all 19, its install lines ran through), and `list_scheduled_tasks` was empty:
   "Daily maintenance" was created again as in "Daily run" (next run 12-04 14:00 JST). The maintainer's answers: the

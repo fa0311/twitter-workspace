@@ -302,9 +302,11 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   `PROXY_LIST`, picked at random for the whole run: when that one does not answer, all 30 navigations time out and nothing
   is committed (`gh run rerun <id> --failed`; no account is involved). Lqm1/x-client-transaction-id 0.3.2 was verified identical to the frontend (2026-10-19).
 - private_bot: LINE bot calling twitter-snap-api over HTTP; depends on the TS clients directly.
-- In the workspace since 2026-12-02 (what the sandbox does there is not decided, see `HANDOVER.md`): latest-user-agent,
-  whose `header.json` the spec's harness, TwitterInternalAPIDocument, twitter-snap's pixiv service and the workspace's
-  tools fetch from raw.githubusercontent.com at run time; pixiv-latest-version; twitter-openapi-docs;
-  twitter-tid-deobf-fork; x-client-transaction-id-generater (npm; a dependency of the TS wrapper) and
-  x-client-transaction-id-extract-browser (npm; puppeteer plus the generater; pair-dict depends on it). None has a PR
-  check or a `dependabot.yml`; the four with a workflow run it on a schedule and on every push to `main`.
+- In the workspace since 2026-12-02, maintained since 12-03: latest-user-agent, whose `header.json` the spec's harness,
+  TwitterInternalAPIDocument, twitter-snap's pixiv service and the workspace's tools fetch from raw.githubusercontent.com
+  at run time; twitter-openapi-docs (left as it is: the committed 2023 build on Pages loads the spec from
+  twitter-openapi's `main` at run time; `Builder` stays switched off); twitter-tid-deobf-fork;
+  x-client-transaction-id-generater (npm; a dependency of the TS wrapper) and x-client-transaction-id-extract-browser
+  (npm; puppeteer plus the generater; pair-dict depends on it). None has a PR check or a `dependabot.yml`; the three
+  with a live workflow run it on a schedule and on every push to `main`. pixiv-latest-version was removed from the
+  workspace on 12-03 and is no longer maintained (pixiv's web client dropped the `version` it tracked).
