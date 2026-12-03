@@ -125,6 +125,14 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 
 ## State (2026-12-03)
 
+- Session by hand, 18:10 JST. The home volume had lost the JRE, the jar, the venv, Playwright and every submodule
+  checkout (bootstrap cloned all 19 and printed the install lines, which ran through), and `list_scheduled_tasks`
+  was empty: "Daily maintenance" was created again as in "Daily run" (next run 12-04 14:00 JST). Observed at
+  09:10 UTC: still no scheduled run in any of the 19 repositories since pair-dict's of 12-02 20:39 UTC (pair-dict's
+  slots of 08:00 UTC missed as well), while every workflow is `active`, githubstatus says "All Systems Operational"
+  with no open incident, and vercel/next.js has scheduled runs at 08:50, 08:57 and 09:08 UTC. Cause unknown. No new
+  PR, issue, alert or workflow run since the daily run. The account was not used; the question of the daily run
+  (start the nightly and the Generator by hand?) stands.
 - Daily run of 2026-12-03, by the scheduled task. GitHub started no nightly for 12-03, and the run went by the one of
   12-02 (12-01 23:07 UTC, passed). Observed at 14:10 JST: no scheduled run has started in any of the 19 repositories
   since pair-dict's of 12-02 20:39 UTC. Missing are the Generator of TwitterInternalAPIDocument and the update of
