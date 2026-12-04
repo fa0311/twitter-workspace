@@ -143,6 +143,14 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   twitter-snap #132 (clients ^0.1.11; 6 `unit-tests` passed, `publish` found 0.4.3 already on npm, Docker passed) and
   private_bot #15 (clients ^0.1.11; `build`, `lint` locally, Docker deploy passed). Open: the twitter-snap release
   question of 11-30 (0.4.3 is still the published version, now behind master by the client bumps).
+- Then, on the maintainer's question about the release and the other repositories: twitter-snap master differs from 0.4.3
+  (60f2485) only in `package.json` lower bounds and the lockfile, no source; 0.4.3 asks for the clients at `^0.1.8`, so a fresh
+  install already gets 0.1.11. twitter-snap-api #29 (lockfile only: clients 0.1.8 → 0.1.11 under twitter-snap 0.4.3; typecheck,
+  build, lint, `GET image /twitter` with the cookie) merged; its Docker run failed because BtbN's `latest` dropped n9.0
+  (REFERENCE), fixed by #30 (`build.sh` on n9.1; `GET video /twitter` on n9.1, nvenc h264 / hevc on the sandbox GPU) and all four
+  images built on 2091010. private_bot Dependabot #14 (fast-xml-parser 5.12.1, ws 8.23.1; frozen install, build, lint, three
+  tests) merged, deploy passed, alerts #215 / #216 closed; #211 / #214 (minimatch under webdav) stay. Its Dependabot security run
+  and twitter-snap-api's (fflate) fail as before. Account today: also one `TweetResultByRestId` and three renders.
 
 - Daily run of 2026-12-04, by the scheduled task (recreated on 12-03), in a fresh worktree (branch
   `t3/daily-maintenance-run`) without cookie link, jar or venv: set up as in "Daily run"; the workspace's own

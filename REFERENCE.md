@@ -81,7 +81,10 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   formats YAML (double quotes by default: `yaml.formatter.quoteStyle: single`) and Markdown too.
 - ffmpeg in CI: johnvansickle static builds (`FedericoCarboni/setup-ffmpeg@v3`) segfault on https input; BtbN builds
   (`AnimMouse/setup-ffmpeg@v1`) and apt ffmpeg work. BtbN `ffmpeg-master-latest` is not for production images: its aac `nmr` coder looped
-  forever on some 48 kHz audio in Nov 2026 (stuck at `frame=0`, ignores SIGTERM); pin release lines (n9.0).
+  forever on some 48 kHz audio in Nov 2026 (stuck at `frame=0`, ignores SIGTERM); pin release lines. `latest` keeps only the newest
+  two release lines (on 2026-12-03 n9.0 was replaced by n9.1 and `build.sh` got a 404), so a build failing in `Run Build Script`
+  means the pinned line is gone. The post that hung in November is labeled adult content now (`TweetDetail` gives no data with the
+  sandbox account) and is no sample any more.
 - pngjs on Node 25+: `PNG.sync.read` throws (`Inflate` without `new`); use `new PNG().parse(buffer, cb)`.
 
 ## X behaviour
@@ -272,7 +275,8 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   `-before` / `-after`, `-dark`; an mp4 next to its `-frame.png`).
 - twitter-snap-api: `width: 1440, scale: 2` (a 720 px layout at 2×), one render at a time (`createMutex(1)`, so one stuck render queues
   everything), `Failed to get snapshot` for any empty result; GPU images (`Dockerfile.nvenc` / `.qsv` / `.full`) run Node 22 from nodesource,
-  `Dockerfile` is node:26; `build.sh` pins the BtbN n9.0 release line.
+  `Dockerfile` is node:26; all four images copy the BtbN build of `build.sh` (n9.1 release line) into `/opt/ffmpeg`. `test/app.test.ts`
+  needs a `cookie.json` in the repo root (without it every X test answers 500).
 
 ## Other repos
 - TwitterInternalAPIDocument: the generator (cron 21:00 UTC, started between 09:00 and 12:30 JST, with the sandbox cookie) commits
