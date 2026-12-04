@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlparse
 import requests
 
 GRAPHQL_PATH = re.compile(r"/graphql/(?P<query_id>[^/]+)/(?P<name>[^/?]+)")
+REST_PATH = re.compile(r"^/i/api/(1\.1|2)/")
 HEADER_JSON = "https://raw.githubusercontent.com/fa0311/latest-user-agent/refs/heads/main/header.json"
 USER = "elonmusk"
 
@@ -29,9 +30,13 @@ from playwright.sync_api import sync_playwright
 OUT = os.path.dirname(os.path.abspath(__file__)) + "/out/"
 TEXT = f"twitter-openapi placeholder check {int(time.time())}"
 COMMUNITY = "1493446837214187523"
-recorded, status, tweet = {}, {}, {}
+recorded, status, tweet, rest = {}, {}, {}, []
 
 def on_request(request):
+    path = urlparse(request.url).path
+    if REST_PATH.match(path) and request.method != "GET":
+        headers = request.all_headers()  # header names only: values carry the session
+        rest.append({"@method": request.method, "@path": path, "headers": sorted(headers), "x-client-transaction-id": "x-client-transaction-id" in headers})
     m = GRAPHQL_PATH.search(request.url)
     if m is None or m["name"] in recorded:
         return
@@ -163,6 +168,32 @@ with sync_playwright() as p:
             raise RuntimeError("list still exists")
     step("delete_list", delete_list)
 
+    # --- follow / unfollow (REST) on USER, who the account must not follow before the run ---
+    def on_user_page():
+        if page.url.split("?")[0].rstrip("/") != f"https://x.com/{USER}":
+            raise RuntimeError(f"not on the profile of {USER}: {page.url}")
+    def follow():
+        page.goto(f"https://x.com/{USER}"); page.wait_for_timeout(3000); on_user_page()
+        unfollow_button = page.locator(f'main button[aria-label="Unfollow @{USER}"]')
+        if unfollow_button.count():
+            raise RuntimeError(f"the account already follows {USER}; nothing done")
+        page.locator('[data-testid="placementTracking"] [data-testid$="-follow"]').first.click(); page.wait_for_timeout(3000)
+        for _ in range(3):  # a creator's profile answers a follow with a Subscribe dialog
+            if page.locator('[role="dialog"]').count():
+                page.keyboard.press("Escape"); page.wait_for_timeout(1000)
+        if not unfollow_button.count():
+            raise RuntimeError("follow did not go through")
+    step("follow", follow)
+    def unfollow():
+        on_user_page()
+        # on a creator's profile `<id>-unfollow` is the Subscribe button (2026-12-04); unfollow is the icon and its menu item
+        page.locator(f'main button[aria-label="Unfollow @{USER}"]').first.click(); page.wait_for_timeout(2000)
+        page.locator('[role="dialog"], [role="menu"]').get_by_text(f"Unfollow @{USER}", exact=True).first.click()
+        page.wait_for_timeout(3000); page.reload(); page.wait_for_timeout(4000)
+        if page.locator(f'main button[aria-label="Unfollow @{USER}"]').count():
+            raise RuntimeError(f"still following {USER}")
+    step("unfollow", unfollow)
+
     # --- read-only dialogs and tabs ---
     def add_to_list_dialog():
         page.goto(f"https://x.com/{USER}"); page.locator('[data-testid="userActions"]').click()
@@ -178,5 +209,6 @@ with sync_playwright() as p:
 os.makedirs(OUT, exist_ok=True)
 json.dump(recorded, open(OUT + "actions_recorded.json", "w"), indent=1)
 json.dump(status, open(OUT + "status.json", "w"), indent=1)
+json.dump(rest, open(OUT + "rest_recorded.json", "w"), indent=1)
 failed = [k for k, v in status.items() if v.startswith("FAIL")]
 print("recorded", len(recorded), "| dumped:", sorted(dumped), "| failed steps:", failed or "none", "| CHECK THE ACCOUNT BY HAND if a delete/undo step failed")

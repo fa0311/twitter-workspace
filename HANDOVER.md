@@ -151,6 +151,24 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   images built on 2091010. private_bot Dependabot #14 (fast-xml-parser 5.12.1, ws 8.23.1; frozen install, build, lint, three
   tests) merged, deploy passed, alerts #215 / #216 closed; #211 / #214 (minimatch under webdav) stay. Its Dependabot security run
   and twitter-snap-api's (fflate) fail as before. Account today: also one `TweetResultByRestId` and three renders.
+- Then the maintainer approved the three items ("3件やって良い"):
+  - Error reasons: twitter-snap-api #31 answers errors with their message (was Hono's `Internal Server Error`); the callers show it:
+    private_bot #16, twitter-snap-discord #15, twitter-snap-bookmarklet #8 (also `onError`). All wait for the LGTM; #31 first.
+  - Recording session (`tools/record_actions.py`, now with follow / unfollow of @elonmusk and REST header capture; and
+    `record_feedback.py`), every side effect reverted: the unfollow step failed on the new creator-profile UI (REFERENCE), the
+    account followed @elonmusk until it was unfollowed by hand right after the run (UserByScreenName `following: false` after);
+    `sweep_leftovers.py` found no list / draft / tweet; the likes / bookmarks it lists are older, of other accounts. Applied:
+    `CreateTweet`, `Favoriters`, `ListOwnerships`, `ListCreationRecommendedUsers`, `ListEditRecommendedUsers` (queryId,
+    `post_ctas_fetch_enabled` true and two new features) and `HomeLatestTimeline` `@method` POST → GET (the spec's method; the
+    transaction id was hashed with POST). Single GETs of the five GET operations: new == old body, 8/8 clean, `ListOwnerships`
+    answers `errors` code 214 on `default_banner_media_results` with the old values too (cause unknown). Branch
+    `placeholder/actions-2026-12-04` (42fc119) in twitter-openapi, no PR yet: the strict run of the day was spent, so the PR
+    follows the strict run on that branch. Recordings in `recordings/actions_2026-12-04/` and `recordings/feedback_2026-12-04/`.
+    Still not recorded (no page reached them): `UserTweets`, `UserTweetsAndReplies`, `UserMedia`, `DelegatedAccountListQuery`,
+    `BirdwatchFetchContributorNotesSlice`, `affiliatesQuery`, `CommunityHashtagsTimeline` (the community had no Hashtags tab),
+    `DmAllSearchSlice`, `PremiumContentQuery`, `useSubscriptionProductDetailsQuery`, `BroadcastQuery`.
+  - REST transaction id: twitter-openapi-typescript #189 and twitter_openapi_python #92 (0.1.12, the three REST POSTs). Wait for the
+    LGTM; when the placeholder PR is merged first, its spec hash goes into these PRs so the wrappers are released once.
 
 - Daily run of 2026-12-04, by the scheduled task (recreated on 12-03), in a fresh worktree (branch
   `t3/daily-maintenance-run`) without cookie link, jar or venv: set up as in "Daily run"; the workspace's own
@@ -802,7 +820,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `fix/ffmpeg-timeout-seconds` in twitter-snap-api (closed #19, the sandbox cannot delete unmerged branches); twitter-snap-api's
   `Failed to get snapshot` hides twitter-snap's reason (deleted post, age restriction) — proposed to carry the error text into the
   API message, not done.
-- Raised, no decision: the REST wrappers send no `x-client-transaction-id` although the frontend does; whether to answer and close
+- Raised, no decision (the REST transaction id is in #189 / #92 since 12-04): whether to answer and close
   twitter-openapi #131; the GET form of `HomeTimeline` still carries `seenTweetIds` (the frontend sends them only by POST); 18 placeholder
   operations the browser session did not send (listed in #139); an upstream FFmpeg report of the aac `nmr` hang.
 - Waiting on the maintainer: a poll-with-image post URL to check twitter-snap's poll rendering.

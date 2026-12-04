@@ -110,6 +110,10 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   missing or wrong transaction id on `UserByScreenName`, so "the API accepted it" proves nothing; compare against the frontend's own
   headers. The bundle defines operations as `queryId/operationName` literals and as Relay `params:{id,name}` objects; TIAD parses only
   the former, so "gone from TIAD" never means gone.
+- Every POST / PUT the web app sends under `/i/api/1.1/` and `/i/api/2/` carries `x-client-transaction-id`, the hashed path being the
+  pathname (`friendships/create.json`, `friendships/destroy.json`, `timeline/feedback.json` and its Undo, 2026-12-04). On a creator's
+  profile (@elonmusk) a follow opens a Subscribe dialog, `[data-testid="<id>-unfollow"]` is the Subscribe button, and unfollow is the
+  `Unfollow @<name>` icon followed by its menu item (`tools/record_actions.py`).
 - The web app sends REST under `/i/api/1.1/...`; `HomeTimeline` is GET at launch and POST once `seenTweetIds` / a cursor is sent;
   mutations no longer send `dark_request`. "Not interested in this post" is `POST /i/api/2/timeline/feedback.json` with the query of the
   timeline's `feedbackUrl` and a form body `feedback_type=…&undo=false` (Undo: `undo=true`). `live_pipeline/update_subscriptions` lives
