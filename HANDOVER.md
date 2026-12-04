@@ -137,6 +137,12 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   Each was checked with two e2e tests (`ExplorePage`, `HomeLatestTimeline`), the Python one also on the three failing
   dumps. After them: twitter-snap and private_bot on the new clients, then the twitter-snap release question of 11-30.
   The scheduled task's own prompt still says that only Dependabot and Update Document are merged; CLAUDE.md governs.
+- Then the maintainer LGTM'd both regenerations: twitter_openapi_python #91 (PyPI generated 0.1.10, wrapper 0.1.11)
+  and twitter-openapi-typescript #187 (npm generated 0.1.11, wrapper 0.1.11) merged and published. As delegated
+  dependency bumps without a source change: twitter-openapi-typescript #188 (wrapper lock on generated 0.1.11),
+  twitter-snap #132 (clients ^0.1.11; 6 `unit-tests` passed, `publish` found 0.4.3 already on npm, Docker passed) and
+  private_bot #15 (clients ^0.1.11; `build`, `lint` locally, Docker deploy passed). Open: the twitter-snap release
+  question of 11-30 (0.4.3 is still the published version, now behind master by the client bumps).
 
 - Daily run of 2026-12-04, by the scheduled task (recreated on 12-03), in a fresh worktree (branch
   `t3/daily-maintenance-run`) without cookie link, jar or venv: set up as in "Daily run"; the workspace's own
