@@ -169,6 +169,10 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
     `DmAllSearchSlice`, `PremiumContentQuery`, `useSubscriptionProductDetailsQuery`, `BroadcastQuery`.
   - REST transaction id: twitter-openapi-typescript #189 and twitter_openapi_python #92 (0.1.12, the three REST POSTs). Wait for the
     LGTM; when the placeholder PR is merged first, its spec hash goes into these PRs so the wrappers are released once.
+- LGTM of the six: twitter-snap-api #31 (image built), then private_bot #16, twitter-snap-discord #15, twitter-snap-bookmarklet #8
+  (Docker deploys passed), twitter-openapi-typescript #189 and twitter_openapi_python #92 (npm / PyPI wrapper 0.1.12) merged.
+  The placeholder PR therefore brings one more wrapper release for its spec hash. twitter-snap / private_bot / twitter-snap-api
+  locks stay on wrapper 0.1.11: none of them calls the REST POSTs.
 
 - Daily run of 2026-12-04, by the scheduled task (recreated on 12-03), in a fresh worktree (branch
   `t3/daily-maintenance-run`) without cookie link, jar or venv: set up as in "Daily run"; the workspace's own
