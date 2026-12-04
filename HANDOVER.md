@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-03.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-04.
 
 ## Environment
 
@@ -122,6 +122,52 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-04)
+
+- Daily run of 2026-12-04, by the scheduled task (recreated on 12-03), in a fresh worktree (branch
+  `t3/daily-maintenance-run`) without cookie link, jar or venv: set up as in "Daily run"; the workspace's own
+  `twitter-openapi/` (main dd3c967, strict client current) served the diagnostic GETs. GitHub's schedules are back in
+  the account: TwitterInternalAPIDocument's Generator (12-03 20:46 UTC), latest-user-agent's update (20:48),
+  deobf-fork's Daily (21:23), the nightly (21:57) and pair-dict (12-04 00:15) all ran. Why they stayed out on 12-02/03
+  is still unknown.
+- The nightly of 12-04 (47212235841, on dd3c967) failed in three calls. Diagnosed with single GETs (dumps in the
+  workspace's `recordings/nightly_2026-12-04/`, the strict run's cache in `recordings/strict_2026-12-04/`; the
+  offline set `validate_args.json` no longer exists, so nothing was run against it):
+  - `ExplorePage`: `Not defined: EventSummaryAdMetadataContainer.showOverlayOnFirstCard`, reproduced: the page's one
+    promoted trend has `{allowSpineClicks, isQuickPromote, renderSalesCtaWebsiteCard, showOverlayOnFirstCard}`; the
+    strict run got the same keys again. No sample with the old two-key shape (typed in 70f31db, 10-16) could be
+    fetched: `GenericTimelineById` (trending) and `ExploreSidebar` have no promoted trend. The tweet ads'
+    `AdMetadataContainer` already has both keys (51 occurrences in the strict run).
+  - `SearchTimeline` page 2 of `elonmusk`: `Media.grok_post_id` `''` against `format: uuid`. Today's pages 1 and 2 of
+    that query have no `grok_post_id`; `grok imagine` and `#GrokImagine` (Top) give 20 media with a UUID (the
+    control) and 8 with `""`, on 4 intact videos of 12-02/03 among UUID media of the same days.
+  - `useStoryTopicQuery`: `AiTrendCore.hook` `null`. Not reproduced: 23 items (`For You` limit 3 and 20; `News`,
+    `Sports`, `Entertainment` give no item) all have a string. Cause unknown, not typed.
+  The first two are twitter-openapi #154 (two optional booleans; `grok_post_id` as a pattern for a lowercase UUID or
+  `""`, which turns the Python type from `UUID` into `str`). Main's client fails on 3 of the 13 dumps, the branch's on
+  none; one strict run on the branch: 130 calls at 1.0, every answer 200 (its `useStoryTopicQuery` passed);
+  `build` green. Not done: a look at the real web client. Waits for the LGTM; the nightly stays red until then.
+- Merged as delegated: TwitterInternalAPIDocument #1159 (Update Document; master 6fbc004, `develop` stays).
+  `tiad_check.py` against the merge base 0cca2c4: no anomaly (with `origin/master` as the old side it lists files
+  outside `docs/`, master's own commits since the fork point: compare with `git merge-base`). Web build a01d11a →
+  3d62a65, X Pro a01d11a → 3cf4a50; operations 914 / 930 unchanged, no queryId changed. Switches:
+  `responsive_web_grok_usage_limit_x_subscription_switch_enabled` now in the defaults (false; X Pro too),
+  `responsive_web_twitter_article_free_creation_enabled` (X Pro, false), `responsive_web_twitter_article_media_limit`
+  25 → 100, `complat_wallet_sheet_address_arm` `card` → `card_reprice`, for the account `manage_store_source_app`
+  false → true and `subscriptions_upsells_home_sidebar_grok_bot_offer_black_friday` true → false, the `epl` id of
+  `x_sports_hub_home_timeline_ids` changed. One string: 'Your parent or guardian needs to approve this follow
+  request.' The public scripts were not read.
+- No Dependabot PR was open. No issue or outside PR since 12-03, no release chain step due. twitter-openapi-typescript
+  #186, twitter-snap #128 and #130 and private_bot #13 are still `clean` and wait for the LGTM.
+- latest-user-agent: three alerts opened at the merge of #6 (12-03 09:41 UTC, advisories of 10-01 to 12-01). Own #7:
+  zod 4.5.2 → 4.6.7 (`^4.5.2`) and ws 8.21.3 → 8.23.1 (selenium-webdriver `^8.21.3`), lock only; frozen install,
+  `tsc --noEmit`, `pnpm run collect` on main and branch (18 keys, same header names). Left open and asked: #21
+  `@hono/node-server` GHSA-rmxm-3fg6-px4f (`serveStatic`; every 1.x from 1.19.10, fix 2.1.3, outside `^1.14.0`;
+  `src` uses `serve` only). twitter-openapi-docs got 19 more alerts at its merges of 12-03 (not looked at, as before).
+- webdav 5.12.0 (12-03 20:38 UTC) pins minimatch `11.0.3` exactly: it reaches the fix of private_bot #211
+  (GHSA-g3hv, fixed 11.0.1) but 11.0.3 is in GHSA-c859, -cf2h and -hqmv, so no PR. satori 0.64.3,
+  `@hono/vite-dev-server` 0.26.1 are still the newest; puppeteer 26.0.0.
 
 ## State (2026-12-03)
 
