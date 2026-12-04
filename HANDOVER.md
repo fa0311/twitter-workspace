@@ -91,8 +91,8 @@ maintenance", starts a fresh session in its own thread every day and works throu
    (observed on which samples), what was not verified and what the maintainer has to decide, and the new X features that
    the day's translation strings, operations and feature switches reveal (only the interesting ones).
 
-Unattended, only Dependabot PRs and TwitterInternalAPIDocument's Update Document are merged. Every other PR, the run's own
-included, waits for the maintainer's review and is merged in the session where the LGTM arrives. The account is spent only on
+Unattended, only Dependabot PRs, own dependency bumps without a source change (CLAUDE.md) and TwitterInternalAPIDocument's
+Update Document are merged. Every other PR, the run's own included, waits for the maintainer's review and is merged in the session where the LGTM arrives. The account is spent only on
 what a failed nightly needs (single GETs, the control samples of the diagnosis among them; one page view without clicks when
 the samples cannot tell a changed X from a wrong request; one strict run) and on the local check of a Dependabot PR;
 recordings, sweeps and suites are never started by this run.
@@ -124,6 +124,19 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > documents reveal.
 
 ## State (2026-12-04)
+
+- Later the same day, with the maintainer: twitter-openapi #154 merged on the LGTM (main 952cbb2, `build-test`
+  passed). The maintainer delegated dependency bumps, mine included, unless the bump needs a code change (CLAUDE.md,
+  memory). Merged on that: twitter-openapi-typescript #186 (master f7e4300), latest-user-agent #7 (40e04d3),
+  twitter-snap #130 and #128 (1efae1e, b525a21; `publish` passed with nothing to publish, Docker passed), private_bot #13
+  (3c30366, Docker deploy passed; its Dependabot security run fails again, as on 11-13). latest-user-agent #9
+  (`@hono/node-server` `^2.1.11` for alert #21, no source change; `tsc`, `collect` 18 keys with main's header names)
+  merged (9bbbc92) after #7's `update` run on `main` passed on all three OSes (080b992). The release chain of #154 is open for review:
+  twitter_openapi_python #91 (generated 0.1.10, wrapper 0.1.11: `grok_post_id` becomes `str` in Python) and
+  twitter-openapi-typescript #187 (generated 0.1.11, wrapper 0.1.11; the wrapper lock follows once npm has 0.1.11).
+  Each was checked with two e2e tests (`ExplorePage`, `HomeLatestTimeline`), the Python one also on the three failing
+  dumps. After them: twitter-snap and private_bot on the new clients, then the twitter-snap release question of 11-30.
+  The scheduled task's own prompt still says that only Dependabot and Update Document are merged; CLAUDE.md governs.
 
 - Daily run of 2026-12-04, by the scheduled task (recreated on 12-03), in a fresh worktree (branch
   `t3/daily-maintenance-run`) without cookie link, jar or venv: set up as in "Daily run"; the workspace's own

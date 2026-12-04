@@ -6,7 +6,8 @@ metadata:
 ---
 
 - **Approval is explicit, delegation is by category.** A favourable remark approves nothing. Routine mechanical updates are delegated
-  as a class, in every repository: verify, merge, report, and replace a failing one with a fix of my own.
+  as a class, in every repository: verify, merge, report, and replace a failing one with a fix of my own. Raising a dependency is such a class, my own PRs
+  included; it needs review only when the bump forces a change of code (2026-12-04).
 - **A cause is established, never inferred from one case.** Before acting on an explanation, look for what would be true if it
   were wrong: a control that still behaves the old way, a second vantage point. A negative result counts only next to a
   positive one from the same probe. With the cause open, the honest state is an open problem, not a fix.
