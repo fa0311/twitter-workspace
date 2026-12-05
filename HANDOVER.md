@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-04.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-05.
 
 ## Environment
 
@@ -122,6 +122,37 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-05)
+
+- Daily run of 2026-12-05, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, links, jar
+  and venv in place, fast-forwarded to `main` 9337151). The account was used for one twitter-snap-api render only.
+- The nightly of 12-05 (47476491848, on 952cbb2, started 04:02 UTC) passed, as did the one of 12-04 11:24 UTC after #154.
+  The `useStoryTopicQuery` `hook: null` of 12-03 has not come back. TIAD's Generator, latest-user-agent's update,
+  deobf-fork's Daily and pair-dict all ran on schedule and passed.
+- Merged as delegated: TwitterInternalAPIDocument #1160 (Update Document, head a47d4f9; master e2c54fd, `develop` stays),
+  `tiad_check.py` against the merge base 1fba67f: no anomaly. Web build 3d62a65 → 3f62cf0, X Pro 3cf4a50 unchanged.
+  Web client: operations 914 → 915 (+ `CohostInviteRespondMutation`), twelve queryIds changed (`BroadcastQuery`,
+  `userHoverCardBodyQuery`, `userHoverCardCachedQuery`, `composerCardPreviewQuery`, three `businessInsights*`,
+  `tweetMediaQuery`, `composerQuotedTweetQuery`, `createTweetNoteTweetMutation`, `liveEventCardVideoQuery`,
+  `composerTweetMediaQuery`); switches + `responsive_web_cohost_invite_page_enabled` (false) and
+  + `responsive_web_twitter_article_free_creation_enabled` (default false, the account true; X Pro: the account's value
+  false → true); ten strings, nine of them about a host bringing a guest "on air" in a livestream ('Go live with {host}?',
+  '@{screenName} is live with @{liveWithScreenName}, click to watch', ...). Four items of this range
+  (`complat_wallet_sheet_address_arm` `card` → `card_reprice`, the article media limit 25 → 100, the `epl` id, the
+  parent / guardian string) were already in the 12-04 State; `docs/json` of 1fba67f, the head merged with #1159, still
+  has `card`, so the 12-04 list did not describe the range it was given. Why is not checked.
+- Dependabot, TwitterInternalAPIDocument (no PR checks, local check of REFERENCE "Other repos" on master + the PR:
+  `uv sync --frozen`, `gen_md_graphql` reproduces `docs/markdown/GraphQL.md`, `ruff check` clean): #1162 pandas 3.1.2
+  (232d231) and #1161 setup-uv 10.4.1 in both workflows (e2b5bf2) merged.
+- New alert twitter-snap-api #131 (ws GHSA-37g9, fixed 8.23.0; ws 8.22.0 under twitter-snap 0.4.3 → puppeteer 25.16.0 →
+  puppeteer-core `^8.22.0`): own #32, lockfile only (ws 8.23.1), frozen install, typecheck, build, biome lint and the test
+  `GET image /twitter` (200) with the cookie; merged as a delegated bump (main 0fafaf2), Docker passed, alert fixed.
+  The other open alerts are unchanged; their parents have no new release (satori 0.64.3, webdav 5.12.0 with minimatch
+  11.0.3, puppeteer 26.0.0, rimraf 6.1.4, `@hono/vite-dev-server` 0.26.1).
+- No new issue or outside PR in the family (three on fa0311/DMMGamePlayerFastLauncher, outside it). Nothing open for review.
+  Still due, outside this run's budget: the strict run on twitter-openapi `placeholder/actions-2026-12-04` (42fc119) and
+  its PR, then one wrapper release for its spec hash.
 
 ## State (2026-12-04)
 
