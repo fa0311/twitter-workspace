@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-05.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-06.
 
 ## Environment
 
@@ -122,6 +122,38 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-06)
+
+- Daily run of 2026-12-06, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, already at
+  `main` c976b2e). The account was used for the local checks only: three single TS e2e tests and one twitter-snap-api render.
+- The nightly of 12-06 (47604421689, on 952cbb2, started 03:40 UTC) failed before any X request: `wget` of
+  openapi-generator-cli 7.26.0 from Maven Central exited 8 (server error response). The same URL answered 200 from here at
+  05:00 UTC; rerun with `--failed`, attempt 2 passed. TIAD's Generator, latest-user-agent's update, deobf-fork's Daily and
+  pair-dict ran on schedule and passed.
+- Merged as delegated: TwitterInternalAPIDocument #1163 (Update Document, head d5e8fbe; master ff2214b, `develop` stays);
+  `tiad_check.py` against the merge base: no anomaly, the range only changes `serverDate` / `xchatEmbedBuildFetchedAt` in
+  the two `MetaData.json` (operations 915 / 930, switches 1521 / 1520, strings 9023 / 9014, all unchanged). Nothing new of X.
+- Dependabot merged: twitter-openapi #155 (setup-uv 10.4.1 in four workflows; `build` green, e4674cf; its `test-python`
+  `pull_request_target` runs ended in `startup_failure`, cause not checked), twitter-openapi-typescript #190 (`@types/node`,
+  tsc-alias, vitest 5.1.2, lock only; no PR check, checked locally on master and the PR: `npm ci`, `npm run build`, lint
+  with the same 2 errors / 5 warnings / 1 info, e2e `getUserByScreenName`, `getHomeTimeline`, `guest.test.ts`; d1e90fb,
+  publish run passed), twitter-snap #133 (`@oclif/core` 5.1.15, puppeteer 25.19.0, satori 0.64.3; 48c7a7a) and #134 (hono,
+  oclif, vite 8.4.1; its CI ran before #133, so the merge of both was checked locally with `pnpm install --frozen-lockfile`
+  and `pnpm build`; ed321ab, publish and Docker passed). `tests` on master (47611158666): attempt 1 failed in four of six
+  jobs, attempt 2 in one (`windows-latest, lts/*`), each time only `thread_to_image` / `thread_to_video` (ENOENT on the
+  output dir, the SpaceX thread read as guest; the other 56 passed); attempt 3 passed. Both PRs had passed all six jobs.
+  Why the thread tests failed is unknown; not looked into beyond the logs.
+- New alert twitter-snap-api #132 (minimatch GHSA-3924-r96c-gp9w, 11.0.6 to 11.0.9, fixed 11.0.10; 11.0.8 under twitter-snap
+  0.4.3 → `@oclif/core` 5.1.12 `^11.0.1`): own #33, lockfile only (minimatch 11.0.10), frozen install, `tsc --noEmit`,
+  build, biome lint and the test `GET image /twitter` with the cookie; merged as a delegated bump (main b1232e6), Docker
+  passed, alert fixed.
+  Twitter-snap's Dependabot security run after the merges reported `security_update_not_possible` three times; its
+  minimatch 9.0.9 (devDependencies) still sits in #239 / #227. New twitter-openapi-docs alerts #189 / #190 (dompurify) are
+  left like the rest of that repo. Parents of the other open alerts have no new release (satori 0.64.3, webdav 5.12.0,
+  puppeteer 26.0.0, rimraf 6.1.4, `@hono/vite-dev-server` 0.26.1).
+- No new issue or outside PR in the family. Nothing open for review. Still due, outside this run's budget: the strict run
+  on twitter-openapi `placeholder/actions-2026-12-04` (42fc119) and its PR, then one wrapper release for its spec hash.
 
 ## State (2026-12-05)
 
