@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-06.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-07.
 
 ## Environment
 
@@ -122,6 +122,21 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-07)
+
+- Daily run of 2026-12-07, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, already at
+  `main` 73cb1cd). The account was not used.
+- The nightly of 12-07 (47745957727, started 03:58 UTC) passed. TIAD's Generator, latest-user-agent's update, deobf-fork's
+  Daily and pair-dict ran on schedule and passed.
+- Merged as delegated: TwitterInternalAPIDocument #1164 (Update Document, head 7955029; master c068b18, `develop` stays);
+  `tiad_check.py` against the merge base d5e8fbe: no anomaly, the range only changes `serverDate` /
+  `xchatEmbedBuildFetchedAt` in the two `MetaData.json` (operations 915 / 930, switches 1521 / 1520, strings 9023 / 9014, all
+  unchanged). Nothing new of X.
+- No open Dependabot PR, no new alert (the newest are twitter-openapi-docs #189 / #190 of 12-05). Parents of the open alerts
+  have no new release (satori 0.64.3, webdav 5.12.0, puppeteer 26.0.0, rimraf 6.1.4, `@hono/vite-dev-server` 0.26.1).
+- No new issue or outside PR in the family. Nothing open for review. Still due, outside this run's budget: the strict run
+  on twitter-openapi `placeholder/actions-2026-12-04` (42fc119) and its PR, then one wrapper release for its spec hash.
 
 ## State (2026-12-06)
 
