@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-07.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-08.
 
 ## Environment
 
@@ -122,6 +122,17 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-08)
+
+- Daily run of 2026-12-08, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, already at
+  `main` 8d11c9b). The account was not used.
+- At 05:00 UTC GitHub had not started the nightly of 12-08 nor TIAD's Generator of 12-08; gone by the nightly of 12-07
+  (47745957727, passed). latest-user-agent, deobf-fork and pair-dict show no newer failure.
+- No open PR in any repository of the family (no Update Document, no Dependabot), no new alert, no new issue or outside PR.
+  Parents of the open alerts have no new release (satori 0.64.3, webdav 5.12.0, puppeteer 26.0.0, rimraf 6.1.4,
+  `@hono/vite-dev-server` 0.26.1). Nothing open for review. Still due, outside this run's budget: the strict run on
+  twitter-openapi `placeholder/actions-2026-12-04` (42fc119) and its PR, then one wrapper release for its spec hash.
 
 ## State (2026-12-07)
 
