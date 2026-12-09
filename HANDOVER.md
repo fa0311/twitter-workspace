@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-08.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-09.
 
 ## Environment
 
@@ -122,6 +122,25 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-09)
+
+- Daily run of 2026-12-09, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, already at
+  `main` e25ed4a). The account was not used.
+- At 05:00 UTC GitHub had not started the nightly of 12-09; gone by the nightly of 12-08 (48015395649, started 07:59 UTC,
+  passed). TIAD's Generator, latest-user-agent, deobf-fork and pair-dict of 12-08 passed.
+- Merged as delegated: TwitterInternalAPIDocument #1165 (Update Document, head 37d38f2; master a3b3660, `develop` stays);
+  `tiad_check.py` against the merge base 7955029: no anomaly. Web client: operations 915 -> 917 (+ `LinkSharingScreenQuery`,
+  `LinkSharingScreenMutation`), switches 1521 -> 1525 (+ `responsive_web_share_link_attribution_setting_enabled` true,
+  `xchat_automatically_resolve_posts`, `premium_business_offers_promo_variant`,
+  `responsive_web_max_transparency_short_label_enabled`; `responsive_web_timezone_header_enabled` and
+  `responsive_web_twitter_article_free_creation_enabled` false -> true), strings 9023 -> 9030 ("Link sharing" / "Add a sharing
+  code to links", a Premium Business discount offer, "Labeled: Adult content"). X Pro: only the account's switch values.
+- New alert twitter-openapi-docs #191 (glob <= 14.0.5, transitive in `pnpm-lock.yaml`), left like the rest of that repo.
+  No open Dependabot PR. Parents of the other open alerts have no new release (satori 0.64.3, webdav 5.12.0, puppeteer
+  26.0.0, rimraf 6.1.4, `@hono/vite-dev-server` 0.26.1).
+- No new issue or outside PR in the family. Nothing open for review. Still due, outside this run's budget: the strict run
+  on twitter-openapi `placeholder/actions-2026-12-04` (42fc119) and its PR, then one wrapper release for its spec hash.
 
 ## State (2026-12-08)
 
