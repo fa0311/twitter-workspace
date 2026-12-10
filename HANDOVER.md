@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-09.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-10.
 
 ## Environment
 
@@ -122,6 +122,27 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-10)
+
+- Daily run of 2026-12-10, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, already at
+  `main` c21e79b). The account was not used.
+- At 05:00 UTC GitHub had not started the nightly of 12-10 nor TIAD's Generator of 12-10; gone by the nightly of 12-09
+  (48251991717, started 07:26 UTC, passed). latest-user-agent, deobf-fork and pair-dict show no newer failure.
+- Merged as delegated: TwitterInternalAPIDocument #1166 (Update Document, head 1a71660; master 9c7d710, `develop` stays);
+  `tiad_check.py` against 37d38f2: no anomaly. Operations, default switches and strings unchanged in both the web client
+  and X Pro; only the account's value of `xchat_automatically_resolve_posts` went false -> true in both.
+- New alert twitter_api_safe_relay #122 (cross-spawn GHSA-m6qr-m48x-3xhh, high, `>= 7.0.4 < 7.1.0`, fixed 7.1.0;
+  7.0.6 in `pnpm-lock.yaml` under `@modelcontextprotocol/sdk` 1.32.1, whose range `^7.0.5` reaches 7.1.2). The fix is a
+  lockfile-only bump inside the parent's range, but no PR was opened: the relay's `test` logs in three times on the PR and
+  again on the merge, which this run does not spend (same as alerts #119 to #121 on 12-02). Asked of the maintainer
+  together with that earlier question. Nothing was tried locally.
+- Parents of the other open alerts: puppeteer 26.1.0 is out (26.0.0 before); the extract-browser alerts still need the
+  major step from `^24.7.2` that was asked about, so nothing changes. satori 0.64.3, webdav 5.12.0, rimraf 6.1.4,
+  `@hono/vite-dev-server` 0.26.1 have no new release.
+- No open Dependabot PR, no new issue or outside PR in the family. Nothing open for review. Still due, outside this run's
+  budget: the strict run on twitter-openapi `placeholder/actions-2026-12-04` (42fc119) and its PR, then one wrapper
+  release for its spec hash.
 
 ## State (2026-12-09)
 
