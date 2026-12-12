@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-10.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-12.
 
 ## Environment
 
@@ -122,6 +122,45 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-12)
+
+- Daily run of 2026-12-12, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, already at
+  `main` a605424). No run of 12-11 is in this file. The account was used for diagnostic single GETs (13) and one strict run.
+- At 05:00 UTC GitHub had not started the nightly of 12-12. The nightlies of 12-10 (48530861567) and 12-11 (48777275569),
+  both on e4674cf, failed; 12-09 had passed on the same commit. Dumps of today's GETs in the workspace's
+  `recordings/nightly_2026-12-12/`.
+  - Five list operations (`CombinedLists`, `ListByRestId`, `ListOwnerships`, `ListSearchTimeline`,
+    `ListsManagementPageTimeline`), both nights: `salient_rect` missing. Reproduced: `default_banner_media_results`, `{}` in
+    all 64 lists of the strict cache of 12-04, is now an `ApiMedia` whose `ApiImage` has no `salient_rect` (43 of 43; the
+    same image in `default_banner_media.media_info` has it); the 8 `custom_banner_media_results` (control) have it.
+    `ListByRestId` and `ListSearchTimeline` fail too although their web-client queryIds did not change. twitter-openapi
+    #156 (`salient_rect` optional in `ApiImage`): today's dumps 9/9 clean with the branch, the stored 12-04 answers
+    123/123 and 13/13; one strict run on the branch: 130 calls, 129 at 1.0, all 200. Not done: the real web client.
+    Waits for the LGTM, then one wrapper release for its spec hash.
+  - `ExplorePage` (12-11 only): `EventSummaryPromotedMetadata.adMetadataContainer` `None` on a promoted trend. Not
+    reproduced: three GETs, `ExploreSidebar` and the strict run had no promoted trend; the nightly's answer is not stored,
+    absent vs `null` unknown. Cause unknown, not typed.
+  - `useStoryTopicQuery` in the strict run on #156: `AiTrendCore.hook` `null` again (as 12-04); two GETs right after had
+    strings. Cause unknown, not typed. The strict harness does not cache a failing answer.
+- Merged as delegated: TwitterInternalAPIDocument #1167 (Update Document, head b04f6c86; master 633c4d5, `develop` stays),
+  `tiad_check.py` against 1a71660: no anomaly. Web client: operations 917 -> 918 (+ `GrokBotInXChatSettings`), queryIds of
+  28 timelines changed (lists, communities, home, bookmarks), switches + `grok_bot_show_all_bots_synced_enabled`,
+  `responsive_web_grok_replaces_view_count_enabled` (false), `live_broadcast_captions_notice_*`,
+  `complat_x_app_holder_opening_arm`; `responsive_web_cohost_invite_page_enabled` false -> true; - `rweb_xchat_markdown_tables_enabled`
+  and the verified-organizations application switches; strings + "(Captions are auto-generated)", - "Trade with". X Pro
+  also + `CohostInviteRespondMutation` and the co-host ("bring you on air") strings.
+- Dependabot: TwitterInternalAPIDocument #1169 (pygithub 2.11.0, 9a6a708) and #1168 (setup-uv 10.4.2, d69cf4c) merged after
+  the local check (`uv sync --frozen`, GraphQL.md reproduced, ruff 82 = master). twitter-tid-deobf-fork #19 (`@babel/cli`
+  8 for glob 15, alert #24) fails `npm ci` (ERESOLVE, peer `@babel/core ^8`); replaced by own #20, which removes the unused
+  `@babel/cli` (tree: 33 packages removed, nothing else changed; `run:fork` / `run:additional` ok, `run:base` fails as on
+  `main`; outputs are randomly named, not comparable). #20 waits for the LGTM (a removal, not a bump); #19 left open.
+- New alerts: twitter_api_safe_relay #123 (minimatch GHSA-c859-jr93-m5j4, fixed 11.0.8; 11.0.4 under glob 14.0.3 under
+  rimraf, range `^11.0.2` reaches 11.0.12): lockfile-only, not opened for the same reason as #122 (the relay's `test` logs
+  in). twitter-openapi-docs #192 (cross-spawn < 6.0.8), left like that repo. Parents: puppeteer 26.1.0, satori 0.64.3,
+  webdav 5.12.0, rimraf 6.1.4, `@hono/vite-dev-server` 0.26.1, nothing new.
+- No new issue or outside PR in the family. Waiting for review: twitter-openapi #156, twitter-tid-deobf-fork #20. Still
+  due, outside this run's budget: the strict run on `placeholder/actions-2026-12-04` (42fc119) and its PR.
 
 ## State (2026-12-10)
 
