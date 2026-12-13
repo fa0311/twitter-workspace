@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-12.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-13.
 
 ## Environment
 
@@ -122,6 +122,36 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-13)
+
+- Daily run of 2026-12-13, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, already at
+  `main` ea2f2df). The account was used only by twitter-snap's `pnpm test` in the local check of #136; no X GET of its own.
+- At 05:00 UTC GitHub had not started the nightly of 12-13. The nightly of 12-12 (48972215877, e4674cf) failed with what
+  12-12 lists: the five list operations on `salient_rect` (twitter-openapi #156, not merged yet) and `useStoryTopicQuery`
+  `AiTrendCore.hook` `null` (third observation after 12-04 and the strict run of 12-12; cause unknown, not typed, not
+  re-probed). `ExplorePage` passed. 120 match lines, all others at 1.0.
+- Merged as delegated: twitter-openapi #157 (setup-uv 10.4.2, `build` green; aa93060), twitter-snap #135 (hono 4.13.24,
+  `@hono/vite-build` 1.13.0, vite 8.4.2, ...; 91eaaa1) and #136 (dev-deps incl. biome 2.6.10; checked locally merged on top
+  of #135: `pnpm install --frozen-lockfile`, build, typecheck, test 58/58; 4e7f9ac), twitter-openapi-typescript #191 (biome
+  2.6.10, lock only, no PR check: `npm ci`, build, lint 2 errors / 5 warnings / 1 info as on master; bbee166),
+  TwitterInternalAPIDocument #1170 (Update Document, head d2b969e; master 2a63469, `develop` stays), `tiad_check.py`
+  against b04f6c8: no anomaly; operations, default switches and strings unchanged in both builds, only the account's
+  `complat_replacement_upgrade_web_arm` went empty -> `offered`.
+- New alerts: css-what GHSA-9j36-46c5-8qff, GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4 (fixed 8.1.0) in
+  twitter-openapi-typescript #97-#99, twitter-snap #241-#243, x-client-transaction-id-generater #1-#3; extract-browser
+  shows none (cause not checked). Chain everywhere: generater 0.0.7 -> node-html-parser 7.x (`^7.0.1`) -> css-select
+  `^5.1.0` -> css-what `^6.1.0`. Not fixable inside the parents' ranges; node-html-parser 9.0.21 (css-select `^7.0.0`,
+  css-what `^8.0.0`) is the parent route: a major bump in the generater, a generater release, then the TS wrapper and
+  twitter-snap. Observed offline: on one logged-out x.com page (no account) node-html-parser 7.1.0 and 9.0.21 return the
+  same `twitter-site-verification` content and the same six `loading-x-anim` frames / path `d` hashes for the
+  generater's selectors. Not tried: the generater itself on 9.x, a transaction id against X. Asked of the maintainer.
+- Parents: rimraf 6.1.5 is out (12-12 22:09 UTC, glob `^15.0.3` -> minimatch `^11.0.12`), a parent route for the relay's
+  glob / minimatch alerts (#119, #123; not opened, the relay's `test` logs in, as #122). twitter-snap #227 / #239 are on
+  minimatch 5.1.9 / 9.0.9 under ejs and `@hono/vite-dev-server`, not rimraf. puppeteer 26.1.0, satori 0.64.3, webdav
+  5.12.0, `@hono/vite-dev-server` 0.26.1 unchanged.
+- No new issue or outside PR. Waiting for review: twitter-openapi #156, twitter-tid-deobf-fork #20 (#19 left open). Still
+  due, outside this run's budget: the strict run on `placeholder/actions-2026-12-04` (42fc119) and its PR.
 
 ## State (2026-12-12)
 
