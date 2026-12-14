@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-13.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-14.
 
 ## Environment
 
@@ -122,6 +122,31 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-14)
+
+- Daily run of 2026-12-14, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, already at
+  `main` f87ee9d). The account was not used: no X GET, no strict run, no local check that logs in.
+- At 05:00 UTC GitHub had not started the nightly of 12-14. The nightly of 12-13 (49095114282, aa93060, started 09:53 UTC,
+  after the run of 12-13) failed only on the five list operations on `salient_rect` (`CombinedLists`, `ListByRestId`,
+  `ListOwnerships`, `ListSearchTimeline`, `ListsManagementPageTimeline`; twitter-openapi #156, not merged yet): five stack
+  traces, 121 match lines, all at 1.0. `useStoryTopicQuery` and `ExplorePage` passed. Nothing new to diagnose.
+- Merged as delegated: TwitterInternalAPIDocument #1171 (Update Document, head 2705e18; master dffbede, `develop` stays),
+  `tiad_check.py` against d2b969e: no anomaly; only `serverDate` in both `MetaData.json` and the web client's
+  `xchatEmbedBuild` hash changed. Operations (918 / 934), switches and strings unchanged in both builds.
+- No open Dependabot PR. The `Dependabot Updates` runs of 12-13 that failed (twitter-openapi, twitter-snap x2, the relay,
+  the generater x3) report `security_update_not_possible` for the open alerts (soupsieve, css-what, cross-spawn, glob,
+  minimatch). For the relay's cross-spawn Dependabot gives 7.0.6 as the latest resolvable version although
+  `@modelcontextprotocol/sdk` 1.32.1 asks `^7.0.5`; why is unknown (not checked).
+- New alert: twitter_api_safe_relay #124 (cross-spawn GHSA-w3gc-668g-rf8f, `>= 7.0.0 < 7.1.1`, fixed 7.1.1; created
+  12-13 06:41 UTC). Same package and parent as #122 (7.0.6 under `@modelcontextprotocol/sdk` 1.32.1, `^7.0.5` reaches
+  7.1.2): a lockfile-only bump would fix both, not opened for the same reason (the relay's `test` logs in).
+- Parents: node-html-parser 9.0.22 (12-14), still the major step from the generater's `^7.0.1` asked about on 12-13.
+  satori 0.65.0 is out (12-13 05:27 UTC; twitter-snap is on 0.64.3, no alert depends on it; not tried). rimraf 6.1.5,
+  puppeteer 26.1.0, webdav 5.12.0, `@hono/vite-dev-server` 0.26.1, `@modelcontextprotocol/sdk` 1.32.2 unchanged.
+- No new issue or outside PR, no other failed workflow run since 12-13. Waiting for review: twitter-openapi #156,
+  twitter-tid-deobf-fork #20 (#19 left open). Still due, outside this run's budget: the strict run on
+  `placeholder/actions-2026-12-04` (42fc119) and its PR.
 
 ## State (2026-12-13)
 
