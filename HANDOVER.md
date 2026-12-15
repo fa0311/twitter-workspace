@@ -125,6 +125,17 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 
 ## State (2026-12-15)
 
+- Later on 2026-12-15, with the maintainer ("2件LGTM"): twitter-openapi #156 (main 54afd4c, `build-test` passed) and
+  twitter-tid-deobf-fork #20 (main 19dcde5; alert #24 fixed, Dependabot closed #19 itself) merged. Regenerations for #156, waiting
+  for the LGTM: twitter_openapi_python #94 (generated 0.1.11, wrapper 0.1.13; the five list answers of the nightly of 12-12 fail
+  with `ApiImage` on the published generated 0.1.10 and parse on the branch; e2e `test_get_list_ownerships`,
+  `test_get_list_by_rest_id`) and twitter-openapi-typescript #192 (generated 0.1.12, wrapper 0.1.13; build, biome as master,
+  e2e `getListOwnerships`, `getListByRestId`; the wrapper lock follows once npm has 0.1.12). Account: four single e2e tests.
+- `placeholder/actions-2026-12-04` rebased onto 54afd4c (2b45e8b, pushed: no): five of its six recorded operations are stale
+  again after the web client's update of 12-12 (TIAD now: `HomeLatestTimeline` OU8f68yfaJlbpTNIeZc33Q, `Favoriters`
+  ZU5x5ohwYBnM5LmnN_aiVw, `ListOwnerships` 8D-dnHD-K-cvlTwACRgdGw, `ListCreationRecommendedUsers` mbKE807qmwWm9ZKWR2Ptgw,
+  `ListEditRecommendedUsers` 0eEavUXZP3Wwx6HNu0WUSw; only `CreateTweet` l4hk8uVGvR-a8kzQ4nOhPA unchanged). No PR from it:
+  asked of the maintainer whether to record again; the strict run of the day is still unused.
 - Daily run of 2026-12-15, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, already at
   `main` 71307e7). The account was used for three `ExplorePage` GETs and one page view of x.com/explore in the real Chrome
   (no clicks); dumps in the workspace's `recordings/nightly_2026-12-15/` (`web_ExplorePage.json` is the web client's own
