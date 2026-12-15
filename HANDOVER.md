@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-14.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-15.
 
 ## Environment
 
@@ -122,6 +122,40 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-15)
+
+- Daily run of 2026-12-15, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, already at
+  `main` 71307e7). The account was used for three `ExplorePage` GETs and one page view of x.com/explore in the real Chrome
+  (no clicks); dumps in the workspace's `recordings/nightly_2026-12-15/` (`web_ExplorePage.json` is the web client's own
+  request URL and answer).
+- At 05:00 UTC GitHub had not started the nightly of 12-15. The nightly of 12-14 (49264871858, aa93060) failed in seven
+  calls: the five list operations on `salient_rect` (twitter-openapi #156, not merged yet), `useStoryTopicQuery`
+  `AiTrendCore.hook` `null` (as 12-04 / 12-12; cause unknown, not re-probed) and `ExplorePage`:
+  `EventSummaryPromotedMetadata.adMetadataContainer` `None` (second time after 12-11). 118 match lines, all others at 1.0.
+  - `ExplorePage`, reproduced: in all three GETs and in the web client's answer the page's one promoted trend has no
+    `adMetadataContainer` key (absent, not `null`); its other keys are those of 12-04. All four carry the same campaign
+    (one Japanese promoted trend, `disclosureType` `NoDisclosure`). The web client sent the same variables, features and
+    fieldToggles as the placeholder; only its queryId differs (`Qq7NWMz91TFde7gLKI7ocA`, TIAD's current one; placeholder
+    `CVExg1KY6Ec9BioRBbI8Jg`), and its answer has the same shape. The only sample with the key is the 12-04 dump (another
+    campaign, the four-key container). No second campaign could be fetched, so whether X dropped the key or this campaign
+    has none is unknown: not typed, no PR. Not checked: how the web client's code treats a missing container.
+- Merged as delegated: twitter_openapi_python #93 (ruff 0.17.7, lock only, no PR check: `uv sync --frozen`, `uv build`,
+  `ruff check` 366 errors / `format --check` 4 files as with 0.17.6 on master; f5a3494), TwitterInternalAPIDocument #1172
+  (Update Document, head f885d7a; master 3dd6598, `develop` stays), `tiad_check.py` against 2705e18: no anomaly, only
+  `serverDate` / `xchatEmbedBuildFetchedAt` changed; operations, switches and strings unchanged in both builds.
+- New alerts, css-what GHSA-9j36-46c5-8qff / GHSA-4x64-245j-54h4 (fixed 8.1.0): twitter-snap-api #133/#134,
+  x-client-transaction-id-extract-browser #29/#30 (generater 0.0.7 / 0.0.6 -> node-html-parser 7.x -> css-select 5.2.2 ->
+  css-what 6.2.2: the node-html-parser 9 route asked about on 12-13), private_bot #217/#218 (the same chain and also
+  cheerio 1.2.0 -> cheerio-select 2.1.0 -> css-what `^6.1.0`; cheerio 1.2.0 is the latest, so that path has no parent
+  route), twitter_api_safe_relay #125/#126 (css-what 8.0.0 under css-select 7.0.0 `^8.0.0` under linkedom 0.18.13:
+  lockfile-only, not opened for the reason of #122). Dependabot's runs for them fail with `security_update_not_possible`;
+  for the relay it gives 8.0.0 as the latest resolvable css-what although `^8.0.0` reaches 8.1.0 (as with cross-spawn;
+  why is unknown).
+- Parents unchanged: node-html-parser 9.0.22, satori 0.65.0, rimraf 6.1.5, puppeteer 26.1.0, webdav 5.12.0,
+  `@hono/vite-dev-server` 0.26.1, `@modelcontextprotocol/sdk` 1.32.2, linkedom 0.18.15.
+- No new issue or outside PR. Waiting for review: twitter-openapi #156, twitter-tid-deobf-fork #20 (#19 left open). Still
+  due, outside this run's budget: the strict run on `placeholder/actions-2026-12-04` (42fc119) and its PR.
 
 ## State (2026-12-14)
 
