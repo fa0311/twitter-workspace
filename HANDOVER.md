@@ -136,6 +136,15 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   ZU5x5ohwYBnM5LmnN_aiVw, `ListOwnerships` 8D-dnHD-K-cvlTwACRgdGw, `ListCreationRecommendedUsers` mbKE807qmwWm9ZKWR2Ptgw,
   `ListEditRecommendedUsers` 0eEavUXZP3Wwx6HNu0WUSw; only `CreateTweet` l4hk8uVGvR-a8kzQ4nOhPA unchanged). No PR from it:
   asked of the maintainer whether to record again; the strict run of the day is still unused.
+- Then ("記録やり直して良い"): `tools/record_actions.py` again, every step ok (the new unfollow step worked), after it
+  `following: false` and `sweep_leftovers.py` clean; recordings in `recordings/actions_2026-12-15/`. 17 operations updated
+  (twitter-openapi #158, branch `placeholder/actions-2026-12-15`; the 12-04 branch deleted). The strict run of the day on its first
+  commit: 131 requests all 200, 126 match lines all 1.0, three failures: `Broadcast.periscope_user` (absent with the web
+  client's new `BroadcastQuery` fvg7sWa5OCFUjGDxzybTyw, present with the old zov7jwKdTlWkL1pfblnigA on the same broadcast, every
+  other key equal: typed optional in #158's second commit; the run's 119 stored answers and both BroadcastQuery answers clean
+  with it), `AiTrendCore.hook` `null` and `adMetadataContainer` (as on main, causes unknown). After #158's LGTM: regenerate #94 /
+  #192 from its merge (the Broadcast change touches generated code, not only the hash). Account today: four e2e tests, the
+  recording session, five single GETs, one strict run.
 - Daily run of 2026-12-15, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, already at
   `main` 71307e7). The account was used for three `ExplorePage` GETs and one page view of x.com/explore in the real Chrome
   (no clicks); dumps in the workspace's `recordings/nightly_2026-12-15/` (`web_ExplorePage.json` is the web client's own
