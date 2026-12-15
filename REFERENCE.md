@@ -239,7 +239,8 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   pixiv without a cookie; a cookie session renders the whole conversation up to `--limit` (use `--limit 1` or `{id}` in the name).
   pixiv answers R-18 works (`xRestrict: 1`) without a session with every `urls` entry `null` and `/pages` `error: true`; twitter-snap
   then renders the card without pictures and reports no error. `cookie.json` (twitter-secrets `cookie_json`) also holds a pixiv
-  login (`PHPSESSID`, `device_token`; their recorded expiry 2026-11-15 has passed, the server still accepted them on 12-15):
+  login (`PHPSESSID`, `device_token`; replaced with a fresh export from the maintainer on 12-15, twitter-secrets #3, a first
+  export of another session was answered 401 on every ajax call, cause unknown):
   `--session-type=file --cookiesFile=../cookie.json` renders R-18 works, as twitter-snap-api does with its `cookies.json`.
   CI can lose guest access on single runners (every render test fails with ENOENT on the output): rerun before suspecting the change.
 - Pipeline: satori → SVG → `@resvg/resvg-js` (sharp was dropped: it refuses SVGs above 32767 px, which a many-photo post reaches at
