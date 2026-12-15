@@ -237,6 +237,10 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
 - pnpm + biome + vitest; default branch `master`; tests hit X as guest and need ffmpeg. `node bin/dev.js` runs the stale `dist/`:
   `pnpm build` before verifying a change. `node bin/run.js <url> --sessionType guest --simpleLog -o <path>` renders public posts and
   pixiv without a cookie; a cookie session renders the whole conversation up to `--limit` (use `--limit 1` or `{id}` in the name).
+  pixiv answers R-18 works (`xRestrict: 1`) without a session with every `urls` entry `null` and `/pages` `error: true`; twitter-snap
+  then renders the card without pictures and reports no error. `cookie.json` (twitter-secrets `cookie_json`) also holds a pixiv
+  login (`PHPSESSID`, `device_token`; their recorded expiry 2026-11-15 has passed, the server still accepted them on 12-15):
+  `--session-type=file --cookiesFile=../cookie.json` renders R-18 works, as twitter-snap-api does with its `cookies.json`.
   CI can lose guest access on single runners (every render test fails with ENOENT on the output): rerun before suspecting the change.
 - Pipeline: satori → SVG → `@resvg/resvg-js` (sharp was dropped: it refuses SVGs above 32767 px, which a many-photo post reaches at
   scale 2). satori ≥ 0.34 lays out like a browser: content-box by default and absolutely positioned elements painted above in-flow
