@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-15.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-16.
 
 ## Environment
 
@@ -122,6 +122,32 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-16)
+
+- Daily run of 2026-12-16, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, fast-forwarded
+  to `main` 93bff59). Account: the rerun below (the day's strict run), one `ExplorePage` and one `useStoryTopicQuery` GET;
+  dumps in the workspace's `recordings/nightly_2026-12-16/`.
+- At 05:00 UTC GitHub had not started the nightly of 12-16. The nightly of 12-15 (49588483149, 54afd4c = #156 merged)
+  failed before any X call: `Get OpenAPI Generator` (wget exit 8 on Maven Central; the jar answered 200 at 05:00 UTC).
+  Rerun with `--failed` (attempt 2): 127 match lines all 1.0, the five list operations pass, two failures as before:
+  `AiTrendCore.hook` and `EventSummaryPromotedMetadata.adMetadataContainer`, both reported as `None`.
+  - `useStoryTopicQuery` GET (`For You`, limit 3): items 0 and 1 (`created_at_ms` 1797393965596 / 1797394812783) have no
+    `hook` key, item 2 (1797356556282) has a string; every other key equal. The strict client reports the absent key with
+    the nightly's message (`input type NoneType`). First raw answer of this failure: until now absent vs `null` was unknown.
+  - `ExplorePage` GET: the promoted trend is another campaign (Genshin_7, trend 120671) and has no `adMetadataContainer`
+    either (12-15: PrimeVideo_JP in three GETs and the web client's answer). Only the 12-04 dump has the key.
+  - Both typed optional on twitter-openapi `fix/nightly-2026-12-16` (e08b345, pushed, no PR yet). Offline on the branch's
+    client: `nightly_2026-12-04` 13/13, `-12` 11/11, `-15` 3/3, `-16` 2/2, `strict_2026-12-04` 123/123,
+    `strict_2026-12-15/cache` 119/119 clean. Not done: the strict run on the branch (the day's was spent on the rerun) and
+    a look at how the web client treats a missing `hook` / container. Next run: strict on the branch, then the PR.
+- Merged as delegated: TwitterInternalAPIDocument #1173 (Update Document, head 37db4bd; master b9686b9, `develop` stays),
+  `tiad_check.py` against f885d7a: no anomaly. `usePaymentsWidgetsQuery` left (`tiad_chunks.py`: named in 0 new listed
+  files, nothing hangs on an unlisted file) with switch `payments_web_core_profile_widget_enabled`; strings unchanged.
+- New alert: twitter-openapi-docs #193 (semver < 5.7.3, transitive), left like that repo. puppeteer 26.2.0 is out (26.1.0
+  before); the extract-browser alerts still need the major step from `^24.7.2`. Other parents unchanged.
+- No new issue or outside PR in the family, no Dependabot PR. Waiting for review: twitter-openapi #158, twitter_openapi_python
+  #94, twitter-openapi-typescript #192, twitter-secrets #3 (the maintainer's session of 12-15).
 
 ## State (2026-12-15)
 
