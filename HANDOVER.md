@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-16.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-17.
 
 ## Environment
 
@@ -122,6 +122,44 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-17)
+
+- Daily run of 2026-12-17, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  eefc0ce). Account: the strict run on the branch below (the day's), one `NotificationsTimeline` GET, the twitter-snap-api
+  test (six renders) for Dependabot #34 and the relay's `test` after merging #50 (passed, no lock). Playwright was missing from
+  the workspace venv and was reinstalled with bootstrap's line.
+- Nightlies: the one of 12-16 started only at 10:03 UTC (49770558757, 54afd4c) and failed on `ExplorePage`
+  `adMetadataContainer` alone (`hook` passed); the one of 12-17 (49963683841, 02:58 UTC) passed, 130 calls.
+- Strict run on `fix/nightly-2026-12-16` (e08b345), log and cache in the workspace's `recordings/strict_2026-12-17/`: 129
+  calls, every match line 1.0, one failure: `NotificationsTimeline` `Not defined: FeedbackAction.encodedFeedbackRequest`.
+  The "See less often" action of a `MagicRecFirstDegreeTweetRecent` notification has a new string key (base64 of a binary
+  struct that embeds its `feedbackUrl`), every other key as before; the same notification type in the strict caches of 12-04
+  and 12-12 has no such key, nor does any other operation's feedback action today. A GET after the run
+  (`recordings/nightly_2026-12-17/NotificationsTimeline.1.json`) has it again. The web client's `main` script of 12-16 reads
+  `encodedFeedbackRequest` from the action and hands it to its feedback request. Typed as an optional string (4b7d07e). In
+  today's samples all three AiTrend objects have `hook` and no `ExplorePage` answer has a promoted trend.
+  Offline on 4b7d07e's client: strict caches 12-04 123/123, 12-12 122/122, 12-15 119/119, 12-17 122/122, nightly dumps of
+  12-04/12/15/16 and today's GET clean (`recordings/validate_args.json` does not exist). twitter-openapi #159 opened from the
+  branch (`build-test` green), waits for review. Not done: a strict run on 4b7d07e.
+- The cache of the strict run of 12-12 still sat in the spec checkout's `cache/`: moved to `recordings/strict_2026-12-12/cache`.
+- Merged as delegated: twitter-snap-api #34 (vite 8.4.4, lock only; frozen install, `pnpm build`, `pnpm test:run` 6/6 with
+  `cookie.json` linked into the checkout and removed after; main e970e80), twitter_api_safe_relay #50 (vite 8.3.7, CI green;
+  main 754b0f2), private_bot #17 (own bump vite `^8.4.4` for alert #220, no Dependabot PR there; frozen install, build, lint,
+  vitest 3/3; master bcc3dff, branch deleted), TwitterInternalAPIDocument #1174 (Update Document, head b098227; master
+  4a84b85, `develop` stays). `tiad_check.py` against 37db4bd: no anomaly; operations and strings unchanged; 89 web queryIds
+  changed, among them 15 of the 17 operations of #158 (all but `CreateTweet` and `BroadcastQuery`): #158 is stale again.
+- New alerts: vite GHSA-p4f5-76q4-ffq7 in private_bot #220 (fixed by #17), twitter-snap-api #136 and the relay #127 (fixed by
+  the merges); css-what GHSA-2xp8-p559-r942 (fixed 8.1.0) in private_bot #219, twitter-snap-api #135,
+  x-client-transaction-id-extract-browser #31: the css-what chains of 12-15, no parent route. satori 0.66.1 is out (0.65.0
+  before; it pins fflate 0.7.5, the fix of twitter-snap #220 / twitter-snap-api #103), adopting it needs the visual pass of
+  REFERENCE. puppeteer 26.2.0; other parents unchanged.
+- New issue twitter_api_safe_relay #49 (an outside user): `TypeError: Getter must be a function: getPlaceholder` with the npm
+  release `twitter-api-safe-inject` 0.2.1. Its tarball has the old `require.d` wrapper (getters only); main has the fix since
+  fff9d4b (2026-10-07, "support webpack array export definitions") with the same version 0.2.1 in `package.json`, so the fix
+  is unreleased. Nothing written on GitHub; the release is the maintainer's decision.
+- Waiting for review: twitter-openapi #159, #158 (stale queryIds), twitter_openapi_python #94, twitter-openapi-typescript #192,
+  twitter-secrets #3; twitter-tid-deobf-fork #14 (outside, September) still open.
 
 ## State (2026-12-16)
 
