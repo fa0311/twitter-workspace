@@ -123,6 +123,39 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
+## State (2026-12-18)
+- Daily run of 2026-12-18, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  b774530). Account: the strict run below (the day's) and the twitter-snap-api test (six renders) for #35; no lock.
+- Nightly of 12-18 (50205052983, 01:54 UTC, 54afd4c): 126 match lines all 1.0, failed on exactly the two fields that
+  twitter-openapi #159 types: `ExplorePage` `EventSummaryPromotedMetadata.adMetadataContainer` (`None`) and
+  `NotificationsTimeline` `Not defined: FeedbackAction.encodedFeedbackRequest`. No new cause; nothing typed.
+- Strict run on #159's head 4b7d07e (client regenerated from it), log and cache in the workspace's
+  `recordings/strict_2026-12-18/`: 130 match lines all 1.0, no exception. In its answers: one `NotificationsTimeline` feedback
+  action has `encodedFeedbackRequest`; `ExplorePage`'s one promoted trend has no `adMetadataContainer` (keys
+  `advertiser_results disclosureType impressionId impressionString promotedTrend promotedTrendDescription promotedTrendName
+  promotedTrendQueryTerm`); all three `useStoryTopicQuery` items have `hook`, so the absent-`hook` path is covered only by
+  the offline check of the 12-16 dump. #159 still waits for review.
+- Merged as delegated: TwitterInternalAPIDocument #1175 (Update Document, head 75b578d; master 776df4a, `develop` stays),
+  `tiad_check.py` against b098227: no anomaly, strings unchanged. 20 new operations in web and deck, a composer built on new
+  queries: `composeQueries{VideoPrefs,AltTextPrompt,MediaByKeys,CashtagLookup,CommunityById}Query`,
+  `composeOpenings{DraftList,ScheduledList}Query`, `gifPickerModalQuery`, `replyRecipientsModalUsersQuery`,
+  `quotePostPreviewQuery`, `tagPeopleModalSearchQuery`, `urlCardPreviewLookupQuery`, `linkedMediaPreviewQuery`,
+  `replyBoostUpsellModalQuery`, `saveDraftTweet{Create,Update}Mutation`, `deleteDraftTweetsMutation`,
+  `scheduleTweet{Create,Update}Mutation`, `deleteScheduledTweetMutation`. New switches: `complat_x_premium_dec2026_discount_arm`
+  (the account: `treatment_33off`), `xchat_ckce_signature_version_floor`, deck `responsive_web_jetfuel_supplementary_frame_enabled`.
+  twitter-snap-api #35 (own bump semver 7.8.6 for alert #137, lock only, inside `@oclif/core` `^7.8.1`, `@oclif/plugin-plugins`
+  `^7.8.5`, `npm-package-arg` `^7.3.5`; frozen install, `pnpm build`, `pnpm test:run` 6/6, no PR checks there; main da859bf,
+  branch deleted).
+- New alerts: twitter-snap-api #137 (above); twitter_api_safe_relay #128 cross-spawn GHSA-ghv9-86vm-4v8m (7.0.6 under
+  `@modelcontextprotocol/sdk` `^7.0.5`), #129 glob GHSA-c6wh-w8c3-cv3g (14.0.3 under rimraf 6.1.4), #130 css-what
+  GHSA-2xp8-p559-r942 (8.0.0 under css-select 7.0.0 / linkedom 0.18.13 / wxt): the chains of #122 / #119 / #125,
+  lockfile-only, not opened for the reason of #122. Parents: satori 0.67.0, puppeteer 26.3.0, `@modelcontextprotocol/sdk`
+  1.32.3 (cross-spawn still `^7.0.5`), wxt 0.21.5 (linkedom `^0.18.12`); node-html-parser, rimraf, linkedom, cheerio,
+  webdav, `@hono/vite-dev-server` unchanged.
+- No new issue or outside PR, no Dependabot PR. Waiting for review: twitter-openapi #159, #158 (stale queryIds),
+  twitter_openapi_python #94, twitter-openapi-typescript #192, twitter-secrets #3; twitter-tid-deobf-fork #14 (outside);
+  twitter_api_safe_relay #49 (issue, unreleased fix) still open.
+
 ## State (2026-12-17)
 
 - Daily run of 2026-12-17, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
