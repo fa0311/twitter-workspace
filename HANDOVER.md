@@ -123,6 +123,32 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
+## State (2026-12-19)
+- Daily run of 2026-12-19, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  294ca0c). Account: none spent by this run (no GET, no strict run). Playwright was missing from the workspace venv again
+  and was reinstalled with bootstrap's line.
+- Nightly of 12-19 (50427927905, 01:51 UTC, 54afd4c): 128 `Try:` lines, two stack traces, exactly the two fields that
+  twitter-openapi #159 types: `ExplorePage` `EventSummaryPromotedMetadata.adMetadataContainer` (`None`) and
+  `NotificationsTimeline` `Not defined: FeedbackAction.encodedFeedbackRequest` (again on a `MagicRecFirstDegreeTweetRecent`
+  "See less often" action). No new cause; nothing typed. #159 still waits for review.
+- Merged as delegated: TwitterInternalAPIDocument #1177 (tqdm 4.70.2, e752c69) and #1178 (ruff 0.17.7, c4e1af6), uv.lock
+  only, local check on master + each PR (`uv sync --frozen`, `gen_md_graphql` reproduces `GraphQL.md`, `ruff check` clean
+  as on master); #1176 (Update Document, head b68a36e; master 4be6462, `develop` stays), `tiad_check.py` against 75b578d:
+  no anomaly. Web client: operations 937 -> 939 (`ContentYouSeeLicensedGambling{Query,Mutation}`), no queryId changed;
+  new switches `settings_licensed_gambling_content_enabled` (default and the account: false) and
+  `xchat_ckce_signature_version_floor` (now also in the defaults); defaults changed:
+  `rweb_client_transaction_id_enabled` false -> true, `live_broadcast_captions_notice_once_enabled` false -> true,
+  `xchat_send_contents_encryption_version` 0 -> 1; two new strings, "Allow licensed gambling content" and "See posts and
+  ads from licensed gambling companies. When this is off, you won’t see their ads, and their posts only appear if you
+  follow them." X Pro unchanged.
+- No new alert since 12-17. Parents: satori 0.67.1 (0.67.0 yesterday; adopting it needs REFERENCE's visual pass), puppeteer
+  26.3.0, `@modelcontextprotocol/sdk` 1.32.3 (cross-spawn `^7.0.5`), wxt 0.21.5, linkedom 0.18.15, css-select 7.0.0
+  (css-what `^8.0.0`), rimraf 6.1.5, node-html-parser 9.0.22, cheerio 1.2.0, webdav 5.12.0, `@hono/vite-dev-server` 0.26.1.
+  The relay's lockfile-only fixes (#122 .. #130) stay unopened for the reason of #122.
+- No new issue or outside PR in the family; no failed workflow since the last run besides the nightly. Waiting for review:
+  twitter-openapi #159, #158 (stale queryIds), twitter_openapi_python #94, twitter-openapi-typescript #192, twitter-secrets
+  #3; twitter-tid-deobf-fork #14 (outside); twitter_api_safe_relay #49 (issue, unreleased fix) still open.
+
 ## State (2026-12-18)
 - Daily run of 2026-12-18, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
   b774530). Account: the strict run below (the day's) and the twitter-snap-api test (six renders) for #35; no lock.
