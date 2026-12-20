@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-19.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-20.
 
 ## Environment
 
@@ -122,6 +122,32 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-20)
+- Daily run of 2026-12-20, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  80b3fba). Account: none spent by this run (the day's two nightlies are in the by-hand point below; the renders were guest).
+- Nightly: the day's runs are the ones of the point below; #159 is merged since, so the next nightly is the first on 0325e00.
+- Merged as delegated: twitter-openapi #160 (pyyaml 6.0.5, tqdm, ruff, urllib3; `build` green; d264e2f),
+  twitter-snap #138 (dev-deps incl. biome 2.6.11, vite 8.4.4, hono 4.13.27, rimraf 6.1.5; `tests` green; e71913a) and
+  #137 (`@oclif/core` 5.1.18, plugin-help, plugin-plugins, satori 0.64.3 -> 0.66.1; `tests` green after Dependabot's rebase
+  on #138; 979d631), twitter-openapi-typescript #193 (biome 2.6.11, `@types/node`; lock only; `npm ci`, build, lint 2 errors /
+  5 warnings / 1 info as on master; 1121b24), TwitterInternalAPIDocument #1179 (Update Document, head 3612285; 9322ab4,
+  `develop` stays), `tiad_check.py` against b68a36e: no anomaly, only `serverDate` / `xchatEmbedBuildFetchedAt` changed.
+- satori 0.66.1 visual pass for #137 (REFERENCE, "twitter-snap"): built 4e7f9ac (satori 0.64.3) and #137's head ac68cd1
+  side by side, rendered as guest the five posts of `tools/og_compare/urls.txt` and SpaceX 1786759044948189202,
+  2112637394654822514, teslajapan 2113567187046993971, 1770222178279252062, two themes each: all 14 PNGs byte-identical,
+  the decoded video streams of the four mp4s identical. The `<svg>` heights were not compared, so whether 0.66 still leaves
+  the fractional height of 0.64 (and its pink row) is not checked beyond these outputs being equal.
+- New alert twitter-snap #244 semver GHSA-rfgr-cjwv-66j6 (7.8.5 under oclif; ranges `^7.3.5`, `^7.8.1`, `^7.8.5`): own
+  lockfile-only bump twitter-snap #140 (semver 7.8.6; build locally, `tests` green; 5964544, branch deleted), alert fixed.
+- Failed workflows since the last run besides the nightlies: Dependabot's security updates for soupsieve (twitter-openapi)
+  and css-what / fflate / minimatch / `@hono/node-server` (twitter-snap), the known `security_update_not_possible` ones.
+  Parents of the open alerts unchanged (satori 0.67.1, puppeteer 26.3.0, `@modelcontextprotocol/sdk` 1.32.3, wxt 0.21.5,
+  linkedom 0.18.15, css-select 7.0.0, rimraf 6.1.5, node-html-parser 9.0.22, cheerio 1.2.0, webdav 5.12.0,
+  `@hono/vite-dev-server` 0.26.1).
+- No new issue or outside PR. Waiting for review: twitter_openapi_python #94, twitter-openapi-typescript #192 ("regenerated
+  LGTM", both still `clean` after #193); twitter-tid-deobf-fork #14 (outside); twitter_api_safe_relay #49 (issue) still open.
+  twitter-snap master moved by deps only; its release waits for the TS client.
 
 ## State (2026-12-20, by hand)
 - The maintainer reported production down and asked for the nightly. Nightly of 12-20 (50566046195, 54afd4c): 128 `Try:`,
