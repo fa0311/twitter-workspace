@@ -123,6 +123,15 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
+## State (2026-12-20, by hand)
+- The maintainer reported production down and asked for the nightly. Nightly of 12-20 (50566046195, 54afd4c): 128 `Try:`,
+  all requests 200, failed on `useStoryTopicQuery` (`AiTrendCore.hook` null, as before, cause unknown) and the two fields of
+  #159. Dispatched rerun (50570155901, 54afd4c): 128 `Try:`, 126 match lines all 1.0, failed only on the two fields of #159.
+- twitter-snap-api main da859bf (the deployed commit) run locally with the workspace `cookie.json`: `/health`,
+  `/twitter/1349129669258448897` and `/pixiv/124498022` answered 200 with images. The production host was not reachable
+  from here (no Docker either); what is down there is unknown, asked the maintainer for the service and the error text.
+- Account: two nightlies, one snap-api render of one post.
+
 ## State (2026-12-19)
 - Daily run of 2026-12-19, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
   294ca0c). Account: none spent by this run (no GET, no strict run). Playwright was missing from the workspace venv again
