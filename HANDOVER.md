@@ -131,6 +131,13 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   `/twitter/1349129669258448897` and `/pixiv/124498022` answered 200 with images. The production host was not reachable
   from here (no Docker either); what is down there is unknown, asked the maintainer for the service and the error text.
 - Account: two nightlies, one snap-api render of one post.
+- LGTM for the five PRs waiting for review. Merged: twitter-openapi #159 (4fbc931), #158 (0325e00; `dist/` rebuilt from
+  the merged sources is identical), twitter-secrets #3 (82b8468). Offline on 0325e00's Python client: strict caches 12-12
+  122/122, 12-15 119/119, 12-17 122/122, 12-18 123/123; `ExplorePage` x4, `useStoryTopicQuery`, `NotificationsTimeline`
+  and both `BroadcastQuery` controls match 1.0 (`recordings/validate_args.json` is gone; pass `<file>=<Model>` by hand).
+- python #94 and TS #192 regenerated from 0325e00 (python a99c2e2, TS b63fc08; generator 7.26.0, TS `package.json` kept
+  as committed because `replace.py` rewrites it). Single e2e: BroadcastQuery and TweetResultByRestId pass in both. They
+  changed after the LGTM, so they wait for "regenerated LGTM"; the TS wrapper lock follows after npm publishes.
 
 ## State (2026-12-19)
 - Daily run of 2026-12-19, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
