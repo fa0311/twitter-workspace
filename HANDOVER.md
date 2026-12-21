@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-20.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-21.
 
 ## Environment
 
@@ -122,6 +122,37 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-21)
+- Daily run of 2026-12-21, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  d664c3c). Account: five single GETs (UserTweets ×4 for the diagnosis below, two of them repeats of page 1 by a broken
+  cursor extraction; HomeTimeline ×1) and one strict run; no lock.
+- Nightly of 12-21 (50709795385, 01:47 UTC, d264e2f, the first one after #158/#159): 130 `Try:` lines. `ExplorePage`,
+  `NotificationsTimeline` and `useStoryTopicQuery` pass. It failed on one point only: `Self UserTweets` (the fifth id of the list) `Not
+  defined: TweetPreviewDisplayTweet.reply_to_results`. GETs afterwards (`recordings/nightly_2026-12-21/`): the
+  sample has two subscriber-only previews. The one that is a reply carries `reply_to_results: {rest_id}` (the id of the
+  other preview); the non-reply one and the single preview on page 2 do not. The only other `TweetPreviewDisplay` in
+  the recordings since 12-04 (1869983867521904840) is no reply. The web client's Relay queries select
+  `reply_to_results` on `TweetPreviewDisplay`'s `TweetPreview` in the builds of TIAD 3612285 and 04b6f59. Whether the legacy answer
+  always had it on reply previews cannot be told: no reply preview was recorded before. Typed as optional in
+  twitter-openapi #161 (ec71fbb, `build` green); offline: strict caches 12-12/15/17/18 and today's GETs clean.
+- Strict run on ec71fbb (`recordings/strict_2026-12-21/`, log + cache): 130 calls, 129 match lines all 1.0, one
+  failure: `HomeTimeline` page 2, a limited-action `prompt` with `__typename` `BasicLimitedActionPrompt` and no `cta_type`.
+  The harness does not cache a response that fails to deserialize. A GET with the same cursor right after it has only
+  `CtaLimitedActionPrompt` and is clean. The web client's scripts (old and new build) know `BasicLimitedActionPrompt` with
+  `headline` and `subtext`. No recording of one exists, so nothing is typed; cause and shape stay open.
+- Merged as delegated: TwitterInternalAPIDocument #1180 (Update Document, head 04b6f59; e33fb1c, `develop` stays).
+  `tiad_check.py` against 3612285: no anomaly. Web client: operations 939 -> 942 (`brandPartnerReviewApproveMutation`,
+  `brandPartnerReviewDenyMutation`, `brandPartnerReviewApproveCreatorMutation`). queryId changed for 9 operations (compose
+  openings draft/scheduled lists, `quotePostPreviewQuery`, three businessInsights queries, `ArticleByTweetId`,
+  `composerQuotedTweetQuery`, `electionChamberOverviewsQuery`); switches unchanged. In the English strings, "Boost" was renamed to
+  "Promote" throughout (Promote your posts with X Premium, Promotion Analytics, ...); for most of the new strings, ja is
+  not there yet. twitter-snap #139 (`@hono/node-server` 1.19.20, lock only, `unit-tests` green; 12b6461); alert #224 stays open, its fix is
+  2.1.3 and `@hono/vite-dev-server` 0.26.1 is unchanged.
+- No new alert, issue or outside PR. Parents of the open alerts unchanged, except rimraf 6.1.6 (glob `^15.0.9`; the
+  minimatch alerts are on 5.1.9 / 9.0.9, not under rimraf). Failed workflows: only the nightly.
+- Waiting for review: twitter-openapi #161 (new), twitter_openapi_python #94, twitter-openapi-typescript #192
+  ("regenerated LGTM"); twitter-tid-deobf-fork #14 (outside); twitter_api_safe_relay #49 (issue) still open.
 
 ## State (2026-12-20)
 - Daily run of 2026-12-20, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
