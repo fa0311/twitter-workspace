@@ -124,6 +124,13 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > documents reveal.
 
 ## State (2026-12-22, by hand)
+- Later ("全部LGTM、relayのリリースもまとめて出して"): merged twitter_openapi_python #94, twitter-openapi-typescript #192, its lockfile
+  follow-up #194, generater #1 and #2; twitter-tid-deobf-fork #14 closed. On npm / PyPI: TS 0.1.13 (generated 0.1.12), Python
+  0.1.13 (generated 0.1.11). The generater's 0.0.8 is published by the maintainer (no npm login here, no workflow).
+- twitter_api_safe_relay #51 (lockfile, inject / request / wxt 0.2.2, relay 0.4.4, mcp 0.4.3): approved, `test` green at 20:14
+  JST; the merge logs in three more times and is therefore scheduled for 21:20 JST (one-time T3 task on the thread).
+- twitter-snap #141 (clients 0.1.13, merged once green) and its release PR `update 0.4.4` (waits for the LGTM). After it:
+  twitter-snap-api and private_bot lock bumps.
 - Asked "anything to maintain?". Found while comparing node-html-parser 7 and 9 in x-client-transaction-id-generater: its
   `createSession` gives wrong animation keys (0 of 5 against the hash input of the real web client on logged-out
   `x.com/i/jf/`) or throws. Causes: hard-coded byte indices out of date, colors always `ff`, the frame selector matching two
