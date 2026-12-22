@@ -109,8 +109,9 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   `METHOD!path!time` + `obfiowerehiring` + animationKey for `x-client-transaction-id`, with the URL pathname as is. X does not reject a
   missing or wrong transaction id on `UserByScreenName`, so "the API accepted it" proves nothing; compare against the frontend's own
   headers. The animation key takes four byte indices of the verification value; they differ between the two frontends (2026-12-22:
-  x-web 11 / 3, 28, 41, found by search over 12 pages; responsive-web 34 / 15, 1, 3, read from its `ondemand.s` script, whose
-  webpack chunk name is a number now, so extract-browser's `initIdConverter` does not find it; `initKeyConverter` works).
+  x-web 11 / 3, 28, 41, found by search over 12 pages; responsive-web 34 / 15, 1, 3, read from its `ondemand.s` script; the
+  generater's key equals the web client's on a logged-in page too, 2026-12-23). `ondemand.s` is registered under a numeric chunk id
+  (`<id>:"ondemand.s"` in the page), and X's webpack runtime defines exports as `["name", 0, value]` or `["name", getter]`.
   The bundle defines operations as `queryId/operationName` literals and as Relay `params:{id,name}` objects; TIAD parses only
   the former, so "gone from TIAD" never means gone.
 - Every POST / PUT the web app sends under `/i/api/1.1/` and `/i/api/2/` carries `x-client-transaction-id`, the hashed path being the
@@ -169,6 +170,9 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   therefore comes before anything else and its dump is the evidence: the strict run may not see the item again.
 - Media: pbs.twimg.com serves every photo at `?name=orig` (`format=jpg&name=4096x4096` is 404 for some) and keeps serving media of
   deleted posts for a while. Posts can carry ~20 photos. Age-restricted posts give guests a `TweetTombstone`.
+- A post X does not show (2026-12-23): `TweetResultByRestId` answers `TweetUnavailable` with `reason` (`Protected`, `Suspended`), the same
+  logged in and as guest; one that does not exist answers `tweetResult: {}`. `TweetDetail` answers a `TweetTombstone` with a text,
+  or an empty result. For an age-restricted post a guest gets the tombstone from `TweetResultByRestId`, with X's text.
 
 ## twitter-openapi (spec)
 - Build: `uv run python tools/build.py`; generate the strict Python client with `openapi-generator-cli.jar` 7.26.0

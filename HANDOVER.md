@@ -131,12 +131,18 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   works, `initIdConverter` throws in both.
 - Waits for the LGTM: twitter-openapi-typescript #195 (generater 0.0.8, `update 0.1.14`; css-what alerts #97-#99). After its release, in
   one round: twitter-snap (lock), twitter-snap-api (twitter-snap 0.4.4) and private_bot locks.
-- Then extract-browser 0.0.4, best after a fix of `initIdConverter` (proposed). pair-dict pins extract-browser `^0.0.3` and follows.
+- "1~5実装してPR出しといて", all wait for the LGTM:
+  - twitter-snap #143 (reasons for unreadable posts / artworks, a session per `translate` language, `update 0.4.5`; six CI jobs green).
+  - twitter-snap-api #36, draft: `theme` / `translate` / `thread` parameters. Needs 0.4.5: after its release add the package.json / lock bump
+    (with the TS client 0.1.14), then it can leave draft. A merge deploys.
+  - extract-browser #11 (`initIdConverter` works again, `update 0.0.4`; first OIDC publish). pair-dict pins `^0.0.3`: bump after it.
+  - generater #4 (daily and PR check against the web client, no account; green on the runner, red with the sources before #1).
+  - Feedback API: nothing to do, `postTimelineFeedback` is in the spec (74c5aea) and in both wrappers. Of twitter-openapi #131 only
+    `live_pipeline/update_subscriptions` is missing (REFERENCE, "X behaviour"); asked whether it is wanted.
+- Known, not fixed: twitter-snap's `RenderMakeItAQuote` text overlaps at widths of 1200 and up (650 is fine).
 - Other packages not on OIDC, left as they are: npm vercel-og-win-patched, cspell-dict-yaju, yaju, @fa0311/pencli (`NPM_TOKEN`); PyPI
   tkinter-colored-logging-handlers, windows-pathlib; pub.dev twitter_openapi_dart (+ generated), dart_oneof_utils, rangex, tqdm.
-- Proposed, no answer yet: snap-api returns the reason of a failure and takes theme / translate / thread; a daily check of the
-  generater against the logged-out web client; the feedback API (twitter-openapi #131).
-- Account: two page loads of `x.com/home` with the cookies.
+- Account: four page loads of `x.com/home`, about 20 `TweetResultByRestId` / `TweetDetail` GETs, about 25 renders; no lock afterwards.
 
 ## State (2026-12-22, by hand)
 - Later ("全部LGTM、relayのリリースもまとめて出して"): merged twitter_openapi_python #94, twitter-openapi-typescript #192, its lockfile
