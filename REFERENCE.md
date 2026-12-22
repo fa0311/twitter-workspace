@@ -346,9 +346,10 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
 - The official bot's webhook did not deliver a message of the LINE WORKS account (one try with `/receive`; the next event was a member's
   message). Reason unknown. So the LINE id of those messages is not available; a reply to one is resolved through LINE WORKS instead:
   `sendMessage` returns the `messageNo`, and the reply in the history names it in `referenceMessageInfo` (seen for text, image and Flex).
-- A LINE message id seems to hold its send time (undocumented, two samples: a live webhook event of 2026-12 and the example in LINE's docs of
-  2023-08): `(id >> 24) * 10 + 1412831304009` gives the event `timestamp` in ms, within 68 ms for the docs example (the constant is taken
-  from the live one). Not measured: the delay between a send through LINE WORKS and the time in the resulting LINE id.
+- A LINE message id seems to hold its send time (undocumented): `(id >> 24) * 10 + 1412831304009` is the event `timestamp` in ms. Three
+  samples: a live event (the constant is taken from it), another live one (0.20 s off), the example in LINE's docs of 2023-08 (0.07 s off).
+  For one card sent through LINE WORKS the time in the LINE id was 0.10 s after the `createTime` of LINE WORKS.
+- Messages of the official bot do not show up in the LINE WORKS history either (one try).
 - Flex Messages (`send_flex_message` of line-works-sdk) sent from LINE WORKS into a LINE group are displayed in the LINE app. Observed there:
   `spacing` and `paddingAll` on nested boxes had no effect (cause unknown), `width`, `height`, `cornerRadius`, `backgroundColor` and the
   body's `paddingAll` work, so gaps are empty boxes. Text size `xs` is about as large as normal LINE text. A WebP image was displayed.
