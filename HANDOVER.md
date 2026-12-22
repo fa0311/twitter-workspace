@@ -138,6 +138,10 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   a GitHub error at the push (`fatal error in commit_refs_rules`), one of 60.
 - Feedback API: `postTimelineFeedback` is in the spec (74c5aea) and in both wrappers. `live_pipeline/update_subscriptions`: decided against.
   twitter-openapi #131 is still open.
+- private_bot, wait for the LGTM: #19 (webhook answers 200, tweet details without the focal tweet, quoted media) and #20 (Discord images
+  to LINE through `imageFile`). Messages go to LINE through return-line-notify, i.e. from a LINE WORKS account, not from the bot; its
+  API returns no message id and has no reply. The LINE quote store is in memory; making it lasting (SQLite needs a volume) and quoting
+  from Discord are open, the latter depends on whether the bot's webhook receives the LINE WORKS account's messages (unknown).
 - Known, not fixed: twitter-snap's `RenderMakeItAQuote` text overlaps at widths of 1200 and up (650 is fine).
 - Other packages not on OIDC, left as they are: npm vercel-og-win-patched, cspell-dict-yaju, yaju, @fa0311/pencli (`NPM_TOKEN`); PyPI
   tkinter-colored-logging-handlers, windows-pathlib; pub.dev twitter_openapi_dart (+ generated), dart_oneof_utils, rangex, tqdm.
