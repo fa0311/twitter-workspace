@@ -330,3 +330,11 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   (npm; puppeteer plus the generater; pair-dict depends on it). None has a PR check or a `dependabot.yml`; the three
   with a live workflow run it on a schedule and on every push to `main`. pixiv-latest-version was removed from the
   workspace on 12-03 and is no longer maintained (pixiv's web client dropped the `version` it tracked).
+
+## LINE WORKS (private_bot, return-line-notify, line-works-sdk; recorded 2026-12-23)
+- private_bot posts to LINE through return-line-notify, i.e. from a LINE WORKS account. The maintainer named one room for tests; its login
+  is not stored here. Check the member count of a room before writing into it: room names repeat.
+- Uploads: the web client sends `encodeURIComponent(name)` in the path request, `X-extras` and the multipart part. Success is
+  `message: "success"` in the body, not the HTTP status; its code handles `3020`, `3100` and `429` / `4101` as refusals.
+- `sendMessage` answers with `messageNo`. Replies (type 37, `extras.referenceMessageInfo.messageNo`) are switched off for LINE rooms in the web
+  client; the server accepts one, but the LINE mobile app shows it as a plain message (one try, seen by the maintainer).
