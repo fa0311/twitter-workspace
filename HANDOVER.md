@@ -123,6 +123,15 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
+## State (2026-12-22, by hand)
+- LGTM for twitter-openapi #161, twitter_openapi_python #94, twitter-openapi-typescript #192. #161 merged (5871d41). To
+  release the clients once, #94 / #192 were regenerated again from 5871d41 (python c91d093, TS 94531e2; the only new model
+  is `TweetPreviewDisplayTweetReplyTo`): offline strict caches 12-12/15/17/18/21 clean, the 12-21 `UserTweets` and
+  `HomeTimeline` dumps match 1.0; single e2e BroadcastQuery + TweetResultByRestId pass in both. Changed after the LGTM, so
+  not merged: waiting for "regenerated LGTM".
+- twitter-tid-deobf-fork #14 (outside, brace-expansion via `overrides`): main has no brace-expansion in its lockfile any
+  more and no open alert; the PR conflicts and uses `overrides`. Asked the maintainer whether to close it.
+
 ## State (2026-12-22)
 - Daily run of 2026-12-22, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
   dd753ac). Account: none spent by this run.
