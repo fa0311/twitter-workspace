@@ -142,6 +142,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   messages in SQLite; its volume is home-server-compose #11) and #20 (Discord images to LINE through `imageFile`). #20 is to be merged last:
   first line-works-sdk #1 (uploads like the web client, brings v3.10 into `develop`), then its tag v3.11, then return-line-notify's
   `requirements.txt` on that tag (PR not opened, the tag does not exist yet). Whole chain sent one image live into the test room.
+- Asked, not answered: an endpoint in return-line-notify that gives the quoted message from the LINE WORKS history, for quotes private_bot's
+  database does not know (messages that came from Discord, or older than the database).
 - A LINE quote from Discord is only possible through the official bot (push quota, other sender name): not decided.
 - Known, not fixed: twitter-snap's `RenderMakeItAQuote` text overlaps at widths of 1200 and up (650 is fine).
 - Other packages not on OIDC, left as they are: npm vercel-og-win-patched, cspell-dict-yaju, yaju, @fa0311/pencli (`NPM_TOKEN`); PyPI
