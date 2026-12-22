@@ -127,29 +127,21 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 - Later ("全部LGTM、relayのリリースもまとめて出して"): merged twitter_openapi_python #94, twitter-openapi-typescript #192, its lockfile
   follow-up #194, generater #1 and #2; twitter-tid-deobf-fork #14 closed. On npm / PyPI: TS 0.1.13 (generated 0.1.12), Python
   0.1.13 (generated 0.1.11). The generater's 0.0.8 is published by the maintainer (no npm login here, no workflow).
-- twitter_api_safe_relay #51 (lockfile, inject / request / wxt 0.2.2, relay 0.4.4, mcp 0.4.3): approved, `test` green at 20:14
-  JST; the merge logs in three more times and is therefore scheduled for 21:20 JST (one-time T3 task on the thread).
-- twitter-snap #141 (clients 0.1.13, merged once green) and its release PR `update 0.4.4` (waits for the LGTM). After it:
+- twitter_api_safe_relay #51 merged at 21:20 JST (ecd4d90; `test`, Docker and publish green, no lock before it): on npm inject /
+  request / wxt 0.2.2, relay 0.4.4, mcp 0.4.3; the published inject has main's `setup.js`; no open alert left. Issue #49 is
+  open, nothing written there, its error was not reproduced.
+- twitter-snap #141 merged (551c4e9; clients 0.1.13). Its release PR #142 (`update 0.4.4`, checks green) waits for the LGTM; after it:
   twitter-snap-api and private_bot lock bumps.
 - Asked "anything to maintain?". Found while comparing node-html-parser 7 and 9 in x-client-transaction-id-generater: its
   `createSession` gives wrong animation keys (0 of 5 against the hash input of the real web client on logged-out
   `x.com/i/jf/`) or throws. Causes: hard-coded byte indices out of date, colors always `ff`, the frame selector matching two
   more elements on the logged-out page. generater #1 (8ce17aa) fixes it (20/20 with parser 9, 6/6 with 7.1.0), #2 (df64b48)
   is node-html-parser 9 (css-what alerts #1-#3; the same chain in the TS wrapper, twitter-snap, -api, private_bot and
-  extract-browser needs a generater release first, by hand: no publish workflow). Both wait for review. The TS wrapper imports only
+  extract-browser needs a generater release first, by hand: no publish workflow). The TS wrapper imports only
   `generateTransactionId`, which is unaffected. Not verified: the logged-in page's key against the web client.
-- twitter_api_safe_relay branch `chore/lock-security` (5927c56, pushed, no PR so that nothing logs in): lockfile-only,
-  cross-spawn 7.1.2, css-what 8.1.0, glob 14.0.9, minimatch 11.0.20, all 11 open alerts. Lint, check, build, dashboard tests
-  pass locally; the Playwright suites were not run. Asked: whether the release for issue #49 goes into the same PR
-  (inject, request, wxt 0.2.2, relay 0.4.4, mcp 0.4.3, since they pin each other exactly).
-- Account: one GET of `https://x.com` with the cookies, besides the e2e tests below.
-- LGTM for twitter-openapi #161, twitter_openapi_python #94, twitter-openapi-typescript #192. #161 merged (5871d41). To
-  release the clients once, #94 / #192 were regenerated again from 5871d41 (python c91d093, TS 94531e2; the only new model
-  is `TweetPreviewDisplayTweetReplyTo`): offline strict caches 12-12/15/17/18/21 clean, the 12-21 `UserTweets` and
-  `HomeTimeline` dumps match 1.0; single e2e BroadcastQuery + TweetResultByRestId pass in both. Changed after the LGTM, so
-  not merged: waiting for "regenerated LGTM".
-- twitter-tid-deobf-fork #14 (outside, brace-expansion via `overrides`): main has no brace-expansion in its lockfile any
-  more and no open alert; the PR conflicts and uses `overrides`. Asked the maintainer whether to close it.
+- Account: one GET of `https://x.com` with the cookies, one `UserByScreenName`, the relay's `test` twice, besides the e2e tests below.
+- twitter-openapi #161 merged (5871d41), both clients regenerated from it.
+- E2e: BroadcastQuery and TweetResultByRestId, once in each client.
 
 ## State (2026-12-22)
 - Daily run of 2026-12-22, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
