@@ -108,7 +108,10 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   logged-in `/home` are the responsive-web shell (inline webpack runtime, `loading-x-anim` frames). Both hash
   `METHOD!path!time` + `obfiowerehiring` + animationKey for `x-client-transaction-id`, with the URL pathname as is. X does not reject a
   missing or wrong transaction id on `UserByScreenName`, so "the API accepted it" proves nothing; compare against the frontend's own
-  headers. The bundle defines operations as `queryId/operationName` literals and as Relay `params:{id,name}` objects; TIAD parses only
+  headers. The animation key takes four byte indices of the verification value; they differ between the two frontends (2026-12-22:
+  x-web 11 / 3, 28, 41, found by search over 12 pages; responsive-web 34 / 15, 1, 3, read from its `ondemand.s` script, whose
+  webpack chunk name is a number now, so extract-browser's `initIdConverter` does not find it; `initKeyConverter` works).
+  The bundle defines operations as `queryId/operationName` literals and as Relay `params:{id,name}` objects; TIAD parses only
   the former, so "gone from TIAD" never means gone.
 - Every POST / PUT the web app sends under `/i/api/1.1/` and `/i/api/2/` carries `x-client-transaction-id`, the hashed path being the
   pathname (`friendships/create.json`, `friendships/destroy.json`, `timeline/feedback.json` and its Undo, 2026-12-04). On a creator's

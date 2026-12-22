@@ -124,6 +124,18 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > documents reveal.
 
 ## State (2026-12-22, by hand)
+- Asked "anything to maintain?". Found while comparing node-html-parser 7 and 9 in x-client-transaction-id-generater: its
+  `createSession` gives wrong animation keys (0 of 5 against the hash input of the real web client on logged-out
+  `x.com/i/jf/`) or throws. Causes: hard-coded byte indices out of date, colors always `ff`, the frame selector matching two
+  more elements on the logged-out page. generater #1 (8ce17aa) fixes it (20/20 with parser 9, 6/6 with 7.1.0), #2 (df64b48)
+  is node-html-parser 9 (css-what alerts #1-#3; the same chain in the TS wrapper, twitter-snap, -api, private_bot and
+  extract-browser needs a generater release first, by hand: no publish workflow). Both wait for review. The TS wrapper imports only
+  `generateTransactionId`, which is unaffected. Not verified: the logged-in page's key against the web client.
+- twitter_api_safe_relay branch `chore/lock-security` (5927c56, pushed, no PR so that nothing logs in): lockfile-only,
+  cross-spawn 7.1.2, css-what 8.1.0, glob 14.0.9, minimatch 11.0.20, all 11 open alerts. Lint, check, build, dashboard tests
+  pass locally; the Playwright suites were not run. Asked: whether the release for issue #49 goes into the same PR
+  (inject, request, wxt 0.2.2, relay 0.4.4, mcp 0.4.3, since they pin each other exactly).
+- Account: one GET of `https://x.com` with the cookies, besides the e2e tests below.
 - LGTM for twitter-openapi #161, twitter_openapi_python #94, twitter-openapi-typescript #192. #161 merged (5871d41). To
   release the clients once, #94 / #192 were regenerated again from 5871d41 (python c91d093, TS 94531e2; the only new model
   is `TweetPreviewDisplayTweetReplyTo`): offline strict caches 12-12/15/17/18/21 clean, the 12-21 `UserTweets` and
