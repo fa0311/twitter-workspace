@@ -126,7 +126,9 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 ## State (2026-12-22, by hand)
 - Later ("全部LGTM、relayのリリースもまとめて出して"): merged twitter_openapi_python #94, twitter-openapi-typescript #192, its lockfile
   follow-up #194, generater #1 and #2; twitter-tid-deobf-fork #14 closed. On npm / PyPI: TS 0.1.13 (generated 0.1.12), Python
-  0.1.13 (generated 0.1.11). The generater's 0.0.8 is published by the maintainer (no npm login here, no workflow).
+  0.1.13 (generated 0.1.11). The generater's 0.0.8 comes with
+  its #3 (publish workflow, trusted publishing, `update 0.0.8`): waits for the LGTM and for the trusted publisher on npmjs.com, to
+  be registered by the maintainer before the merge. The workflow has not run yet.
 - twitter_api_safe_relay #51 merged at 21:20 JST (ecd4d90; `test`, Docker and publish green, no lock before it): on npm inject /
   request / wxt 0.2.2, relay 0.4.4, mcp 0.4.3; the published inject has main's `setup.js`; no open alert left. Issue #49 is
   open, nothing written there, its error was not reproduced.
