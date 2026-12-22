@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-21.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-22.
 
 ## Environment
 
@@ -122,6 +122,28 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-22)
+- Daily run of 2026-12-22, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  dd753ac). Account: none spent by this run.
+- Nightly of 12-22 (50921080762, 23:04 UTC on 12-21, d264e2f): 130 `Try:` lines, 129 match lines all 1.0, failed only on
+  the point of 12-21 (`Self UserTweets`, fifth id, `TweetPreviewDisplayTweet.reply_to_results`, contents
+  `{rest_id: 2134506473380315147}`), which #161 (unmerged) addresses. No new GET: the failure is the same object as on 12-21.
+- Merged as delegated: TwitterInternalAPIDocument #1181 (Update Document, head 714c63c; 8a1882a, `develop` stays),
+  `tiad_check.py` against 04b6f59: no anomaly. Web client: operations 942 unchanged, queryId changed for `CreateTweet` and
+  `CreateNoteTweet`. New switches `composer_ncii_attestation_enabled` (false) and
+  `xchat_dm_media_upload_parallelism_good` / `_great` (3 / 5); the account's `payments_web_advanced` false -> true (web and
+  X Pro). English strings: the "Boost" -> "Promote" rename of 12-21 is reverted (Boost your posts with X Premium, Boost
+  Analytics, ..., ja present again), and a composer confirmation for media that may contain nudity or sexual content was
+  added ("I affirm under penalty of perjury ...", everyone shown consented / was 18 or older; no ja yet). X Pro: switches only.
+- New alert twitter_api_safe_relay #131 glob GHSA-c6wh-w8c3-cv3g (medium, `>= 14.0.0 < 14.0.6`; 14.0.3 under rimraf 6.1.4
+  `^14.0.3`, which reaches 14.0.9): lockfile-only, not opened for the reason of #122 (the relay's `test` logs in). Parents of
+  the open alerts unchanged (satori 0.67.1, puppeteer 26.3.0, `@modelcontextprotocol/sdk` 1.32.3, wxt 0.21.5, linkedom
+  0.18.15, css-select 7.0.0, rimraf 6.1.6, node-html-parser 9.0.22, cheerio 1.2.0, webdav 5.12.0, `@hono/vite-dev-server`
+  0.26.1). Failed workflows besides the nightly: the relay's Dependabot security update (`security_update_not_possible` kind).
+- No open Dependabot PR, no new issue or outside PR. Waiting for review: twitter-openapi #161, twitter_openapi_python #94,
+  twitter-openapi-typescript #192 ("regenerated LGTM"); twitter-tid-deobf-fork #14 (outside); twitter_api_safe_relay #49
+  (issue) still open. `BasicLimitedActionPrompt` (12-21) stays open.
 
 ## State (2026-12-21)
 - Daily run of 2026-12-21, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
