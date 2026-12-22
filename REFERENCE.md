@@ -337,7 +337,8 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
 - Uploads: the web client sends `encodeURIComponent(name)` in the path request, `X-extras` and the multipart part. Success is
   `message: "success"` in the body, not the HTTP status; its code handles `3020`, `3100` and `429` / `4101` as refusals.
 - `sendMessage` answers with `messageNo`. Replies (type 37, `extras.referenceMessageInfo.messageNo`) are switched off for LINE rooms in the web
-  client; the server accepts one, but the LINE mobile app shows it as a plain message (one try, seen by the maintainer).
+  client; the server accepts them, but the LINE mobile app shows plain messages (seven tries in a LINE group: old and recent, own and foreign quoted
+  message, full reference, JSON body, type 1, sticker 38; seen by the maintainer). By its code the web client allows replies in 1:1 LINE talks: untried.
 - The login cookie `NEO_SES` is issued for 24 hours. line-works-sdk up to v3.10 loses it from its upload session then: images get 401, text goes on,
   a restart helps (it loads `cookie.json`, which has no expiry). Reproduced by expiring the cookie; fixed in line-works-sdk #1.
 - When someone replies in the LINE app, the message in LINE WORKS is type 37 and its `referenceMessageInfo` holds the quoted text, also for
