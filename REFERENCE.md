@@ -342,3 +342,4 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   a restart helps (it loads `cookie.json`, which has no expiry). Reproduced by expiring the cookie; fixed in line-works-sdk #1.
 - When someone replies in the LINE app, the message in LINE WORKS is type 37 and its `referenceMessageInfo` holds the quoted text, also for
   messages sent from LINE WORKS.
+- The MQTT notification of such a reply is `nType` 27 and names only the quoted `messageNo`; the text comes from the history (`getChannelInfo`).
