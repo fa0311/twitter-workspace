@@ -123,20 +123,29 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
+## State (2026-12-23, by hand)
+- "3件LGTM": merged generater #3 (40db457: publish workflow, 0.0.8, on npm with provenance), extract-browser #8 (efd9d49: the same
+  workflow; its OIDC exchange has not run yet, 0.0.3 is still the version) and twitter-snap #142 (748fe0c, 0.4.4 on npm).
+- Merged as delegated: extract-browser #9 (Dependabot, semver) and #10 (91fbff9: generater 0.0.8, node-html-parser 9, puppeteer 26,
+  `@types/node`): no open alert left there. Logged-in `x.com/home`, one run each before and after: same results, `initKeyConverter`
+  works, `initIdConverter` throws in both.
+- Waits for the LGTM: twitter-openapi-typescript #195 (generater 0.0.8, `update 0.1.14`; css-what alerts #97-#99). After its release, in
+  one round: twitter-snap (lock), twitter-snap-api (twitter-snap 0.4.4) and private_bot locks.
+- Then extract-browser 0.0.4, best after a fix of `initIdConverter` (proposed). pair-dict pins extract-browser `^0.0.3` and follows.
+- Other packages not on OIDC, left as they are: npm vercel-og-win-patched, cspell-dict-yaju, yaju, @fa0311/pencli (`NPM_TOKEN`); PyPI
+  tkinter-colored-logging-handlers, windows-pathlib; pub.dev twitter_openapi_dart (+ generated), dart_oneof_utils, rangex, tqdm.
+- Proposed, no answer yet: snap-api returns the reason of a failure and takes theme / translate / thread; a daily check of the
+  generater against the logged-out web client; the feedback API (twitter-openapi #131).
+- Account: two page loads of `x.com/home` with the cookies.
+
 ## State (2026-12-22, by hand)
 - Later ("全部LGTM、relayのリリースもまとめて出して"): merged twitter_openapi_python #94, twitter-openapi-typescript #192, its lockfile
   follow-up #194, generater #1 and #2; twitter-tid-deobf-fork #14 closed. On npm / PyPI: TS 0.1.13 (generated 0.1.12), Python
-  0.1.13 (generated 0.1.11). The generater's 0.0.8 comes with
-  its #3 (publish workflow, trusted publishing, `update 0.0.8`): waits for the LGTM and for the trusted publisher on npmjs.com, to
-  be registered by the maintainer before the merge. The workflow has not run yet. The same workflow for
-  x-client-transaction-id-extract-browser is its `ci/publish` PR (no version bump, publishes nothing; the maintainer has registered that
-  trusted publisher; "Allowed actions" needs `npm publish`). After generater 0.0.8: extract-browser 0.0.4 with node-html-parser 9 and
-  the new generater. Its `initIdConverter` does not find `ondemand.s` on the current page (REFERENCE), not fixed.
+  0.1.13 (generated 0.1.11).
 - twitter_api_safe_relay #51 merged at 21:20 JST (ecd4d90; `test`, Docker and publish green, no lock before it): on npm inject /
   request / wxt 0.2.2, relay 0.4.4, mcp 0.4.3; the published inject has main's `setup.js`; no open alert left. Issue #49 is
   open, nothing written there, its error was not reproduced.
-- twitter-snap #141 merged (551c4e9; clients 0.1.13). Its release PR #142 (`update 0.4.4`, checks green) waits for the LGTM; after it:
-  twitter-snap-api and private_bot lock bumps.
+- twitter-snap #141 merged (551c4e9; clients 0.1.13); its release is in the state of 12-23.
 - Asked "anything to maintain?". Found while comparing node-html-parser 7 and 9 in x-client-transaction-id-generater: its
   `createSession` gives wrong animation keys (0 of 5 against the hash input of the real web client on logged-out
   `x.com/i/jf/`) or throws. Causes: hard-coded byte indices out of date, colors always `ff`, the frame selector matching two
