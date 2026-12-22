@@ -138,6 +138,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   a GitHub error at the push (`fatal error in commit_refs_rules`), one of 60.
 - Feedback API: `postTimelineFeedback` is in the spec (74c5aea) and in both wrappers. `live_pipeline/update_subscriptions`: decided against.
   twitter-openapi #131 is still open.
+- Discord -> LINE as Flex cards, open for review: return-line-notify #3 (`flexMessage` field) and private_bot #22 (cards; needs #3 deployed
+  first, an older server drops the field with `200`). private_bot #22 covers what #20 does (images); whether #20 is closed is asked in the chat.
 - "全部LGTM" (LINE): merged private_bot #19 (76bcc64) and #21 (0945f86, SQLite through Drizzle, image built), home-server-compose #11 (a0856d6,
   its volume), line-works-sdk #1 (46e9831, tag v3.11), and as my own bump return-line-notify #2 (SDK v3.11). private_bot #20 (Discord images to
   LINE as images) has the LGTM and is merged once the maintainer says that the new return-line-notify runs on the server.

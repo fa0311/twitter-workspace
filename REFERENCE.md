@@ -343,5 +343,9 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   a restart helps (it loads `cookie.json`, which has no expiry). Reproduced by expiring the cookie; fixed in line-works-sdk #1.
 - When someone replies in the LINE app, the message in LINE WORKS is type 37 and its `referenceMessageInfo` holds the quoted text, also for
   messages sent from LINE WORKS.
+- Flex Messages (`send_flex_message` of line-works-sdk) sent from LINE WORKS into a LINE group are displayed in the LINE app. Observed there:
+  `spacing` and `paddingAll` on nested boxes had no effect (cause unknown), `width`, `height`, `cornerRadius`, `backgroundColor` and the
+  body's `paddingAll` work, so gaps are empty boxes. Text size `xs` is about as large as normal LINE text. A WebP image was displayed.
+  LINE WORKS stores a uri `action` on the body box, and answers `200` also to a card with an invalid image URL.
 - The MQTT notification of a text reply is `nType` 27, of a sticker reply the usual 18; both name only the quoted `messageNo`, the text comes from
   the history (`getChannelInfo`). There a quoted image has an empty `content`. Seven messages sent from the app gave seven notifications.
