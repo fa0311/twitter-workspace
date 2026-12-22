@@ -129,16 +129,15 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 - Merged as delegated: extract-browser #9 (Dependabot, semver) and #10 (91fbff9: generater 0.0.8, node-html-parser 9, puppeteer 26,
   `@types/node`): no open alert left there. Logged-in `x.com/home`, one run each before and after: same results, `initKeyConverter`
   works, `initIdConverter` throws in both.
-- Waits for the LGTM: twitter-openapi-typescript #195 (generater 0.0.8, `update 0.1.14`; css-what alerts #97-#99). After its release, in
-  one round: twitter-snap (lock), twitter-snap-api (twitter-snap 0.4.4) and private_bot locks.
-- "1~5実装してPR出しといて", all wait for the LGTM:
-  - twitter-snap #143 (reasons for unreadable posts / artworks, a session per `translate` language, `update 0.4.5`; six CI jobs green).
-  - twitter-snap-api #36, draft: `theme` / `translate` / `thread` parameters. Needs 0.4.5: after its release add the package.json / lock bump
-    (with the TS client 0.1.14), then it can leave draft. A merge deploys.
-  - extract-browser #11 (`initIdConverter` works again, `update 0.0.4`; first OIDC publish). pair-dict pins `^0.0.3`: bump after it.
-  - generater #4 (daily and PR check against the web client, no account; green on the runner, red with the sources before #1).
-  - Feedback API: nothing to do, `postTimelineFeedback` is in the spec (74c5aea) and in both wrappers. Of twitter-openapi #131 only
-    `live_pipeline/update_subscriptions` is missing (REFERENCE, "X behaviour"); asked whether it is wanted.
+- "いらないわ、残り全部LGTM": merged and on npm with provenance: twitter-openapi-typescript #195 (86ebcf4, 0.1.14), extract-browser #11
+  (4cb11b0, 0.0.4, `initIdConverter` works again), twitter-snap #143 (d706d57, 0.4.5: reasons for unreadable posts, a session per
+  `translate` language). generater #4 (d00287f: daily and PR check against the web client, no account; 21:30 UTC). twitter-snap-api #36
+  (74359c0: `theme` / `translate` / `thread`, twitter-snap 0.4.5; image built).
+- Merged as delegated afterwards: twitter-snap #144 (347c1e3, TS client 0.1.14), private_bot #18 (0c148af), pair-dict #9 (7cf2421,
+  extract-browser 0.0.4, puppeteer 26; a dispatched run passed). pair-dict's scheduled run of 12-22 16:08 UTC failed on
+  a GitHub error at the push (`fatal error in commit_refs_rules`), one of 60.
+- Feedback API: `postTimelineFeedback` is in the spec (74c5aea) and in both wrappers. `live_pipeline/update_subscriptions`: decided against.
+  twitter-openapi #131 is still open.
 - Known, not fixed: twitter-snap's `RenderMakeItAQuote` text overlaps at widths of 1200 and up (650 is fine).
 - Other packages not on OIDC, left as they are: npm vercel-og-win-patched, cspell-dict-yaju, yaju, @fa0311/pencli (`NPM_TOKEN`); PyPI
   tkinter-colored-logging-handlers, windows-pathlib; pub.dev twitter_openapi_dart (+ generated), dart_oneof_utils, rangex, tqdm.
