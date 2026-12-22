@@ -128,7 +128,10 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   follow-up #194, generater #1 and #2; twitter-tid-deobf-fork #14 closed. On npm / PyPI: TS 0.1.13 (generated 0.1.12), Python
   0.1.13 (generated 0.1.11). The generater's 0.0.8 comes with
   its #3 (publish workflow, trusted publishing, `update 0.0.8`): waits for the LGTM and for the trusted publisher on npmjs.com, to
-  be registered by the maintainer before the merge. The workflow has not run yet.
+  be registered by the maintainer before the merge. The workflow has not run yet. The same workflow for
+  x-client-transaction-id-extract-browser is its `ci/publish` PR (no version bump, publishes nothing; the maintainer has registered that
+  trusted publisher; "Allowed actions" needs `npm publish`). After generater 0.0.8: extract-browser 0.0.4 with node-html-parser 9 and
+  the new generater. Its `initIdConverter` does not find `ondemand.s` on the current page (REFERENCE), not fixed.
 - twitter_api_safe_relay #51 merged at 21:20 JST (ecd4d90; `test`, Docker and publish green, no lock before it): on npm inject /
   request / wxt 0.2.2, relay 0.4.4, mcp 0.4.3; the published inject has main's `setup.js`; no open alert left. Issue #49 is
   open, nothing written there, its error was not reproduced.
