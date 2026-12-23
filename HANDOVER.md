@@ -124,6 +124,10 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > documents reveal.
 
 ## State (2026-12-23, by hand)
+- twitter_api_safe_relay #52 (outside) and issue #49 closed, each with a comment, on the maintainer's explicit word for these two. The
+  `require.d` of the logged-in `/home` (one GET) handles array definitions; with it in place of the PR's mock (direct-value marker
+  `0` instead of `undefined`) the PR's five tests pass on inject 0.2.2, and four fail on 0.2.1 with the error of #49.
+  Not checked on the reporter's machine.
 - "3件LGTM": merged generater #3 (40db457: publish workflow, 0.0.8, on npm with provenance), extract-browser #8 (efd9d49: the same
   workflow; its OIDC exchange has not run yet, 0.0.3 is still the version) and twitter-snap #142 (748fe0c, 0.4.4 on npm).
 - Merged as delegated: extract-browser #9 (Dependabot, semver) and #10 (91fbff9: generater 0.0.8, node-html-parser 9, puppeteer 26,
