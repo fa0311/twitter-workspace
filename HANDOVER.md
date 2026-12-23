@@ -165,8 +165,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   released it. Old and new rendered 12 PNGs and 4 mp4s identically (8 posts, 2 themes), 58 tests; npm's 0.4.6 renders. twitter-snap-api #38
   (8/8 with the cookie) and private_bot #27 (bot not run): images built, not deployed by us.
 - Left behind on purpose: hono 5. twitter-snap: the dev server renders with 5.0.4, but `@hono/node-server` 1.x under `@hono/vite-dev-server`
-  0.26.1 declares `^4` (unmet peer); the maintainer wants no override and keeps 4 until the parent moves to node-server 2.x. twitter-snap-api:
-  5.0.4 tried, no peer issue, build and 8/8 tests pass, not adopted yet; webdav in private_bot (5.12.1, see above). twitter_openapi_python alerts #29 to #31 (soupsieve) open, not looked into.
+  0.26.1 declares `^4` (unmet peer); the maintainer wants no override and keeps 4 until the parent moves to node-server 2.x. twitter-snap-api
+  is on 5.0.4 (#39, no override; 8/8 tests, the started server renders); webdav in private_bot (5.12.1, see above). twitter_openapi_python alerts #29 to #31 (soupsieve) open, not looked into.
 - private_bot: unsend, notify on reply and edits declined ("チャット周りは要らないかなぁ").
 - twitter_api_safe_relay #52 (outside) and issue #49 closed, each with a comment, on the maintainer's explicit word for these two. The
   `require.d` of the logged-in `/home` (one GET) handles array definitions; with it in place of the PR's mock (direct-value marker
