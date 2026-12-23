@@ -164,6 +164,9 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   publish run cancelled, because the maintainer wants a release only after the dependencies are updated; #150 (every dependency)
   released it. Old and new rendered 12 PNGs and 4 mp4s identically (8 posts, 2 themes), 58 tests; npm's 0.4.6 renders. twitter-snap-api #38
   (8/8 with the cookie) and private_bot #27 (bot not run): images built, not deployed by us.
+- Images checked before the maintainer's deployment: all current, except twitter_api_safe_relay. Its `docker.yml` and `publish.yml` push only a
+  version that is not published yet, so #53 (hono 4.13.26) is in neither the relay 0.4.4 image nor npm: a version bump of relay and mcp is due,
+  not on 12-23 (one relay merge per day, #53 was it).
 - Left behind on purpose: hono 5. twitter-snap: the dev server renders with 5.0.4, but `@hono/node-server` 1.x under `@hono/vite-dev-server`
   0.26.1 declares `^4` (unmet peer); the maintainer wants no override and keeps 4 until the parent moves to node-server 2.x. twitter-snap-api
   is on 5.0.4 (#39, no override; 8/8 tests, the started server renders); webdav in private_bot (5.12.1, see above). twitter_openapi_python alerts #29 to #31 (soupsieve) open, not looked into.
