@@ -367,6 +367,8 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   approximation does not show this: a card is sent to the test room and looked at before the merge.
   What works: an absolute box behind the content with offsets of `-13px` (the body's padding, measured on one phone), not as the first child.
 - `sendMessage` answering `200 OK` does not mean delivered: the message's `messageStatusType` in `getChannelInfo` was `FAILED` for a card with a
-  box as `hero`, `NORMAL` for the others (reason of the failure unknown).
+  box as `hero`, `NORMAL` for the others (reason of the failure unknown). Also `FAILED`: a bubble with only a `header`, only a `footer`, and a
+  carousel of one bubble. None of the failed ones has a `body` at the top level. LINE's docs (read in full 12-23) use the body's `backgroundColor`
+  and `styles` normally, so what is ignored here is not explained by them; 13px is the default body padding of a `kilo` bubble.
 - The MQTT notification of a text reply is `nType` 27, of a sticker reply the usual 18; both name only the quoted `messageNo`, the text comes from
   the history (`getChannelInfo`). There a quoted image has an empty `content`. Seven messages sent from the app gave seven notifications.
