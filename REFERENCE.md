@@ -30,6 +30,9 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   `sudo apt-get update` first: the image ships no package lists.
 
 ## GitHub and CI
+- PRs based on each other became a GitHub stack by themselves (twitter-snap #145 / #146, 2026-12-23): `gh pr merge` and changing the base are
+  refused. `gh api -X PUT repos/<repo>/pulls/<top>/merge-async -f merge_method=merge` merges the PR and every open one below it (one merge
+  commit each); the result is at `.../merge-async/<details.uuid>`.
 - Delete a head branch only after the merge response says `"merged":true` and `gh pr list --base <branch>` is empty: during a GitHub
   outage an empty API body once led to deleting the branch of an unmerged PR, which closes it (recovery: push the commit back as the
   branch, reopen, merge). Check githubstatus.com when API answers look odd. A dropped push event is restarted with

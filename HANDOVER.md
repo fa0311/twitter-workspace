@@ -125,8 +125,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 
 ## State (2026-12-23, by hand)
 - "#16 はLGTM": merged twitter-snap-discord #16 (9500908: `/snap` options `theme` / `translate` / `thread`; image built, bot not run by us).
-- Waiting for review: twitter-snap #145 (pixiv colors in the dark themes), #146 on top of it (pixiv captions parsed as HTML, line breaks,
-  swapped icons), #147 (one baseline for Latin and Japanese text). After the merges: release PR, then twitter-snap-api.
+- "3件LGTM": merged twitter-snap #145 (pixiv colors in the dark themes), #146 (pixiv captions, swapped icons), #147 (one baseline for Latin and
+  Japanese text) = 950dde9. Waiting for review: the release PR #149 (`update 0.4.6`); then twitter-snap-api's lockfile.
 - private_bot: unsend, notify on reply and edits declined ("チャット周りは要らないかなぁ").
 - twitter_api_safe_relay #52 (outside) and issue #49 closed, each with a comment, on the maintainer's explicit word for these two. The
   `require.d` of the logged-in `/home` (one GET) handles array definitions; with it in place of the PR's mock (direct-value marker
