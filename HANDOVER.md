@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-22.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-23.
 
 ## Environment
 
@@ -148,16 +148,24 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   0.26.1). Failed workflows since the last run: twitter-snap `tests` on master 16:51 UTC (the next push, 17:03, green),
   relay `test` on #52's branch (closed), Dependabot security updates for private_bot (css-what / minimatch / parse5) and
   twitter_openapi_python (soupsieve), the known `security_update_not_possible` kind.
-- No new issue or outside PR; release chain current (twitter-snap 0.4.5, TS 0.1.14 / generated 0.1.12, generater 0.0.8,
-  extract-browser 0.0.4 everywhere). Waiting for review: twitter-snap #149 (release 0.4.6, by the session by hand). Open: twitter-openapi #131 (issue), `BasicLimitedActionPrompt`.
+- No new issue or outside PR; release chain current at that time (twitter-snap 0.4.5, TS 0.1.14 / generated 0.1.12, generater 0.0.8,
+  extract-browser 0.0.4 everywhere). Open: `BasicLimitedActionPrompt`.
 
 ## State (2026-12-23, by hand)
-- Issue sweep of twitter-openapi on the maintainer's word: #131 closed (in the spec since 74c5aea); #33 is closed by the merge of #162
-  (`TweetEditHistory`, recorded and typed, waiting for review; 7 answers clean, no strict run on the branch). GetUserClaims, syndication
-  `tweet-result` and `device_follow` left out on purpose. After the merge: both clients. Recording: `recordings/edit_history_2026-12-23`.
+- Issue sweep of twitter-openapi on the maintainer's word: #131 closed (in the spec since 74c5aea); #33 closed by the merge of #162
+  (`TweetEditHistory`; 53064c8; 7 answers clean, no strict run yet, due on a day with budget). GetUserClaims, syndication
+  `tweet-result` and `device_follow` left out on purpose. Recording: `recordings/edit_history_2026-12-23`.
 - "#16 はLGTM": merged twitter-snap-discord #16 (9500908: `/snap` options `theme` / `translate` / `thread`; image built, bot not run by us).
 - "3件LGTM": merged twitter-snap #145 (pixiv colors in the dark themes), #146 (pixiv captions, swapped icons), #147 (one baseline for Latin and
-  Japanese text) = 950dde9. Waiting for review: the release PR #149 (`update 0.4.6`); then twitter-snap-api's lockfile.
+  Japanese text) = 950dde9.
+- Release of the whole chain ("全パッケージをリリースして順番気をつけてね"), all published: Python #95 (0.1.14 / generated 0.1.12), TS #196
+  (0.1.15 / generated 0.1.13), lockfile #197, all on spec 53064c8; `get_tweet_edit_history` / `getTweetEditHistory` return every version
+  flat, never edited = empty (one e2e each, plus `tweet_detail`; no full suite). twitter-snap 0.4.6: #149 was merged first and its
+  publish run cancelled, because the maintainer wants a release only after the dependencies are updated; #150 (every dependency)
+  released it. Old and new rendered 12 PNGs and 4 mp4s identically (8 posts, 2 themes), 58 tests; npm's 0.4.6 renders. twitter-snap-api #38
+  (8/8 with the cookie) and private_bot #27 (bot not run): images built, not deployed by us.
+- Left behind on purpose: hono 5 in twitter-snap (`@hono/node-server` 1.x under `@hono/vite-dev-server` wants `^4`) and twitter-snap-api
+  (not tried); webdav in private_bot (5.12.1, see above). twitter_openapi_python alerts #29 to #31 (soupsieve) open, not looked into.
 - private_bot: unsend, notify on reply and edits declined ("チャット周りは要らないかなぁ").
 - twitter_api_safe_relay #52 (outside) and issue #49 closed, each with a comment, on the maintainer's explicit word for these two. The
   `require.d` of the logged-in `/home` (one GET) handles array definitions; with it in place of the PR's mock (direct-value marker
