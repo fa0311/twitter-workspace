@@ -152,6 +152,9 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   extract-browser 0.0.4 everywhere). Waiting for review: twitter-snap #149 (release 0.4.6, by the session by hand). Open: twitter-openapi #131 (issue), `BasicLimitedActionPrompt`.
 
 ## State (2026-12-23, by hand)
+- Issue sweep of twitter-openapi on the maintainer's word: #131 closed (in the spec since 74c5aea); #33 is closed by the merge of #162
+  (`TweetEditHistory`, recorded and typed, waiting for review; 7 answers clean, no strict run on the branch). GetUserClaims, syndication
+  `tweet-result` and `device_follow` left out on purpose. After the merge: both clients. Recording: `recordings/edit_history_2026-12-23`.
 - "#16 はLGTM": merged twitter-snap-discord #16 (9500908: `/snap` options `theme` / `translate` / `thread`; image built, bot not run by us).
 - "3件LGTM": merged twitter-snap #145 (pixiv colors in the dark themes), #146 (pixiv captions, swapped icons), #147 (one baseline for Latin and
   Japanese text) = 950dde9. Waiting for review: the release PR #149 (`update 0.4.6`); then twitter-snap-api's lockfile.
@@ -173,7 +176,6 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   extract-browser 0.0.4, puppeteer 26; a dispatched run passed). pair-dict's scheduled run of 12-22 16:08 UTC failed on
   a GitHub error at the push (`fatal error in commit_refs_rules`), one of 60.
 - Feedback API: `postTimelineFeedback` is in the spec (74c5aea) and in both wrappers. `live_pipeline/update_subscriptions`: decided against.
-  twitter-openapi #131 is still open.
 - "全部LGTM" (cards and replies): merged return-line-notify #3 (`flexMessage` field) and private_bot #22 (Discord -> LINE as cards), #23 (LINE
   replies as a reply line), #24 (LINE files attached on Discord), #25 (replies to our own messages through the send time in the LINE id),
   #26 (messages stored as JSON, Discord ids) = 71c2c85; all images built. Not run by us: the maintainer deploys, return-line-notify first
