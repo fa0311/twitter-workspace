@@ -174,6 +174,9 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   card) = 676b244. twitter-snap-api #40 (dark theme by default) closed on the maintainer's word. GIFs of Discord's GIF picker are URLs and
   stay links, Lottie stickers are their name; both offered. The Discord test webhook is deleted. Two merges seconds apart build in parallel
   and the older one can end up as `latest` (it did here; the newer run was rerun): wait for the build between merges.
+- private_bot #29 made the card unreadable in LINE (light text on white, the body ignores its background). Fix: #30 (a box behind the content),
+  waits for the LGTM after a look at the three cards in `くま`; a 1px white line stays on the round corners. `くま` counts 3 members now
+  (probably Downloader).
 - private_bot: unsend, notify on reply and edits declined ("チャット周りは要らないかなぁ").
 - twitter_api_safe_relay #52 (outside) and issue #49 closed, each with a comment, on the maintainer's explicit word for these two. The
   `require.d` of the logged-in `/home` (one GET) handles array definitions; with it in place of the PR's mock (direct-value marker
