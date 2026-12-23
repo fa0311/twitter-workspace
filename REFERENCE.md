@@ -365,7 +365,9 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   Correction (12-23, the maintainer's screenshots of the LINE app in dark mode): on the body itself `backgroundColor`, `styles.body` and
   `paddingAll: 0px` had no effect, the bubble stays white with its own padding; `backgroundColor` of nested boxes works. An HTML
   approximation does not show this: a card is sent to the test room and looked at before the merge.
-  What works: an absolute box behind the content with offsets of `-13px` (the body's padding, measured on one phone), not as the first child.
+  What works: an absolute box behind the content, not as the first child. Absolute offsets count from the edge of the card, not from inside the
+  padding; a relative offset moves a box without changing the card's height, so content can be laid over the body's padding (both seen in
+  screenshots). A 1px white line stays on the round corners.
 - `sendMessage` answering `200 OK` does not mean delivered: the message's `messageStatusType` in `getChannelInfo` was `FAILED` for a card with a
   box as `hero`, `NORMAL` for the others (reason of the failure unknown). Also `FAILED`: a bubble with only a `header`, only a `footer`, and a
   carousel of one bubble. None of the failed ones has a `body` at the top level. LINE's docs (read in full 12-23) use the body's `backgroundColor`
