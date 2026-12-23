@@ -362,5 +362,10 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   `spacing` and `paddingAll` on nested boxes had no effect (cause unknown), `width`, `height`, `cornerRadius`, `backgroundColor` and the
   body's `paddingAll` work, so gaps are empty boxes. Text size `xs` is about as large as normal LINE text. A WebP image was displayed.
   LINE WORKS stores a uri `action` on the body box, and answers `200` also to a card with an invalid image URL.
+  Correction (12-23, the maintainer's screenshots of the LINE app in dark mode): on the body itself `backgroundColor`, `styles.body` and
+  `paddingAll: 0px` had no effect, the bubble stays white with its own padding; `backgroundColor` of nested boxes works. An HTML
+  approximation does not show this: a card is sent to the test room and looked at before the merge.
+- `sendMessage` answering `200 OK` does not mean delivered: the message's `messageStatusType` in `getChannelInfo` was `FAILED` for a card with a
+  box as `hero`, `NORMAL` for the others (reason of the failure unknown).
 - The MQTT notification of a text reply is `nType` 27, of a sticker reply the usual 18; both name only the quoted `messageNo`, the text comes from
   the history (`getChannelInfo`). There a quoted image has an empty `content`. Seven messages sent from the app gave seven notifications.
