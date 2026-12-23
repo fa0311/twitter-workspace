@@ -175,7 +175,7 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
   stay links, Lottie stickers are their name; both offered. The Discord test webhook is deleted. Two merges seconds apart build in parallel
   and the older one can end up as `latest` (it did here; the newer run was rerun): wait for the build between merges.
 - private_bot #29 made the card unreadable in LINE (light text on white, the body ignores its background). Fix: #30 (a box behind the content,
-  also lower; the maintainer saw the cards and said "いんじゃね"), waits for the explicit LGTM; a 1px white line stays on the round corners. `くま` counts 3 members now
+  also lower), LGTM'd after a look at its cards in LINE, merged (cc51060), image built; not deployed by us. A 1px white line stays on the round corners. `くま` counts 3 members now
   (probably Downloader).
 - private_bot: unsend, notify on reply and edits declined ("チャット周りは要らないかなぁ").
 - twitter_api_safe_relay #52 (outside) and issue #49 closed, each with a comment, on the maintainer's explicit word for these two. The
