@@ -123,6 +123,34 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
+## State (2026-12-23)
+- Daily run of 2026-12-23, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  5c167c0). Account: the eight tests of twitter-snap-api #37 once (renders with the cookie), the relay's `test` of the #53 merge, one `UserByScreenName`.
+- Nightly of 12-23 (51193381458, 23:04 UTC on 12-22, 5871d41, the first one after #161): green, 130 `Try:` lines.
+- Merged as delegated: TwitterInternalAPIDocument #1182 (Update Document, head 1fbc344; c82dbb1, `develop` stays),
+  `tiad_check.py` against 714c63c: no anomaly. Web client: operations and queryIds unchanged; default of
+  `payments_web_advanced` false -> true (the account's value was already true); string "You marked media in this post as
+  sensitive." added, "Confirm before posting" removed. X Pro got what the web client got from 12-19 to 12-22: five operations (`brandPartnerReview*`, `ContentYouSeeLicensedGambling*`), 15 queryIds, switches
+  and strings of the licensed-gambling setting and the attestation.
+  twitter-openapi-docs #6 (vite 6.4.6; no PR checks: `pnpm build` on main and on the head both pass; bc8b976; the committed
+  `docs/` build is not rebuilt, as before). twitter_api_safe_relay #53 (hono 4.13.26, alert #132; `test` green on the PR):
+  merged at 06:00 UTC, an hour after the PR's own `test` (1f6fe06; `test`, Docker and publish green), alert fixed; one
+  `UserByScreenName` afterwards: no lock.
+- New alerts: twitter-snap-api #138 hono < 4.13.26 (direct `^4.13.16`, no Dependabot PR came): own bump twitter-snap-api #37
+  (frozen install, `pnpm build`, `pnpm test:run` 8/8 with the cookie; dc3049c, branch deleted), alert fixed. private_bot #221
+  parse5 GHSA-wp8c-jm64-5g84 (high, fix 8.1.1; 7.3.0 under cheerio 1.2.0 `^7.3.0`, cheerio unchanged): left open.
+- webdav 5.12.1 (12-22 20:18 UTC, "Guard requests against base-path traversal") pins minimatch 11.0.3, which fixes
+  private_bot #211 (not #214, fix 11.0.8). It is held back by pnpm's release age until 12-23 20:18 UTC, and `pnpm update`
+  picks 5.12.0, which npm marks deprecated ("contains critical vulnerabilities: please upgrade to at least 5.12.1"). Due next
+  run: own bump private_bot webdav `^5.12.1`. Whether 5.11.0 (private_bot's) has the traversal is not checked; no advisory listed.
+- Parents of the open alerts otherwise unchanged (satori 0.67.1, puppeteer 26.3.0, `@modelcontextprotocol/sdk` 1.32.3, wxt
+  0.21.5, linkedom 0.18.15, css-select 7.0.0, rimraf 6.1.6, node-html-parser 9.0.22, cheerio 1.2.0, `@hono/vite-dev-server`
+  0.26.1). Failed workflows since the last run: twitter-snap `tests` on master 16:51 UTC (the next push, 17:03, green),
+  relay `test` on #52's branch (closed), Dependabot security updates for private_bot (css-what / minimatch / parse5) and
+  twitter_openapi_python (soupsieve), the known `security_update_not_possible` kind.
+- No new issue or outside PR; release chain current (twitter-snap 0.4.5, TS 0.1.14 / generated 0.1.12, generater 0.0.8,
+  extract-browser 0.0.4 everywhere). Waiting for review: twitter-snap #149 (release 0.4.6, by the session by hand). Open: twitter-openapi #131 (issue), `BasicLimitedActionPrompt`.
+
 ## State (2026-12-23, by hand)
 - "#16 はLGTM": merged twitter-snap-discord #16 (9500908: `/snap` options `theme` / `translate` / `thread`; image built, bot not run by us).
 - "3件LGTM": merged twitter-snap #145 (pixiv colors in the dark themes), #146 (pixiv captions, swapped icons), #147 (one baseline for Latin and
