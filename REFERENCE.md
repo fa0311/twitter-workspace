@@ -124,7 +124,9 @@ Facts that are not derivable from the repos or the web. History and PR numbers a
   on `api.x.com` and needs the `livepipeline-session` of the open `live_pipeline/events` stream.
 - Translation: the web client sends no request for posts; `TweetDetail` / `TweetResultByRestId` carry
   `grok_translated_post_with_availability`, keyed by the request header `x-twitter-client-language` (same language → `is_translatable:
-  false`; replies are often `is_available: false` until someone clicks on x.com). On-demand `POST /2/grok/translation.json` is an NDJSON
+  false`; replies are often `is_available: false` until someone clicks on x.com). With @ptcpz3 on 2026-12-23
+  and `ja`, Korean posts of Tesla Korea were all available, English ones (timelines of SpaceX, Tesla, Elon Musk) none; one of them was not in
+  `ko` either. Cause unknown (the account's language is a candidate, not checked). On-demand `POST /2/grok/translation.json` is an NDJSON
   stream without content-type, not consumable by the generated clients, so it is not in the spec; twitter-snap takes `--translate <lang>`
   and sets the header itself.
 - Typing-triggered operations are reachable via URLs (`/i/lists/search?q=`, `/i/communities/suggested?q=`); bookmarks search needs its

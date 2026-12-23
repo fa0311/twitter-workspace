@@ -124,6 +124,9 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > documents reveal.
 
 ## State (2026-12-23, by hand)
+- Waiting for review: twitter-snap-discord #16 (`/snap` options `theme` / `translate` / `thread`). Seen on the way: pixiv in the dark themes
+  has dark caption text on black (twitter-snap, not fixed). private_bot ideas were shown as before/after images (unsend, notify on
+  reply, edits, Japanese translation of snaps); nothing chosen yet.
 - twitter_api_safe_relay #52 (outside) and issue #49 closed, each with a comment, on the maintainer's explicit word for these two. The
   `require.d` of the logged-in `/home` (one GET) handles array definitions; with it in place of the PR's mock (direct-value marker
   `0` instead of `undefined`) the PR's five tests pass on inject 0.2.2, and four fail on 0.2.1 with the error of #49.
