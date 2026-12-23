@@ -170,9 +170,9 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 - Left behind on purpose: hono 5. twitter-snap: the dev server renders with 5.0.4, but `@hono/node-server` 1.x under `@hono/vite-dev-server`
   0.26.1 declares `^4` (unmet peer); the maintainer wants no override and keeps 4 until the parent moves to node-server 2.x. twitter-snap-api
   is on 5.0.4 (#39, no override; 8/8 tests, the started server renders); webdav in private_bot (5.12.1, see above). twitter_openapi_python alerts #29 to #31 (soupsieve) open, not looked into.
-- Waiting for the LGTM (12-23): private_bot #28 (Discord GIF attachments as a still image and stickers in the LINE card, `sharp`), private_bot
-  #29 (dark card) and twitter-snap-api #40 (dark theme by default). "ダークモードを標準にしたい" was not specific, so both were made; the
-  maintainer picks. GIFs of Discord's GIF picker are URLs and stay links. The Discord test webhook is deleted.
+- Waiting for the LGTM (12-23): private_bot #28 (Discord GIF attachments as a still image and stickers in the LINE card, `sharp`) and
+  #29 (dark card: what "ダークモードを標準にしたい" meant). twitter-snap-api #40 (dark theme by default) closed on the maintainer's word.
+  GIFs of Discord's GIF picker are URLs and stay links; asked whether those were meant. The Discord test webhook is deleted.
 - private_bot: unsend, notify on reply and edits declined ("チャット周りは要らないかなぁ").
 - twitter_api_safe_relay #52 (outside) and issue #49 closed, each with a comment, on the maintainer's explicit word for these two. The
   `require.d` of the logged-in `/home` (one GET) handles array definitions; with it in place of the PR's mock (direct-value marker
