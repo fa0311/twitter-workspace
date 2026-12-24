@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-23.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-24.
 
 ## Environment
 
@@ -122,6 +122,38 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-24)
+- Daily run of 2026-12-24, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  c08349b). Account: none besides latest-user-agent's local `collect` (browsers, no X account).
+- Nightly of 12-24 (51459668774, 23:04 UTC on 12-23, 53064c8): green, 131 `Try:` lines, `TweetEditHistory` among them, so
+  #162's strict run that 12-23 left due is done by the nightly.
+- Merged as delegated: TwitterInternalAPIDocument #1183 (Update Document, head 2fb1d61; 704b7f6, `develop` stays),
+  `tiad_check.py` against 1fbc344: no anomaly. Web client and X Pro: new operation `brandPartnerPickerQuery`, 10 queryIds
+  changed (businessInsights*, userHoverCard*, composerQuotedTweet, createTweetNoteTweet, composeOpenings*, quotePostPreview).
+  Switches: `complat_grok_bot_offer_*` (template `christmas_2026`, the account's `campaign_ui_enabled` true, two benefit ids),
+  `complat_offer_aware_opening_tier_enabled`, `search_latest_tab_sort_{dropdown_enabled,default_relevant,persist_selection}`
+  (all false), `web_home_sidebar_grok_bot_card_{enabled,arm}` (false, `work`); Black Friday's sidebar switch removed; X Pro also
+  `payments_assets_currency_icon_variant`. Strings: Grok Bot as "your own super smart employee", free trials ("Try free for
+  {count} day/week/month/year", "Offer ends {date}"), sample tasks ("Book dinner for 2 at 7pm", "Gmail connected", "Saved you
+  {amount} on flights", "Summarized 48 unread emails"); the holiday-shopping Grok Bot strings removed.
+  latest-user-agent #10 (Dependabot hono 4.13.26, alert #23; no PR checks: frozen install, `tsc`, `collect` 18 keys on the
+  head; 39bb8c9), alert fixed.
+- Own bump private_bot #31 (webdav `^5.12.1`, due from 12-23; `pnpm build`, `pnpm test --run` 5/5, `pnpm lint`; merged
+  6b09d15, branch deleted; Docker image built, not deployed by us). 5.12.1's guard throws only for paths that leave the base URL (`..`); storage builds `basePath/<path>`.
+  Alert #211 fixed, but webdav pins minimatch 11.0.3, which opened #228 (GHSA-cf2h-pxjq-68xw, high, fix 11.0.7) and #229
+  (GHSA-hqmv-qgp3-jx75, fix 11.0.8); #214 stays. private_bot's source does not use minimatch or webdav's glob option. Open
+  until webdav moves its pin. Not verified: an upload to the real WebDAV server.
+- New alerts of 12-23: domutils GHSA x6 in twitter_api_safe_relay #133-#138 and private_bot #222-#227 (fix 4.1.0). Relay:
+  4.0.2 under css-select 7.0.0 (`^4.0.2`, reaches 4.1.2; lockfile-only, not opened for the reason of #122) and 3.2.2 under
+  linkedom 0.18.15 -> htmlparser2 `^10.1.0` (`domutils ^3.2.2`; htmlparser2 12 has `^4`). private_bot: 3.2.2 under cheerio
+  1.2.0 (`^3.2.2`), cheerio-select 2.1.0 -> css-select 5, htmlparser2 10; 4.1.2 already elsewhere. Left open.
+- Parents of the open alerts unchanged, except node-html-parser 9.0.23 (still `css-select ^7.0.0`). Failed workflows since
+  the last run: the known `security_update_not_possible` kind (twitter_openapi_python soupsieve, twitter-openapi-docs x10,
+  private_bot x2) and twitter-snap's publish / Docker of #149, cancelled by hand on 12-23.
+- No new issue or outside PR. Due, not opened by this run (the relay's PR `test` logs in three times): the relay / mcp version
+  bump so that #53 (hono 4.13.26) reaches npm and the image; it could carry the domutils 4.1.2 lockfile fix. Open:
+  `BasicLimitedActionPrompt`.
 
 ## State (2026-12-23)
 - Daily run of 2026-12-23, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
