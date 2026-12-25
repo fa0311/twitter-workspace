@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-24.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-25.
 
 ## Environment
 
@@ -122,6 +122,23 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-25)
+- Daily run of 2026-12-25, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  2085006). Account: none.
+- Nightly of 12-25 (51683305274, 23:05 UTC on 12-24, 53064c8): green, 131 `Try:` lines.
+- Merged as delegated: TwitterInternalAPIDocument #1184 (Update Document, head 81fb1f1; b052d1a, `develop` stays),
+  `tiad_check.py` against 2fb1d61: no anomaly. Web client: operations, queryIds, switches and strings unchanged. X Pro only:
+  switch `complat_grok_bot_offer_ocf_landing_enabled` added (default false, the account's true),
+  `web_home_sidebar_grok_bot_card_arm` default `work` -> `chat`, `payments_assets_currency_icon_variant` removed again.
+- New alerts: twitter-openapi-docs #195 axios GHSA-26pv-57r2-4g6r (fix 1.22.0; 1.4.0 under the swagger-ui-react 4 tree, like
+  the 29 axios alerts already open there; the repo is left as it is), left open. private_bot #228 / #229 as on 12-24.
+- Parents of the open alerts unchanged (webdav 5.12.1 still pins minimatch 11.0.3; cheerio 1.2.0, css-select 7.0.0,
+  htmlparser2 12.0.0, node-html-parser 9.0.23, the rest as on 12-23). Failed workflows since the last run: Dependabot security
+  updates for twitter-openapi-docs (axios) and private_bot, both `security_update_not_possible`.
+- No new issue or outside PR, no Dependabot PR. Still due, not opened by this run (the relay's PR `test` logs in three
+  times): the relay / mcp version bump so that #53 (hono 4.13.26) reaches npm and the image, optionally with the domutils
+  4.1.2 lockfile fix. Open: `BasicLimitedActionPrompt`.
 
 ## State (2026-12-24)
 - Daily run of 2026-12-24, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
