@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-25.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-26.
 
 ## Environment
 
@@ -122,6 +122,20 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-26)
+- Daily run of 2026-12-26, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  0b86869). Account: none.
+- Nightly of 12-26 (51861568040, 23:04 UTC on 12-25, 53064c8): green, 131 `Try:` lines.
+- Merged as delegated: TwitterInternalAPIDocument #1185 (Update Document, head 43b7009; e87d37e, `develop` stays),
+  `tiad_check.py` against 81fb1f1: no anomaly; only `MetaData.json` (serverDate, xchat embed fetch time) changed, so
+  operations, queryIds, switches and strings are unchanged for the web client and X Pro. #1186 (Dependabot ruff 0.17.8,
+  uv.lock only; local check on master and on the PR merged with master: `uv sync --frozen`, `gen_md_graphql` reproduces
+  `GraphQL.md`, `ruff check` 82 as on master; 7d2d8fc, branch deleted).
+- No new alert, issue, outside PR or failed workflow since the last run. Parents of the open alerts unchanged (webdav 5.12.1
+  still pins minimatch 11.0.3, the rest as on 12-25).
+- Still due, not opened by this run (the relay's PR `test` logs in three times): the relay / mcp version bump so that #53
+  (hono 4.13.26) reaches npm and the image, optionally with the domutils 4.1.2 lockfile fix. Open: `BasicLimitedActionPrompt`.
 
 ## State (2026-12-25)
 - Daily run of 2026-12-25, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
