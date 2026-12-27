@@ -123,6 +123,25 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
+## State (2026-12-27)
+- Daily run of 2026-12-27, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  01b408f). Account: none.
+- Nightly of 12-27 (52022221617, 23:04 UTC on 12-26, 53064c8): green, 131 `Try:` lines.
+- Merged as delegated: TwitterInternalAPIDocument #1187 (Update Document, head ec7b093; 0a61d2c, `develop` stays),
+  `tiad_check.py` against 43b7009: no anomaly. Operations, queryIds, default switches and strings unchanged (web and X Pro);
+  the account's values of `composer_ncii_attestation_enabled` and `web_home_sidebar_grok_bot_card_enabled` false -> true.
+  twitter-openapi #163 (ruff 0.17.8, uv.lock; `build` green; 53823db). twitter-snap #151 (node-html-parser 9.0.23) and
+  #152 (biome 2.6.12, hono; 6 `unit-tests` green each, #152 unchanged after #151; 9bf55d9, b44abe6; `publish` passed, version
+  unchanged). twitter-openapi-typescript #198 (biome 2.6.12, typescript 7.0.2 -> 7.1.2, lock only; no PR checks, checked
+  locally on master 2716df1 and the head: `npm ci`, `npm run build`, `npm run lint` 2 errors / 5 warnings / 1 info on both;
+  the built `.js` / `.d.ts` are identical, only the 48 `.map` files differ, which lose `"sourceRoot":""`; e2e not run;
+  47004a8, npm still 0.1.15).
+- No new alert, issue or outside PR. Failed workflows since the last run: twitter-openapi's Dependabot security update for
+  soupsieve after the #163 merge (`security_update_not_possible` kind). Parents of the open alerts unchanged (webdav 5.12.1
+  still pins minimatch 11.0.3, the rest as on 12-25).
+- Still due, not opened by this run (the relay's PR `test` logs in three times): the relay / mcp version bump so that #53
+  (hono 4.13.26) reaches npm and the image, optionally with the domutils 4.1.2 lockfile fix. Open: `BasicLimitedActionPrompt`.
+
 ## State (2026-12-26)
 - Daily run of 2026-12-26, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
   0b86869). Account: none.
