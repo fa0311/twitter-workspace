@@ -1,7 +1,7 @@
 # Handover: fa0311's X / Twitter OSS maintenance sandbox
 
 Rules are in `CLAUDE.md`, non-derivable facts in `REFERENCE.md`, the maintainer's judgement calls in memory.
-This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-26.
+This file holds the environment, the routine and the current state. Past states: `git log -p -- HANDOVER.md`. Updated 2026-12-28.
 
 ## Environment
 
@@ -122,6 +122,19 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > PRs, TwitterInternalAPIDocument's Update Document); every other PR, your own included, waits for the maintainer's review.
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
+
+## State (2026-12-28)
+- Daily run of 2026-12-28, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  02d4c4b). Account: none.
+- Nightly of 12-28 (52185406945, 23:04 UTC on 12-27, 53823db): green, 131 `Try:` lines.
+- Merged as delegated: TwitterInternalAPIDocument #1188 (Update Document, head 961610a; fd2e8b3, `develop` stays),
+  `tiad_check.py` against ec7b093: no anomaly; only the two `MetaData.json` changed, so operations, queryIds, switches and
+  strings are unchanged for the web client and X Pro.
+- No Dependabot PR, no new alert, issue or outside PR. Failed workflows since the last run: none besides twitter-openapi's
+  soupsieve security update already listed on 12-27. Parents of the open alerts unchanged (webdav 5.12.1 still pins
+  minimatch 11.0.3, the rest as on 12-25).
+- Still due, not opened by this run (the relay's PR `test` logs in three times): the relay / mcp version bump so that #53
+  (hono 4.13.26) reaches npm and the image, optionally with the domutils 4.1.2 lockfile fix. Open: `BasicLimitedActionPrompt`.
 
 ## State (2026-12-27)
 - Daily run of 2026-12-27, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
