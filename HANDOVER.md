@@ -123,6 +123,20 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
+## State (2026-12-29)
+- Daily run of 2026-12-29, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  374da4f). Account: none.
+- Nightly of 12-29 (52404826041, 23:04 UTC on 12-28, 53823db): green, 131 `Try:` lines.
+- Merged as delegated: TwitterInternalAPIDocument #1189 (Update Document, head 3f9bed9; 474bce3, `develop` stays),
+  `tiad_check.py` against 961610a: no anomaly. Operations, queryIds, switches (defaults and the account's values) and strings
+  unchanged for the web client and X Pro; `InitialState.json` lost only the account's experiment entry
+  `ncii_intimate_media_attestation_us_21021` (treatment, v2) behind `composer_ncii_attestation_enabled`, whose value stays.
+- No Dependabot PR, no new alert, issue, outside PR or failed workflow since the last run. Parents of the open alerts
+  unchanged (webdav 5.12.1 still pins minimatch 11.0.3; node-html-parser 9.0.25 still `css-select ^7.0.0`, the rest as on
+  12-25).
+- Still due, not opened by this run (the relay's PR `test` logs in three times): the relay / mcp version bump so that #53
+  (hono 4.13.26) reaches npm and the image, optionally with the domutils 4.1.2 lockfile fix. Open: `BasicLimitedActionPrompt`.
+
 ## State (2026-12-28)
 - Daily run of 2026-12-28, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
   02d4c4b). Account: none.
