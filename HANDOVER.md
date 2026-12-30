@@ -123,6 +123,28 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
+## State (2026-12-30)
+- Daily run of 2026-12-30, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  2b2eca7). Account: none.
+- Nightly of 12-30 (52633245632, 23:04 UTC on 12-29, 53823db): green, 131 `Try:` lines.
+- Merged as delegated: TwitterInternalAPIDocument #1190 (Update Document, head f8fb804; d3a75f4, `develop` stays),
+  `tiad_check.py` against 3f9bed9: no anomaly. Operations, queryIds and en strings unchanged (web and X Pro). Default
+  switches: new `payments_assets_currency_icon_variant` (empty), `payments_posts_lpf_p2p_web_countdown_seconds` (3),
+  `web_commerce_checkout_outside_click_guard_enabled` (true); `complat_grok_bot_offer_campaign_ui_enabled` and
+  `composer_ncii_attestation_enabled` false -> true, `complat_grok_bot_offer_campaign_benefit_ids` [] -> two ids. The
+  account's values also gained `responsive_web_sports_leaders_search_enabled` (true; X Pro too).
+- `@hono/vite-dev-server` 0.27.0 (12-28) moved to `@hono/node-server ^2.2.0`. Own bump twitter-snap #153 (0.26.1 -> 0.27.0,
+  lock: node-server 1.19.20 -> 2.2.0; locally frozen install, build, lint, typecheck, the dev server answers `GET /` 200;
+  6 `unit-tests` green; merged fa355f5, branch deleted; tests, publish (version unchanged) and Docker green), alert #224 fixed. node-server 2.2.0 declares
+  `hono: ^4 || ^5.0.0-0`: the unmet peer that held twitter-snap on hono 4 (State 12-23) is gone; hono 5 not attempted.
+- New alert private_bot #230 minimatch GHSA-p9q2-3w37-w9wr (fix 11.0.25), on 11.0.3 pinned by webdav 5.12.1 (still the
+  latest): left open like #228 / #229. Its Dependabot security update failed (the known `security_update_not_possible` kind).
+  Parents of the other open alerts unchanged except node-html-parser 9.1.0 (still `css-select ^7.0.0`), satori 0.67.2 and
+  rimraf 6.1.7 (glob `^15.0.19`), none of which reaches an open alert's fix.
+- No Dependabot PR, no new issue or outside PR.
+- Still due, not opened by this run (the relay's PR `test` logs in three times): the relay / mcp version bump so that #53
+  (hono 4.13.26) reaches npm and the image, optionally with the domutils 4.1.2 lockfile fix. Open: `BasicLimitedActionPrompt`.
+
 ## State (2026-12-29)
 - Daily run of 2026-12-29, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
   374da4f). Account: none.
