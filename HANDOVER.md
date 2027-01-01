@@ -123,6 +123,38 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
+## State (2027-01-01)
+- Daily run of 2027-01-01, by hand ("デイリーメンテナンスして欲しい"), in the workspace itself. No run of 12-31 left a State or a
+  commit, and T3 lists the scheduled task with `lastRunStatus: failed`; why is not known. Account: two `HomeLatestTimeline`
+  GETs, the eight tests of twitter-snap-api #41 once (renders with the cookie).
+- Nightly of 01-01 (53052752025, 23:04 UTC on 12-31, 53823db): green, 131 `Try:` lines.
+- Nightly of 12-31 (52858621142, 23:04 UTC on 12-30, 53823db): 130 `Try:` lines, 129 match lines all 1.0, failed on one
+  point: `HomeLatestTimeline` (first page), a limited-action `prompt` with `__typename` `BasicLimitedActionPrompt` and no
+  `cta_type`: the open point of 12-21, now seen a second time (then `HomeTimeline` page 2 of a strict run). Two
+  `HomeLatestTimeline` GETs on 01-01 (`recordings/nightly_2026-12-31/`, 112 `TimelineTweet` each): 13 limited actions with a
+  prompt, all `Reply` / `CtaLimitedActionPrompt` / `SeeConversation`, no `BasicLimitedActionPrompt`. Still no recording of
+  one (the harness keeps no answer that fails to deserialize), so nothing is typed; on which posts X sends it is unknown.
+- Merged as delegated: TwitterInternalAPIDocument #1191 (Update Document, head 411716b; 547b565, `develop` stays),
+  `tiad_check.py` against f8fb804: no anomaly. Operations and queryIds unchanged (web and X Pro). Web client: default
+  switches new `responsive_web_sports_leaders_search_enabled` (true) and `xchat_grok_bots_web_prompt_badge_enabled` (true);
+  the account's `responsive_web_qp_boost_content_check_enabled` true -> false (X Pro too). Strings: the three "Super
+  Follow" strings removed ("Super Followers", "People super following ...", the introduction text, which now says
+  "subscribe to you"). twitter-snap-api #41 (Dependabot minimatch 11.0.21 -> 11.0.31, lock only; no PR checks: frozen
+  install, `pnpm build`, `pnpm test:run` 8/8 with the cookie on the head; 04745a1, branch deleted), alert #139 fixed.
+- New alerts, all minimatch: GHSA-p9q2-3w37-w9wr (fix 11.0.25) in twitter-snap #245, twitter-snap-api #139 and
+  twitter_api_safe_relay #139; private_bot #231 (GHSA-49wm-jrhm-7jr8, fix 11.0.12) and #232 (GHSA-69rp-mmxg-f33g, fix
+  11.0.23). twitter-snap: 11.0.21 under `@oclif/core` 5.1.18 (`^11.0.10`) and glob 15.0.9 (`^11.0.19`); own lockfile-only
+  bump twitter-snap #154 (11.0.31; frozen install and build locally). Relay: 11.0.20 under glob 14.0.9, lockfile-only, not
+  opened for the reason of #122. private_bot: 11.0.3 pinned by webdav 5.12.1 (still the latest), left open like #228 to
+  #230. Dependabot's security updates for twitter-snap, the relay and private_bot failed (runs 52684346562, 52770889712,
+  53006472243, 52952425574).
+- Parents of the other open alerts unchanged (satori 0.67.2, puppeteer 26.3.0, `@modelcontextprotocol/sdk` 1.32.3, wxt
+  0.21.5, linkedom 0.18.15, css-select 7.0.0, rimraf 6.1.7, node-html-parser 9.1.0, cheerio 1.2.0).
+- No new issue or outside PR.
+- Still due, not opened by this run (the relay's PR `test` logs in three times): the relay / mcp version bump so that #53
+  (hono 4.13.26) reaches npm and the image; it could carry the domutils 4.1.2, glob and minimatch lockfile fixes. Open:
+  `BasicLimitedActionPrompt`.
+
 ## State (2026-12-30)
 - Daily run of 2026-12-30, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
   2b2eca7). Account: none.
