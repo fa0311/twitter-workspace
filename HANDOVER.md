@@ -144,7 +144,9 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 - New alerts, all minimatch: GHSA-p9q2-3w37-w9wr (fix 11.0.25) in twitter-snap #245, twitter-snap-api #139 and
   twitter_api_safe_relay #139; private_bot #231 (GHSA-49wm-jrhm-7jr8, fix 11.0.12) and #232 (GHSA-69rp-mmxg-f33g, fix
   11.0.23). twitter-snap: 11.0.21 under `@oclif/core` 5.1.18 (`^11.0.10`) and glob 15.0.9 (`^11.0.19`); own lockfile-only
-  bump twitter-snap #154 (11.0.31; frozen install and build locally). Relay: 11.0.20 under glob 14.0.9, lockfile-only, not
+  bump twitter-snap #154 (11.0.31; frozen install and build locally; 6 `unit-tests` green; merged cf234eb, branch deleted;
+  `tests`, publish and Docker of the merge were still running and alert #245 still listed as open when this was written).
+  twitter-snap-api's Docker build of 04745a1 is green. Relay: 11.0.20 under glob 14.0.9, lockfile-only, not
   opened for the reason of #122. private_bot: 11.0.3 pinned by webdav 5.12.1 (still the latest), left open like #228 to
   #230. Dependabot's security updates for twitter-snap, the relay and private_bot failed (runs 52684346562, 52770889712,
   53006472243, 52952425574).
