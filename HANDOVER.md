@@ -140,8 +140,8 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 - twitter-snap #154's `tests`, publish and Docker on cf234eb are green, alert #245 fixed.
 - New alerts: twitter-snap #246 glob GHSA-w4g8-mp59-hhc3 (fix 15.0.14; 15.0.9 under the devDependency rimraf 6.1.6,
   `^15.0.9`): own lockfile-only bump twitter-snap #155 (glob 15.0.21, minimatch 11.0.33; locally frozen install, build,
-  typecheck, lint = master, `--help`; its `unit-tests` were running when this was written, to be merged as delegated once
-  green). Relay #140 minimatch
+  typecheck, lint = master, `--help`; 6 `unit-tests` green; merged a5eefc5, branch deleted; `tests`, publish and Docker of the merge
+  and alert #246 not yet checked when this was written). Relay #140 minimatch
   GHSA-69rp-mmxg-f33g (fix 11.0.23) and #141 `@isaacs/nonrecursive-glob-match` (same GHSA, fix 1.1.11): lockfile-only, not
   opened for the reason of #122. private_bot #233 (`@isaacs/nonrecursive-glob-match` 1.1.10 under minimatch 11.0.3, pinned
   by webdav 5.12.1, still the latest): left open like #228 to #232. twitter-openapi-docs #196 js-yaml GHSA-2xrw-5p2q-h55j
