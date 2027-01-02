@@ -123,6 +123,37 @@ The task lives in T3's state inside the home volume. When `list_scheduled_tasks`
 > Finish with a short report in Japanese that links every PR waiting for review and tells which new X features the day's
 > documents reveal.
 
+## State (2027-01-02)
+- Daily run of 2027-01-02, by the scheduled task, in the worktree of 12-04 (branch `t3/daily-maintenance-run`, at `main`
+  7886c8c). Account: four `HomeTimeline` GETs (two first pages, two second pages).
+- Nightly of 01-02 (53213574345, 23:04 UTC on 01-01, 53823db): 131 `Try:` lines, failed on one point: `HomeTimeline` page 2,
+  a limited-action `prompt` with `__typename` `BasicLimitedActionPrompt` and no `cta_type` (validated against
+  `CtaLimitedActionPrompt`): the open point of 12-21 / 12-31, seen a third time. Four `HomeTimeline` GETs
+  (`recordings/nightly_2027-01-02/`, first page + its second page, twice): 17 limited actions with a prompt, all `Reply` /
+  `CtaLimitedActionPrompt`, no `BasicLimitedActionPrompt`. Still no recording of one, nothing typed, the nightly stays red;
+  on which posts X sends it is unknown.
+- Merged as delegated: TwitterInternalAPIDocument #1192 (Update Document, head 5a7f273; ec8dcef, `develop` stays),
+  `tiad_check.py` against 411716b: no anomaly; only the two `MetaData.json` changed, so operations, queryIds, switches and
+  strings are unchanged (web and X Pro). TwitterInternalAPIDocument #1193 (Dependabot coloredlogs 15.0.1 -> 15.0.2, uv.lock
+  only; local check: `uv sync --frozen`, `gen_md_graphql` reproduces `docs/markdown/GraphQL.md`, ruff 82 = master; 26832fd,
+  branch deleted).
+- twitter-snap #154's `tests`, publish and Docker on cf234eb are green, alert #245 fixed.
+- New alerts: twitter-snap #246 glob GHSA-w4g8-mp59-hhc3 (fix 15.0.14; 15.0.9 under the devDependency rimraf 6.1.6,
+  `^15.0.9`): own lockfile-only bump twitter-snap #155 (glob 15.0.21, minimatch 11.0.33; locally frozen install, build,
+  typecheck, lint = master, `--help`; its `unit-tests` were running when this was written, to be merged as delegated once
+  green). Relay #140 minimatch
+  GHSA-69rp-mmxg-f33g (fix 11.0.23) and #141 `@isaacs/nonrecursive-glob-match` (same GHSA, fix 1.1.11): lockfile-only, not
+  opened for the reason of #122. private_bot #233 (`@isaacs/nonrecursive-glob-match` 1.1.10 under minimatch 11.0.3, pinned
+  by webdav 5.12.1, still the latest): left open like #228 to #232. twitter-openapi-docs #196 js-yaml GHSA-2xrw-5p2q-h55j
+  (fix 4.3.3): left open, the repo is left as it is. Dependabot's security updates for twitter-snap, the relay (twice) and
+  private_bot failed (53092838722, 53094411676, 53132604510, 53134929681).
+- Parents of the other open alerts unchanged (satori 0.67.2, puppeteer 26.3.0, `@modelcontextprotocol/sdk` 1.32.3, wxt
+  0.21.5, linkedom 0.18.15, css-select 7.0.0, rimraf 6.1.7, node-html-parser 9.1.0, cheerio 1.2.0).
+- No new issue or outside PR.
+- Still due, not opened by this run (the relay's PR `test` logs in three times): the relay / mcp version bump so that #53
+  (hono 4.13.26) reaches npm and the image; it could carry the domutils 4.1.2, glob and minimatch lockfile fixes. Open:
+  `BasicLimitedActionPrompt`.
+
 ## State (2027-01-01)
 - Daily run of 2027-01-01, by hand ("デイリーメンテナンスして欲しい"), in the workspace itself. No run of 12-31 left a State or a
   commit, and T3 lists the scheduled task with `lastRunStatus: failed`; why is not known. Account: two `HomeLatestTimeline`
